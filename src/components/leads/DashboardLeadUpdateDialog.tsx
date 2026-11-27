@@ -157,7 +157,7 @@ export default function DashboardLeadUpdateDialog({ isOpen, onClose, lead, onSuc
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="min-w-[80px] cursor-pointer rounded-lg bg-[#a63c71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] disabled:opacity-50"
+            className="min-w-[80px] cursor-pointer rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] disabled:opacity-50"
           >
             {loading ? 'Saving...' : 'Save'}
           </button>
@@ -176,7 +176,7 @@ export default function DashboardLeadUpdateDialog({ isOpen, onClose, lead, onSuc
               value="done"
               checked={actionType === 'done'}
               onChange={() => setActionType('done')}
-              className="w-4 h-4 text-[#A63C71] border-gray-300 focus:ring-[#A63C71]"
+              className="w-4 h-4 text-[#502486] border-gray-300 focus:ring-[#502486]"
             />
             <span className="text-sm font-medium text-gray-700">Follow Up Done</span>
           </label>
@@ -187,7 +187,7 @@ export default function DashboardLeadUpdateDialog({ isOpen, onClose, lead, onSuc
               value="stage"
               checked={actionType === 'stage'}
               onChange={() => setActionType('stage')}
-              className="w-4 h-4 text-[#A63C71] border-gray-300 focus:ring-[#A63C71]"
+              className="w-4 h-4 text-[#502486] border-gray-300 focus:ring-[#502486]"
             />
             <span className="text-sm font-medium text-gray-700">Stage</span>
           </label>
@@ -200,7 +200,7 @@ export default function DashboardLeadUpdateDialog({ isOpen, onClose, lead, onSuc
               value="followup"
               checked={actionType === 'followup'}
               onChange={() => setActionType('followup')}
-              className="w-4 h-4 text-[#A63C71] border-gray-300 focus:ring-[#A63C71]"
+              className="w-4 h-4 text-[#502486] border-gray-300 focus:ring-[#502486]"
             />
             <span className="text-sm font-medium text-gray-700">Next Follow up</span>
           </label>

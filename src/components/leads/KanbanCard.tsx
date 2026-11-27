@@ -126,7 +126,7 @@ export default function KanbanCard({
                     {lead.assignedTo?.avatar ? (
                         <img src={lead.assignedTo.avatar} className="h-4 w-4 rounded-full object-cover flex-shrink-0 border border-gray-200" alt="" />
                     ) : (
-                        <div className="h-4 w-4 rounded-full bg-gradient-to-br from-pink-300 via-pink-400 to-[#A63C71] flex items-center justify-center text-[9px] font-bold text-white flex-shrink-0 shadow-sm ring-1 ring-pink-200/50">
+                        <div className="h-4 w-4 rounded-full bg-gradient-to-br from-pink-300 via-pink-400 to-[#502486] flex items-center justify-center text-[9px] font-bold text-white flex-shrink-0 shadow-sm ring-1 ring-pink-200/50">
                             {lead.assignedTo?.fullName?.charAt(0).toUpperCase() || '?'}
                         </div>
                     )}

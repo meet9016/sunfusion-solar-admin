@@ -162,8 +162,8 @@ export default function LeadReportPage() {
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="bg-[#A63C71]/10 p-3 rounded-xl">
-            <Users className="h-6 w-6 text-[#A63C71]" />
+          <div className="bg-[#502486]/10 p-3 rounded-xl">
+            <Users className="h-6 w-6 text-[#502486]" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Lead Report</h1>
@@ -185,7 +185,7 @@ export default function LeadReportPage() {
           <button
             onClick={handleExport}
             disabled={isExporting || data.length === 0}
-            className="flex items-center gap-2 bg-[#A63C71] text-white px-4 py-2 rounded-lg hover:bg-[#8f325f] transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 bg-[#502486] text-white px-4 py-2 rounded-lg hover:bg-[#3e1b69] transition-colors disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             {isExporting ? 'Exporting...' : 'Export to Excel'}

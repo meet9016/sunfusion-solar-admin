@@ -94,7 +94,7 @@ export default function ChangePasswordDialog({ isOpen, onClose }: ChangePassword
           title: 'Success!',
           text: 'Your password has been changed successfully.',
           icon: 'success',
-          confirmButtonColor: '#a63c71',
+          confirmButtonColor: '#502486',
           timer: 2500,
         });
       } else {
@@ -166,7 +166,7 @@ export default function ChangePasswordDialog({ isOpen, onClose }: ChangePassword
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
                   placeholder="Enter current password"
-                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#a63c71]/30 focus:border-[#a63c71] transition-all"
+                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486]/30 focus:border-[#502486] transition-all"
                   autoComplete="current-password"
                   required
                 />
@@ -195,7 +195,7 @@ export default function ChangePasswordDialog({ isOpen, onClose }: ChangePassword
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password (min. 6 characters)"
-                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#a63c71]/30 focus:border-[#a63c71] transition-all"
+                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486]/30 focus:border-[#502486] transition-all"
                   autoComplete="new-password"
                   required
                 />
@@ -224,7 +224,7 @@ export default function ChangePasswordDialog({ isOpen, onClose }: ChangePassword
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#a63c71]/30 focus:border-[#a63c71] transition-all"
+                  className="w-full pl-10 pr-10 py-2 bg-white border border-gray-300 rounded-lg text-sm text-slate-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486]/30 focus:border-[#502486] transition-all"
                   autoComplete="new-password"
                   required
                 />

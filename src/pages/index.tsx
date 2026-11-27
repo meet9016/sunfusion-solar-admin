@@ -72,7 +72,7 @@ interface SummaryCard {
 const CustomLightTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const entry = payload[0];
-    const color = entry.payload?.fill || entry.color || "#a63c71";
+    const color = entry.payload?.fill || entry.color || "#502486";
     const value = entry.value;
     const name = entry.name;
     return (
@@ -90,7 +90,7 @@ const CustomLightTooltip = ({ active, payload }: any) => {
 const LeadSourceTooltip = ({ active, payload }: any) => {
   if (active && payload && payload.length) {
     const entry = payload[0];
-    const color = entry.payload?.fill || entry.color || "#a63c71";
+    const color = entry.payload?.fill || entry.color || "#502486";
     const value = entry.value;
     return (
       <div className="bg-white p-2.5 rounded-xl shadow-md border border-gray-100 min-w-[90px] text-left">
@@ -147,8 +147,8 @@ const YearSelect = ({
                   setIsOpen(false);
                 }}
                 className={`px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer ${value === yr
-                  ? "bg-[#a63c71] text-white"
-                  : "text-gray-700 hover:bg-[#a63c71]/10 hover:text-[#a63c71]"
+                  ? "bg-[#502486] text-white"
+                  : "text-gray-700 hover:bg-[#502486]/10 hover:text-[#502486]"
                   }`}
               >
                 {yr}
@@ -637,14 +637,14 @@ export default function Dashboard() {
     }
   }, []);
 
-  // Color palette for statuses (shades of #a63c71)
+  // Color palette for statuses (shades of #502486)
   const statusColorPalette = [
-    "#a63c71", // base
+    "#502486", // base
     "#bd5087", // lighter
     "#d1669c", // even lighter
     "#e37db1", // very light
     "#f395c7", // soft pink
-    "#8d295b", // darker
+    "#3e1b69", // darker
     "#751846", // even darker
     "#5d0632", // very dark
     "#ffacdc", // extremely light pink
@@ -814,7 +814,7 @@ export default function Dashboard() {
                     key={f}
                     onClick={() => setVisitFilter(f as any)}
                     className={`px-3 py-1 text-xs font-semibold rounded-md capitalize transition-colors ${
-                      visitFilter === f ? 'bg-white text-[#a63c71] shadow-sm' : 'text-gray-500 hover:text-gray-900'
+                      visitFilter === f ? 'bg-white text-[#502486] shadow-sm' : 'text-gray-500 hover:text-gray-900'
                     }`}
                   >
                     {f}
@@ -909,7 +909,7 @@ export default function Dashboard() {
                             setSelectedLeadForUpdate(lead);
                             setIsUpdateLeadDialogOpen(true);
                           }}
-                          className="px-3 py-1 rounded-lg bg-[#a63c71]/10 hover:bg-[#a63c71]/20 text-[#a63c71] border border-[#a63c71]/20 text-xs font-semibold transition-colors cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-[#502486]/10 hover:bg-[#502486]/20 text-[#502486] border border-[#502486]/20 text-xs font-semibold transition-colors cursor-pointer"
                         >
                           Pending
                         </button>
@@ -990,7 +990,7 @@ export default function Dashboard() {
                   key={btn.value}
                   onClick={() => handleQuickFilter(btn.value as any)}
                   className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer ${activeFilter === btn.value
-                    ? "bg-[#a63c71] text-white shadow-sm border border-[#a63c71]"
+                    ? "bg-[#502486] text-white shadow-sm border border-[#502486]"
                     : "text-gray-500 hover:text-gray-800 hover:bg-gray-150/40"
                     }`}
                 >
@@ -1001,7 +1001,7 @@ export default function Dashboard() {
               <button
                 onClick={() => handleQuickFilter('custom')}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${activeFilter === 'custom'
-                  ? "bg-[#a63c71] text-white shadow-md border border-[#a63c71]"
+                  ? "bg-[#502486] text-white shadow-md border border-[#502486]"
                   : "bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 shadow-sm"
                   }`}
               >
@@ -1012,7 +1012,7 @@ export default function Dashboard() {
             {activeFilter === 'custom' && (
               <div className="flex items-center gap-3 border-t lg:border-t-0 lg:border-l border-gray-200 pt-3 lg:pt-0 lg:pl-4 transition-all duration-300">
                 <div className="relative w-[140px]">
-                  <span className="absolute -top-2 left-3 px-1 bg-white text-[9px] font-bold text-[#a63c71] tracking-wider uppercase scale-90 origin-left z-10">From Date</span>
+                  <span className="absolute -top-2 left-3 px-1 bg-white text-[9px] font-bold text-[#502486] tracking-wider uppercase scale-90 origin-left z-10">From Date</span>
                   <DatePicker
                     selected={fromDate ? new Date(fromDate) : null}
                     onChange={(date: Date | null) => {
@@ -1026,13 +1026,13 @@ export default function Dashboard() {
                     placeholderText="mm/dd/yyyy"
                     dateFormat="MM/dd/yyyy"
                     maxDate={toDate ? new Date(toDate) : undefined}
-                    className="w-full rounded-xl border border-[#a63c71]/30 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#a63c71] cursor-pointer"
+                    className="w-full rounded-xl border border-[#502486]/30 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#502486] cursor-pointer"
                     wrapperClassName="w-full block"
                     popperProps={{ strategy: 'fixed' }}
                   />
                 </div>
                 <div className="relative w-[140px]">
-                  <span className="absolute -top-2 left-3 px-1 bg-white text-[9px] font-bold text-[#a63c71] tracking-wider uppercase scale-90 origin-left z-10">To Date</span>
+                  <span className="absolute -top-2 left-3 px-1 bg-white text-[9px] font-bold text-[#502486] tracking-wider uppercase scale-90 origin-left z-10">To Date</span>
                   <DatePicker
                     selected={toDate ? new Date(toDate) : null}
                     onChange={(date: Date | null) => {
@@ -1046,7 +1046,7 @@ export default function Dashboard() {
                     placeholderText="mm/dd/yyyy"
                     dateFormat="MM/dd/yyyy"
                     minDate={fromDate ? new Date(fromDate) : undefined}
-                    className="w-full rounded-xl border border-[#a63c71]/30 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#a63c71] cursor-pointer"
+                    className="w-full rounded-xl border border-[#502486]/30 px-3 py-1.5 text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#502486] cursor-pointer"
                     wrapperClassName="w-full block"
                     popperProps={{ strategy: 'fixed' }}
                   />
@@ -1061,7 +1061,7 @@ export default function Dashboard() {
                     setRevenueFilter(currentYear);
                     setKwFilter(currentYear);
                   }}
-                  className="flex items-center justify-center px-1 py-1 hover:bg-gray-50 transition-colors cursor-pointer text-gray-500 hover:text-[#a63c71]"
+                  className="flex items-center justify-center px-1 py-1 hover:bg-gray-50 transition-colors cursor-pointer text-gray-500 hover:text-[#502486]"
                   title="Clear Dates"
                 >
                   <RefreshCw className="h-4 w-4" />
@@ -1077,7 +1077,7 @@ export default function Dashboard() {
             onClick={() => setActiveTab('overview')}
             className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
               activeTab === 'overview'
-                ? 'border-[#a63c71] text-[#a63c71]'
+                ? 'border-[#502486] text-[#502486]'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -1087,7 +1087,7 @@ export default function Dashboard() {
             onClick={() => setActiveTab('stock')}
             className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
               activeTab === 'stock'
-                ? 'border-[#a63c71] text-[#a63c71]'
+                ? 'border-[#502486] text-[#502486]'
                 : 'border-transparent text-gray-500 hover:text-gray-800'
             }`}
           >
@@ -1126,7 +1126,7 @@ export default function Dashboard() {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-3">
                   <h3 className="text-xl font-semibold text-gray-900">Sales Executive</h3>
-                  <span className="bg-[#a63c71]/10 hover:bg-[#a63c71]/20 text-[#a63c71] border border-[#a63c71]/20 px-3 py-1 rounded-lg text-xs font-semibold">
+                  <span className="bg-[#502486]/10 hover:bg-[#502486]/20 text-[#502486] border border-[#502486]/20 px-3 py-1 rounded-lg text-xs font-semibold">
                     {salesWinRateData.reduce((acc, curr) => acc + curr.total, 0)} Total Leads
                   </span>
                 </div>
@@ -1170,7 +1170,7 @@ export default function Dashboard() {
 
               {revenueLoading ? (
                 <div className="h-[280px] flex items-center justify-center flex-grow">
-                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#a63c71] border-r-transparent"></div>
+                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
                 </div>
               ) : (
                 <div className="flex-grow mt-4 h-[280px]">
@@ -1183,7 +1183,7 @@ export default function Dashboard() {
                       <defs>
                         <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
-                          <stop offset="95%" stopColor="#a63c71" stopOpacity={0.9} />
+                          <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
                         </linearGradient>
                         <marker
                           id="arrow"
@@ -1194,7 +1194,7 @@ export default function Dashboard() {
                           markerHeight="6"
                           orient="auto-start-reverse"
                         >
-                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d295b" />
+                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
                         </marker>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
@@ -1219,7 +1219,7 @@ export default function Dashboard() {
                                 <p className="font-bold text-gray-900">
                                   {payload[0].payload.name}
                                 </p>
-                                <p className="font-semibold text-[#a63c71]">
+                                <p className="font-semibold text-[#502486]">
                                   ₹{Number(payload[0].payload.amt).toLocaleString()}
                                 </p>
                               </div>
@@ -1237,7 +1237,7 @@ export default function Dashboard() {
                       <Line
                         type="monotone"
                         dataKey="lineAmt"
-                        stroke="#8d295b"
+                        stroke="#3e1b69"
                         strokeWidth={3}
                         dot={false}
                         activeDot={false}
@@ -1260,7 +1260,7 @@ export default function Dashboard() {
                   <button
                     onClick={() => setChartType("pie")}
                     className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "pie"
-                      ? "bg-[#a63c71] text-white shadow-sm"
+                      ? "bg-[#502486] text-white shadow-sm"
                       : "text-gray-500 hover:text-gray-800"
                       }`}
                   >
@@ -1269,7 +1269,7 @@ export default function Dashboard() {
                   <button
                     onClick={() => setChartType("graph")}
                     className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "graph"
-                      ? "bg-[#a63c71] text-white shadow-sm"
+                      ? "bg-[#502486] text-white shadow-sm"
                       : "text-gray-500 hover:text-gray-800"
                       }`}
                   >
@@ -1359,8 +1359,8 @@ export default function Dashboard() {
                   <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#a63c71" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#a63c71" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
@@ -1372,7 +1372,7 @@ export default function Dashboard() {
                           return (
                             <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
                               <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
-                              <p className="font-semibold text-[#a63c71] m-0 mt-0.5">
+                              <p className="font-semibold text-[#502486] m-0 mt-0.5">
                                 {Number(payload[0].payload.kw).toFixed(2)} KW
                               </p>
                             </div>
@@ -1384,12 +1384,12 @@ export default function Dashboard() {
                     <Area
                       type="monotone"
                       dataKey="kw"
-                      stroke="#a63c71"
+                      stroke="#502486"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorKwGrad)"
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a63c71" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#a63c71" }}
+                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -1464,7 +1464,7 @@ export default function Dashboard() {
                     <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
                     <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
                     <Bar dataKey="inProgress" name="In Progress" fill="#f395c7" stackId="a" radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="won" name="Won" fill="#a63c71" stackId="a" radius={[0, 0, 0, 0]} />
+                    <Bar dataKey="won" name="Won" fill="#502486" stackId="a" radius={[0, 0, 0, 0]} />
                     <Bar dataKey="lost" name="Lost" fill="#bd5087" stackId="a" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -1545,10 +1545,10 @@ export default function Dashboard() {
                       type="monotone"
                       dataKey="completed"
                       name="Completed Follow-ups"
-                      stroke="#a63c71"
+                      stroke="#502486"
                       strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a63c71" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#a63c71" }}
+                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
                     />
                     <Line
                       type="monotone"
@@ -1636,7 +1636,7 @@ export default function Dashboard() {
 
               {revenueLoading ? (
                 <div className="h-[280px] flex items-center justify-center flex-grow">
-                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#a63c71] border-r-transparent"></div>
+                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
                 </div>
               ) : (
                 <div className="flex-grow mt-4 h-[280px]">
@@ -1649,7 +1649,7 @@ export default function Dashboard() {
                       <defs>
                         <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
-                          <stop offset="95%" stopColor="#a63c71" stopOpacity={0.9} />
+                          <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
                         </linearGradient>
                         <marker
                           id="arrow"
@@ -1660,7 +1660,7 @@ export default function Dashboard() {
                           markerHeight="6"
                           orient="auto-start-reverse"
                         >
-                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8d295b" />
+                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
                         </marker>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
@@ -1685,7 +1685,7 @@ export default function Dashboard() {
                                 <p className="font-bold text-gray-900">
                                   {payload[0].payload.name}
                                 </p>
-                                <p className="font-semibold text-[#a63c71]">
+                                <p className="font-semibold text-[#502486]">
                                   ₹{Number(payload[0].payload.amt).toLocaleString()}
                                 </p>
                               </div>
@@ -1703,7 +1703,7 @@ export default function Dashboard() {
                       <Line
                         type="monotone"
                         dataKey="lineAmt"
-                        stroke="#8d295b"
+                        stroke="#3e1b69"
                         strokeWidth={3}
                         dot={false}
                         activeDot={false}
@@ -1739,8 +1739,8 @@ export default function Dashboard() {
                   <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#a63c71" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#a63c71" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
@@ -1752,7 +1752,7 @@ export default function Dashboard() {
                           return (
                             <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
                               <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
-                              <p className="font-semibold text-[#a63c71]">
+                              <p className="font-semibold text-[#502486]">
                                 {Number(payload[0].payload.kw).toFixed(2)} KW
                               </p>
                             </div>
@@ -1764,12 +1764,12 @@ export default function Dashboard() {
                     <Area
                       type="monotone"
                       dataKey="kw"
-                      stroke="#a63c71"
+                      stroke="#502486"
                       strokeWidth={3}
                       fillOpacity={1}
                       fill="url(#colorKwGrad)"
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a63c71" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#a63c71" }}
+                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -1846,10 +1846,10 @@ export default function Dashboard() {
                       type="monotone"
                       dataKey="completed"
                       name="Completed Follow-ups"
-                      stroke="#a63c71"
+                      stroke="#502486"
                       strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a63c71" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#a63c71" }}
+                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
                     />
                     <Line
                       type="monotone"
@@ -1930,7 +1930,7 @@ export default function Dashboard() {
                   placeholder="Search product..."
                   value={stockSearch}
                   onChange={(e) => setStockSearch(e.target.value)}
-                  className="w-[240px] rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#a63c71] focus:border-[#a63c71]"
+                  className="w-[240px] rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                 />
                 {stockSearch && (
                   <button 
@@ -1944,7 +1944,7 @@ export default function Dashboard() {
               <button
                 onClick={fetchStockData}
                 disabled={isStockLoading}
-                className="flex items-center gap-2 rounded-xl bg-[#a63c71] hover:bg-[#8d295b] text-white font-semibold text-sm px-4 py-2 shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl bg-[#502486] hover:bg-[#3e1b69] text-white font-semibold text-sm px-4 py-2 shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`h-4 w-4 ${isStockLoading ? "animate-spin" : ""}`} />
                 Refresh
@@ -1952,7 +1952,7 @@ export default function Dashboard() {
               <button
                 onClick={exportLiveStock}
                 disabled={isStockLoading}
-                className="flex items-center gap-2 rounded-xl border border-[#a63c71] text-[#a63c71] hover:bg-[#a63c71]/10 font-semibold text-sm px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl border border-[#502486] text-[#502486] hover:bg-[#502486]/10 font-semibold text-sm px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-50"
               >
                 <Download className="h-4 w-4" />
                 Export
@@ -1963,9 +1963,9 @@ export default function Dashboard() {
           {isStockLoading ? (
             <div className="flex items-center justify-center py-20">
               <div className="relative flex h-14 w-14 items-center justify-center">
-                <div className="absolute inset-0 rounded-full border-[3px] border-[#a63c71]/10"></div>
-                <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#a63c71] animate-spin" style={{ animationDuration: '0.8s' }}></div>
-                <div className="h-2 w-2 rounded-full bg-[#a63c71] animate-pulse"></div>
+                <div className="absolute inset-0 rounded-full border-[3px] border-[#502486]/10"></div>
+                <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#502486] animate-spin" style={{ animationDuration: '0.8s' }}></div>
+                <div className="h-2 w-2 rounded-full bg-[#502486] animate-pulse"></div>
               </div>
             </div>
           ) : (
@@ -1979,10 +1979,10 @@ export default function Dashboard() {
                   {Object.entries(groupedStock).map(([catKey, products]: [string, any]) => (
                     <div 
                       key={catKey}
-                      className="bg-white rounded-2xl border border-[#a63c71]/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col min-h-[180px]"
+                      className="bg-white rounded-2xl border border-[#502486]/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col min-h-[180px]"
                     >
                       {/* Category Header */}
-                      <div className="bg-[#a63c71] py-2 px-4 text-center">
+                      <div className="bg-[#502486] py-2 px-4 text-center">
                         <span className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wider block truncate" title={catKey}>
                           {catKey}
                         </span>
@@ -1993,7 +1993,7 @@ export default function Dashboard() {
                         {products.map((prod: any) => (
                           <div 
                             key={prod._id}
-                            className="flex hover:bg-[#a63c71]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white"
+                            className="flex hover:bg-[#502486]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white"
                           >
                             <div className="flex-1 p-3 text-xs font-bold text-gray-700 uppercase flex items-center">
                               {prod.name}

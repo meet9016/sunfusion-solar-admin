@@ -381,7 +381,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
     Swal.fire({
       html: `
         <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                     <polyline points="16 17 21 12 16 7"></polyline>
@@ -404,7 +404,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
         popup: 'rounded-[24px] shadow-2xl border border-gray-100',
         htmlContainer: 'm-0 p-0',
         actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-        confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+        confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
         cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
       }
     }).then((result) => {
@@ -564,7 +564,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
               className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-gray-50 transition-all text-left group"
               title="Click for account options"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#a63c71]/40 bg-gray-50 shadow-inner group-hover:ring-2 group-hover:ring-[#a63c71]/30 transition-all">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#502486]/40 bg-gray-50 shadow-inner group-hover:ring-2 group-hover:ring-[#502486]/30 transition-all">
                 {currentUser.profileImage ? (
                   <img
                     src={currentUser.profileImage.startsWith('http') ? currentUser.profileImage : `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/StaffProfileImages/${currentUser.profileImage}`}
@@ -578,7 +578,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
                     }}
                   />
                 ) : (
-                  <span className="text-sm font-bold text-[#a63c71] uppercase">
+                  <span className="text-sm font-bold text-[#502486] uppercase">
                     {currentUser.fullName?.charAt(0) || '?'}
                   </span>
                 )}
@@ -587,7 +587,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
                 <span className="text-sm font-semibold text-gray-900 leading-tight">
                   {currentUser.fullName}
                 </span>
-                <span className="text-[10px] font-medium text-[#a63c71] bg-[#a63c71]/10 px-1.5 py-0.5 rounded-md mt-0.5 w-fit uppercase tracking-wider">
+                <span className="text-[10px] font-medium text-[#502486] bg-[#502486]/10 px-1.5 py-0.5 rounded-md mt-0.5 w-fit uppercase tracking-wider">
                   {currentUser.role?.roleName || 'Staff'}
                 </span>
               </div>
@@ -603,7 +603,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
                   {currentUser.email && (
                     <p className="text-xs text-white/80 truncate mt-0.5">{currentUser.email}</p>
                   )}
-                  <span className="inline-block text-[10px] font-semibold text-[#a63c71] bg-white px-2 py-0.5 rounded-full mt-2 uppercase tracking-wide">
+                  <span className="inline-block text-[10px] font-semibold text-[#502486] bg-white px-2 py-0.5 rounded-full mt-2 uppercase tracking-wide">
                     {currentUser.role?.roleName || 'Staff'}
                   </span>
                 </div>
@@ -615,9 +615,9 @@ export default function Header({ toggleSidebar }: HeaderProps) {
                       setShowProfileMenu(false);
                       setShowChangePassword(true);
                     }}
-                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-[#a63c71]/10 hover:text-[#a63c71] transition-colors"
+                    className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-gray-700 hover:bg-[#502486]/10 hover:text-[#502486] transition-colors"
                   >
-                    <KeyRound className="w-4 h-4 text-[#a63c71]" />
+                    <KeyRound className="w-4 h-4 text-[#502486]" />
                     <span>Change Password</span>
                   </button>
 
@@ -641,7 +641,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
         {/* Change Password Quick Button */}
         <button
           onClick={() => setShowChangePassword(true)}
-          className="flex items-center justify-center h-10 w-10 rounded-full hover:bg-[#a63c71]/10 transition-all duration-200 text-gray-600 hover:text-[#a63c71]"
+          className="flex items-center justify-center h-10 w-10 rounded-full hover:bg-[#502486]/10 transition-all duration-200 text-gray-600 hover:text-[#502486]"
           title="Change Password"
         >
           <KeyRound className="h-5 w-5" />

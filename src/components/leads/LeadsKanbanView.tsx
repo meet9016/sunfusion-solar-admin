@@ -426,7 +426,7 @@ export default function LeadsKanbanView({
         const result = await Swal.fire({
             html: `
                 <div class="flex flex-col items-center text-center">
-                    <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
                             <path d="M3 3v5h5"/>
@@ -448,7 +448,7 @@ export default function LeadsKanbanView({
                 popup: 'rounded-[24px] shadow-2xl border border-gray-100',
                 htmlContainer: 'm-0 p-0',
                 actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-                confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+                confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
                 cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
             }
         });
@@ -791,26 +791,26 @@ export default function LeadsKanbanView({
                         <div className="p-6 space-y-4">
                             <div className="space-y-1 text-left">
                                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                                    <X className="w-4 h-4 text-[#A63C71]" /> Remove Reason
+                                    <X className="w-4 h-4 text-[#502486]" /> Remove Reason
                                 </label>
                                 <input
                                     type="text"
                                     placeholder="Enter reason for marking lead as lost"
                                     value={lostModalData.reason}
                                     onChange={e => setLostModalData(p => ({ ...p, reason: e.target.value }))}
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A63C71] focus:border-[#A63C71]"
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                                 />
                             </div>
                             <div className="space-y-1 text-left">
                                 <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                                    <Calendar className="w-4 h-4 text-[#A63C71]" /> Lost Date
+                                    <Calendar className="w-4 h-4 text-[#502486]" /> Lost Date
                                 </label>
                                 <DatePicker
                                     selected={lostModalData.date ? new Date(lostModalData.date) : null}
                                     onChange={(date: Date | null) => setLostModalData(p => ({ ...p, date: date ? date.toISOString().split('T')[0] : '' }))}
                                     placeholderText="dd-mm-yyyy"
                                     dateFormat="dd-MM-yyyy"
-                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A63C71] focus:border-[#A63C71]"
+                                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                                     wrapperClassName="w-full"
                                 />
                             </div>
@@ -819,7 +819,7 @@ export default function LeadsKanbanView({
                             <button
                                 onClick={confirmMarkLost}
                                 disabled={!lostModalData.reason || !lostModalData.date}
-                                className="px-6 py-2 bg-[#A63C71] text-white font-medium rounded hover:bg-[#8f325f] disabled:opacity-50 transition-colors"
+                                className="px-6 py-2 bg-[#502486] text-white font-medium rounded hover:bg-[#3e1b69] disabled:opacity-50 transition-colors"
                             >
                                 Yes, Confirm
                             </button>

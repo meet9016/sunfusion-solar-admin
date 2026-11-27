@@ -326,7 +326,7 @@ export default function LeadAddDialog({
               type="submit"
               form="lead-form"
               disabled={formik.isSubmitting || loading || !formik.isValid}
-              className="min-w-[80px] cursor-pointer rounded-lg bg-[#a63c71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] disabled:opacity-50"
+              className="min-w-[80px] cursor-pointer rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] disabled:opacity-50"
             >
               {formik.isSubmitting ? 'Saving...' : mode === 'edit' ? 'Update Lead' : 'Save Lead'}
             </button>
@@ -335,7 +335,7 @@ export default function LeadAddDialog({
       >
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#a63c71] border-t-transparent" />
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[#502486] border-t-transparent" />
           </div>
         ) : (
           <form id="lead-form" onSubmit={formik.handleSubmit} className="space-y-4">
@@ -558,7 +558,7 @@ export default function LeadAddDialog({
                 name="isActive"
                 checked={formik.values.isActive}
                 onChange={formik.handleChange}
-                className="h-4 w-4 rounded border-gray-300 text-[#A63C71] focus:ring-[#A63C71]"
+                className="h-4 w-4 rounded border-gray-300 text-[#502486] focus:ring-[#502486]"
               />
               <span className="text-sm font-medium text-gray-700">Active Lead</span>
             </label>

@@ -168,7 +168,7 @@ export default function LeadAssignStockDialog({ isOpen, onClose, lead, onSuccess
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100 bg-gray-50/50 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#A63C71]/10 text-[#A63C71] rounded-lg">
+            <div className="p-2 bg-[#502486]/10 text-[#502486] rounded-lg">
               <PackagePlus className="h-5 w-5" />
             </div>
             <div>
@@ -205,17 +205,17 @@ export default function LeadAssignStockDialog({ isOpen, onClose, lead, onSuccess
                     const totalAssigned = assignedTotals[p._id] || 0;
 
                     return (
-                      <div key={p._id} className="border border-gray-200 rounded-lg p-2.5 bg-white shadow-sm hover:border-[#A63C71] transition-colors flex flex-col h-[115px]">
+                      <div key={p._id} className="border border-gray-200 rounded-lg p-2.5 bg-white shadow-sm hover:border-[#502486] transition-colors flex flex-col h-[115px]">
                         <div className="flex justify-between items-start mb-2 gap-1 overflow-hidden">
                           <label className="text-[13px] font-semibold text-gray-800 leading-tight line-clamp-2" title={p.name}>{p.name}</label>
                           {totalAssigned > 0 && (
-                            <span className="text-[10px] font-bold text-[#A63C71] bg-[#A63C71]/10 px-1.5 py-0.5 rounded whitespace-nowrap" title="Total previously assigned">
+                            <span className="text-[10px] font-bold text-[#502486] bg-[#502486]/10 px-1.5 py-0.5 rounded whitespace-nowrap" title="Total previously assigned">
                               Total: {totalAssigned}
                             </span>
                           )}
                         </div>
                       
-                      <div className="mt-auto flex border border-gray-300 rounded overflow-hidden shadow-inner h-[40px] focus-within:ring-1 focus-within:ring-[#A63C71] focus-within:border-transparent">
+                      <div className="mt-auto flex border border-gray-300 rounded overflow-hidden shadow-inner h-[40px] focus-within:ring-1 focus-within:ring-[#502486] focus-within:border-transparent">
                         <div className="w-[60%] relative flex items-center justify-center">
                           <input
                             type="number"
@@ -245,12 +245,12 @@ export default function LeadAssignStockDialog({ isOpen, onClose, lead, onSuccess
                             placeholder={p.unit && p.unit !== 'Qty' ? p.unit : 'Qty'}
                           />
                           {val !== "" && p.unit && p.unit !== 'Qty' && (
-                            <span className="absolute bottom-0 right-1 text-[9px] text-[#A63C71]/60 font-bold pointer-events-none z-0">
+                            <span className="absolute bottom-0 right-1 text-[9px] text-[#502486]/60 font-bold pointer-events-none z-0">
                               {p.unit}
                             </span>
                           )}
                         </div>
-                        <div className={`w-[40%] border-l border-gray-300 px-1 py-1 flex flex-col items-center justify-center text-[11px] font-bold leading-tight ${numVal > 0 ? 'bg-[#A63C71]/10 text-[#A63C71]' : 'bg-gray-50 text-gray-600'}`}>
+                        <div className={`w-[40%] border-l border-gray-300 px-1 py-1 flex flex-col items-center justify-center text-[11px] font-bold leading-tight ${numVal > 0 ? 'bg-[#502486]/10 text-[#502486]' : 'bg-gray-50 text-gray-600'}`}>
                           <span>Rem</span>
                           <span>{remaining}</span>
                         </div>
@@ -271,7 +271,7 @@ export default function LeadAssignStockDialog({ isOpen, onClose, lead, onSuccess
                     id="stock-note-input"
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A63C71] focus:border-[#A63C71]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                     placeholder="Installation notes..."
                   />
                 </div>
@@ -279,7 +279,7 @@ export default function LeadAssignStockDialog({ isOpen, onClose, lead, onSuccess
                 <button
                   type="submit"
                   disabled={loading || Object.values(quantities).filter((v) => typeof v === "number" && v > 0).length === 0}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#A63C71] hover:bg-[#8B325E] text-white px-6 py-2.5 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#502486] hover:bg-[#8B325E] text-white px-6 py-2.5 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                 >
                   {loading ? (
                     <>

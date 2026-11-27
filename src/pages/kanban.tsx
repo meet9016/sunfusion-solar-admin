@@ -1648,14 +1648,14 @@ export default function LeadsPage() {
               <div className="p-6 space-y-4">
                 <div className="space-y-1 text-left">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                    <span className="text-[#A63C71]">✖</span> Remove Reason
+                    <span className="text-[#502486]">✖</span> Remove Reason
                   </label>
                   <input
                     type="text"
                     placeholder="Enter reason for marking lead as lost"
                     value={lostModalData.reason}
                     onChange={e => setLostModalData(p => ({ ...p, reason: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A63C71] focus:border-[#A63C71]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                   />
                 </div>
                 <div className="space-y-1 text-left">
@@ -1667,7 +1667,7 @@ export default function LeadsPage() {
                     onChange={(date: Date | null) => setLostModalData(p => ({ ...p, date: date ? date.toISOString().split('T')[0] : '' }))}
                     placeholderText="dd-mm-yyyy"
                     dateFormat="dd-MM-yyyy"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A63C71] focus:border-[#A63C71]"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
                     wrapperClassName="w-full"
                   />
                 </div>
@@ -1676,7 +1676,7 @@ export default function LeadsPage() {
                 <button
                   onClick={confirmMarkLost}
                   disabled={!lostModalData.reason || !lostModalData.date}
-                  className="px-6 py-2 bg-[#A63C71] text-white font-medium rounded hover:bg-[#8f325f] disabled:opacity-50 transition-colors"
+                  className="px-6 py-2 bg-[#502486] text-white font-medium rounded hover:bg-[#3e1b69] disabled:opacity-50 transition-colors"
                 >
                   Yes, Confirm
                 </button>

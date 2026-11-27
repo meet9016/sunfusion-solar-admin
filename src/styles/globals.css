@@ -5,8 +5,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --primary: #7d558f;
-  --secondary: #a63c71;
+  --primary: #502486;
+  --secondary: #502486;
   /* --scrollbar-track: #f5f5f5;
   --scrollbar-thumb: #eeeeee;
   --scrollbar-thumb-hover: #dddddd; */
@@ -326,7 +326,7 @@ button {
 /* Subtle background for dates in-between the selected range */
 .react-datepicker__day--in-range:not(.react-datepicker__day--range-start):not(.react-datepicker__day--range-end),
 .react-datepicker__day--in-selecting-range:not(.react-datepicker__day--selecting-range-start):not(.react-datepicker__day--selecting-range-end) {
-  background-color: rgba(166, 60, 113, 0.15) !important;
+  background-color: rgba(80, 36, 134, 0.15) !important;
   color: var(--secondary) !important;
   border-radius: 0 !important;
 }
@@ -395,18 +395,18 @@ button {
 }
 
 .react-datepicker__time-container .react-datepicker__time .react-datepicker__time-box ul.react-datepicker__time-list li.react-datepicker__time-list-item:hover {
-  background-color: rgba(166, 60, 113, 0.1) !important;
+  background-color: rgba(80, 36, 134, 0.1) !important;
   color: var(--secondary) !important;
 }
 
 input[type="time"],
 input[type="date"],
 input[type="datetime-local"] {
-  accent-color: #A63C71;
+  accent-color: #502486;
 }
 
 input[type="time"]::-webkit-calendar-picker-indicator {
-  filter: hue-rotate(320deg) saturate(200%);
+  filter: hue-rotate(270deg) saturate(200%);
 }
 
 .recharts-wrapper,

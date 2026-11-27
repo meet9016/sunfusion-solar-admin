@@ -61,7 +61,7 @@ export default function CustomTimePicker({ value, onChange, className = '', plac
   return (
     <div className="relative w-full" ref={containerRef}>
       <div 
-        className={`flex items-center justify-between w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm bg-white cursor-pointer transition-all ${isOpen ? 'ring-1 ring-[#A63C71] border-[#A63C71]' : 'hover:border-gray-400'} ${className}`}
+        className={`flex items-center justify-between w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm bg-white cursor-pointer transition-all ${isOpen ? 'ring-1 ring-[#502486] border-[#502486]' : 'hover:border-gray-400'} ${className}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className={displayString ? 'text-gray-900' : 'text-gray-400'}>
@@ -79,7 +79,7 @@ export default function CustomTimePicker({ value, onChange, className = '', plac
               <div 
                 key={h}
                 onClick={() => handleSelect('hh', h)}
-                className={`py-2 text-center text-sm cursor-pointer transition-colors ${hh === h ? 'bg-[#A63C71] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
+                className={`py-2 text-center text-sm cursor-pointer transition-colors ${hh === h ? 'bg-[#502486] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
               >
                 {h}
               </div>
@@ -92,7 +92,7 @@ export default function CustomTimePicker({ value, onChange, className = '', plac
               <div 
                 key={m}
                 onClick={() => handleSelect('mm', m)}
-                className={`py-2 text-center text-sm cursor-pointer transition-colors ${mm === m ? 'bg-[#A63C71] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
+                className={`py-2 text-center text-sm cursor-pointer transition-colors ${mm === m ? 'bg-[#502486] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
               >
                 {m}
               </div>
@@ -105,7 +105,7 @@ export default function CustomTimePicker({ value, onChange, className = '', plac
               <div 
                 key={a}
                 onClick={() => handleSelect('ap', a)}
-                className={`py-3 text-center text-sm cursor-pointer transition-colors ${ap === a ? 'bg-[#A63C71] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
+                className={`py-3 text-center text-sm cursor-pointer transition-colors ${ap === a ? 'bg-[#502486] text-white font-medium' : 'text-gray-700 hover:bg-gray-100'}`}
               >
                 {a}
               </div>

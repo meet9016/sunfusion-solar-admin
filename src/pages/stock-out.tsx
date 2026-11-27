@@ -299,14 +299,14 @@ export function StockOutContent() {
               dateFormat="MMMM yyyy"
               showMonthYearPicker
               placeholderText="Select Month"
-              className="pl-3 pr-8 h-[38px] rounded-[4px] border border-gray-300 bg-white text-sm font-medium text-gray-800 !outline-none focus:!border-[#A63C71] focus:!ring-1 focus:!ring-[#A63C71] transition-all cursor-pointer w-[150px]"
+              className="pl-3 pr-8 h-[38px] rounded-[4px] border border-gray-300 bg-white text-sm font-medium text-gray-800 !outline-none focus:!border-[#502486] focus:!ring-1 focus:!ring-[#502486] transition-all cursor-pointer w-[150px]"
               isClearable
             />
           </div>
           </div>
           <button
             onClick={exportToExcel}
-            className="flex items-center justify-center gap-2 h-[38px] px-4 rounded-lg bg-[#A63C71] text-white hover:bg-[#8f325f] transition-colors font-medium text-sm shadow-sm"
+            className="flex items-center justify-center gap-2 h-[38px] px-4 rounded-lg bg-[#502486] text-white hover:bg-[#3e1b69] transition-colors font-medium text-sm shadow-sm"
           >
             <Download size={16} />
             Export to Excel

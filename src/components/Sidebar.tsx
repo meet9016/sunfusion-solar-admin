@@ -29,7 +29,7 @@ import { useAppSelector } from '@/redux/hooks';
 import axios from "axios";
 import { baseUrl, clearAuthToken, getAuthToken } from "@/config";
 import Swal from 'sweetalert2';
-import smsLogo from '../../public/logo/solar (2).png';
+import smsLogo from '../../public/logo/main-logo.png';
 interface SidebarProps {
   isOpen: boolean;
   toggleSidebar: () => void;
@@ -174,7 +174,7 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
     Swal.fire({
       html: `
         <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                     <polyline points="16 17 21 12 16 7"></polyline>
@@ -197,7 +197,7 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
         popup: 'rounded-[24px] shadow-2xl border border-gray-100',
         htmlContainer: 'm-0 p-0',
         actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-        confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+        confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
         cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
       }
     }).then((result) => {
@@ -246,9 +246,9 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen bg-gradient-to-b from-[#4b6cb7] via-[#7b558f] to-[#a63c71] text-white shadow-2xl ${mounted ? 'transition-all duration-300 ease-in-out' : ''} ${isOpen
-            ? 'w-64 translate-x-0'
-            : 'w-64 -translate-x-full md:w-20 md:translate-x-0'
+        className={`fixed top-0 left-0 z-40 h-screen bg-gradient-to-b from-[#170a38] via-[#2d124d] to-[#502486] text-white shadow-2xl ${mounted ? 'transition-all duration-300 ease-in-out' : ''} ${isOpen
+          ? 'w-64 translate-x-0'
+          : 'w-64 -translate-x-full md:w-20 md:translate-x-0'
           }`}
       >
         <div className="flex h-full flex-col">
@@ -261,7 +261,7 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
               <div className="flex-1 flex items-center justify-center ml-8">
                 <img
                   src={smsLogo.src}
-                  alt="SMS Logo"
+                  alt="Sun Fusion Solar"
                   className="h-16 w-auto max-w-[240px] object-contain shrink-0 scale-[1.1]"
                 />
               </div>
@@ -296,8 +296,8 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
                         <button
                           onClick={() => toggleExpand(item.label)}
                           className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 group ${expanded
-                              ? 'bg-white/10 text-white'
-                              : 'text-white/70 hover:bg-white/5 hover:text-white'
+                            ? 'bg-white/10 text-white'
+                            : 'text-white/70 hover:bg-white/5 hover:text-white'
                             }`}
                         >
                           <Icon className={`h-5 w-5 flex-shrink-0 transition-transform group-hover:scale-110 ${expanded ? 'text-white' : 'text-white/70'
@@ -322,11 +322,11 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
                                   <button
                                     onClick={() => handleNavigation(child.path)}
                                     className={`flex w-full items-center gap-3 rounded-lg px-4 py-2.5 text-sm transition-all duration-200 group ${isChildActive
-                                        ? 'bg-gradient-to-r from-[#0f3c70]/20 to-[#0f2f5a]/20 text-white border border-white/10'
-                                        : 'text-white/60 hover:bg-white/5 hover:text-white'
+                                      ? 'bg-white/15 text-white border border-white/15 shadow-sm'
+                                      : 'text-white/60 hover:bg-white/5 hover:text-white'
                                       }`}
                                   >
-                                    <ChildIcon className={`h-4 w-4 flex-shrink-0 transition-transform group-hover:scale-110 ${isChildActive ? 'text-[#9f7cff]' : 'text-white/60'
+                                    <ChildIcon className={`h-4 w-4 flex-shrink-0 transition-transform group-hover:scale-110 ${isChildActive ? 'text-[#f5be57]' : 'text-white/60'
                                       }`} />
                                     <span className="text-sm">{child.label}</span>
                                   </button>
@@ -340,8 +340,8 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
                       <button
                         onClick={() => handleNavigation(item.path)}
                         className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-4 py-3 transition-all duration-200 group ${isItemActive
-                            ? 'bg-white/20 text-white shadow-md'
-                            : 'text-white/80 hover:bg-white/10 hover:text-white'
+                          ? 'bg-white/20 text-white shadow-md'
+                          : 'text-white/80 hover:bg-white/10 hover:text-white'
                           }`}
                       >
                         <Icon className={`h-5 w-5 flex-shrink-0 transition-transform group-hover:scale-110 ${isItemActive ? 'text-white' : 'text-white/80'

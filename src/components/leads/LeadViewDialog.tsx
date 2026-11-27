@@ -842,7 +842,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
     const result = await Swal.fire({
       html: `
         <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
@@ -867,7 +867,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
         popup: 'rounded-[24px] shadow-2xl border border-gray-100',
         htmlContainer: 'm-0 p-0',
         actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-        confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+        confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
         cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
       }
     });
@@ -919,7 +919,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
     const result = await Swal.fire({
       html: `
         <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
@@ -944,7 +944,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
         popup: 'rounded-[24px] shadow-2xl border border-gray-100',
         htmlContainer: 'm-0 p-0',
         actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-        confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+        confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
         cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
       }
     });
@@ -970,7 +970,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
     const result = await Swal.fire({
       html: `
         <div class="flex flex-col items-center text-center">
-            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#A63C71]/10 text-[#A63C71] mb-3">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center bg-[#502486]/10 text-[#502486] mb-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 6h18"></path>
                     <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
@@ -995,7 +995,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
         popup: 'rounded-[24px] shadow-2xl border border-gray-100',
         htmlContainer: 'm-0 p-0',
         actions: 'flex w-full gap-3 mt-6 mb-0 p-0',
-        confirmButton: 'flex-1 bg-[#A63C71] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#8f325f] transition-all m-0 outline-none focus:ring-2 focus:ring-[#A63C71]/50 focus:ring-offset-1 border-0',
+        confirmButton: 'flex-1 bg-[#502486] text-white font-semibold rounded-xl px-4 py-2.5 hover:bg-[#3e1b69] transition-all m-0 outline-none focus:ring-2 focus:ring-[#502486]/50 focus:ring-offset-1 border-0',
         cancelButton: 'flex-1 bg-white border border-gray-200 text-gray-700 font-semibold rounded-xl px-4 py-2.5 hover:bg-gray-50 transition-all m-0 outline-none focus:ring-2 focus:ring-gray-200'
       }
     });
@@ -1181,7 +1181,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="rounded-lg bg-[#a63c71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] disabled:opacity-50 cursor-pointer transition-all shadow-sm"
+                className="rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] disabled:opacity-50 cursor-pointer transition-all shadow-sm"
               >
                 {saving ? 'Saving...' : 'Save Changes'}
               </button>
@@ -1267,7 +1267,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                         name="visit"
                         checked={visitDone === true}
                         onChange={() => handleVisitChange(true)}
-                        className="w-4 h-4 accent-[#a63c71] cursor-pointer"
+                        className="w-4 h-4 accent-[#502486] cursor-pointer"
                         disabled={!canUpdateLead}
                       />
                       <span className="text-sm font-medium text-gray-700">Yes</span>
@@ -1278,7 +1278,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                         name="visit"
                         checked={visitDone === false}
                         onChange={() => handleVisitChange(false)}
-                        className="w-4 h-4 accent-[#a63c71] cursor-pointer"
+                        className="w-4 h-4 accent-[#502486] cursor-pointer"
                         disabled={!canUpdateLead}
                       />
                       <span className="text-sm font-medium text-gray-700">No</span>
@@ -1301,7 +1301,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                         }}
                         placeholderText="mm/dd/yyyy"
                         dateFormat="MM/dd/yyyy"
-                        className="w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-white focus:outline-none focus:border-[#a63c71] cursor-pointer"
+                        className="w-full rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 bg-white focus:outline-none focus:border-[#502486] cursor-pointer"
                         wrapperClassName="w-[140px]"
                         popperPlacement="bottom-start"
                         disabled={!canUpdateLead}
@@ -1367,13 +1367,13 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                           onChange={(e) => setFollowupNote(e.target.value)}
                           placeholder="Describe the interaction..."
                           rows={3}
-                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-1 focus:ring-[#A63C71] focus:border-[#A63C71] transition-all outline-none resize-none"
+                          className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:ring-1 focus:ring-[#502486] focus:border-[#502486] transition-all outline-none resize-none"
                         />
                       </div>
                       <button
                         onClick={handleAddFollowup}
                         disabled={!followupNote.trim() || addingFollowup}
-                        className="mt-3 w-full rounded-lg bg-[#A63C71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
+                        className="mt-3 w-full rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
                       >
                         {addingFollowup ? (
                           <span className="flex items-center justify-center gap-2">
@@ -1533,7 +1533,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                         <button
                           type="button"
                           disabled={saving}
-                          className="rounded-lg bg-[#a63c71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] flex items-center justify-center gap-2 transition-colors pointer-events-none relative z-0"
+                          className="rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] flex items-center justify-center gap-2 transition-colors pointer-events-none relative z-0"
                         >
                           + Add Attachments
                         </button>
@@ -1646,7 +1646,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                       setEditQuotationIndex(null);
                       setQuotationOpen(true);
                     }}
-                    className="rounded-lg bg-[#a63c71] px-4 py-2 text-sm font-semibold text-white hover:bg-[#8f325f] flex items-center justify-center gap-2 transition-colors"
+                    className="rounded-lg bg-[#502486] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3e1b69] flex items-center justify-center gap-2 transition-colors"
                   >
                     <FileText className="h-4 w-4" /> Add Quotation
                   </button>

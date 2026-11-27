@@ -13,7 +13,7 @@ import {
   FiMoreVertical,
   FiRefreshCw
 } from 'react-icons/fi';
-import smsLogo from '../../public/logo/solar (2).png';
+import smsLogo from '../../public/logo/main-logo.png';
 
 export interface Column<T> {
   key: keyof T | string;
@@ -307,50 +307,50 @@ export default function DataTable<T extends Record<string, any>>({
           <tbody className="divide-y divide-gray-50 bg-white">
             {loading ? (
               <tr>
-                  <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center">
-                    <div className="flex min-h-[300px] flex-col items-center justify-center">
-  <div className="relative flex items-center justify-center">
-    {/* Outer Glow */}
-    <div className="absolute h-32 w-32 rounded-full bg-[#A63C71]/10 blur-2xl"></div>
+                <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center">
+                  <div className="flex min-h-[300px] flex-col items-center justify-center">
+                    <div className="relative flex items-center justify-center">
+                      {/* Outer Glow */}
+                      <div className="absolute h-32 w-32 rounded-full bg-[#502486]/10 blur-2xl"></div>
 
-    {/* Static Circle */}
-    <div className="absolute h-24 w-24 rounded-full border-2 border-[#A63C71]/20"></div>
+                      {/* Static Circle */}
+                      <div className="absolute h-24 w-24 rounded-full border-2 border-[#502486]/20"></div>
 
-    {/* Spinning Ring */}
-    <div
-      className="absolute h-24 w-24 rounded-full border-[3px] border-transparent border-t-[#A63C71] border-r-[#A63C71] animate-spin"
-      style={{ animationDuration: "1s" }}
-    ></div>
+                      {/* Spinning Ring */}
+                      <div
+                        className="absolute h-24 w-24 rounded-full border-[3px] border-transparent border-t-[#502486] border-r-[#502486] animate-spin"
+                        style={{ animationDuration: "1s" }}
+                      ></div>
 
-    {/* Inner Circle */}
-    <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-xl ring-4 ring-[#A63C71]/10">
-      <img
-        src={smsLogo.src}
-        alt="Loading"
-        className="h-10 w-auto object-contain animate-pulse"
-      />
-    </div>
-  </div>
+                      {/* Inner Circle */}
+                      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-xl ring-4 ring-[#502486]/10">
+                        <img
+                          src={smsLogo.src}
+                          alt="Loading"
+                          className="h-10 w-auto object-contain animate-pulse"
+                        />
+                      </div>
+                    </div>
 
-  {/* Loading Text */}
-  <div className="mt-8 flex flex-col items-center">
-    <h3 className="text-base font-semibold tracking-wide text-[#A63C71]">
-      Loading Your Data
-    </h3>
+                    {/* Loading Text */}
+                    <div className="mt-8 flex flex-col items-center">
+                      <h3 className="text-base font-semibold tracking-wide text-[#502486]">
+                        Loading Your Data
+                      </h3>
 
-    <p className="mt-1 text-sm text-gray-500">
-      Please wait while we fetch the latest information...
-    </p>
+                      <p className="mt-1 text-sm text-gray-500">
+                        Please wait while we fetch the latest information...
+                      </p>
 
-    {/* Animated Dots */}
-    <div className="mt-5 flex gap-2">
-      <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#A63C71] [animation-delay:-0.3s]"></span>
-      <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#A63C71] [animation-delay:-0.15s]"></span>
-      <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#A63C71]"></span>
-    </div>
-  </div>
-</div>
-                  </td>
+                      {/* Animated Dots */}
+                      <div className="mt-5 flex gap-2">
+                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.3s]"></span>
+                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.15s]"></span>
+                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486]"></span>
+                      </div>
+                    </div>
+                  </div>
+                </td>
               </tr>
             ) : displayedData.length === 0 ? (
               <tr>
@@ -421,11 +421,10 @@ export default function DataTable<T extends Record<string, any>>({
                                     if (isEditable) onEdit(row);
                                   }}
                                   disabled={!isEditable}
-                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${
-                                    !isEditable
-                                      ? 'text-gray-300 opacity-50 cursor-not-allowed'
-                                      : 'text-green-600 hover:bg-green-600 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 active:scale-95'
-                                  }`}
+                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isEditable
+                                    ? 'text-gray-300 opacity-50 cursor-not-allowed'
+                                    : 'text-green-600 hover:bg-green-600 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 active:scale-95'
+                                    }`}
                                   title={!isEditable ? "Cannot edit this item" : "Edit"}
                                 >
                                   <FiEdit className={`h-4 w-4 ${isEditable ? 'group-hover:scale-110' : ''} transition-transform`} />
@@ -439,40 +438,39 @@ export default function DataTable<T extends Record<string, any>>({
                                     if (isDeletable) onDelete(row);
                                   }}
                                   disabled={!isDeletable}
-                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${
-                                    !isDeletable
-                                      ? 'text-gray-300 opacity-50 cursor-not-allowed'
-                                      : 'text-red-600 hover:bg-red-500 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95'
-                                  }`}
+                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isDeletable
+                                    ? 'text-gray-300 opacity-50 cursor-not-allowed'
+                                    : 'text-red-600 hover:bg-red-500 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95'
+                                    }`}
                                   title={!isDeletable ? "Cannot delete this item" : "Delete"}
                                 >
                                   <FiTrash2 className={`h-4 w-4 ${isDeletable ? 'group-hover:scale-110' : ''} transition-transform`} />
                                 </button>
                               )}
 
-                        {/* EXTRA ACTIONS */}
-                        {extraActions?.filter(act => !act.show || act.show(row)).map((act, idx) => {
-                          const colors: Record<string, { base: string; hover: string; ring: string }> = {
-                            blue:    { base: 'text-blue-600',   hover: 'hover:bg-blue-600',   ring: 'focus:ring-blue-500' },
-                            green:   { base: 'text-green-600',  hover: 'hover:bg-green-600',  ring: 'focus:ring-green-500' },
-                            red:     { base: 'text-red-600',    hover: 'hover:bg-red-500',    ring: 'focus:ring-red-500' },
-                            orange:  { base: 'text-orange-600', hover: 'hover:bg-orange-500', ring: 'focus:ring-orange-500' },
-                            purple:  { base: 'text-purple-600', hover: 'hover:bg-purple-600', ring: 'focus:ring-purple-500' },
-                            emerald: { base: 'text-emerald-600', hover: 'hover:bg-emerald-500', ring: 'focus:ring-emerald-500' },
-                          };
-                          const c = colors[act.color || 'blue'] || colors.blue;
-                          return (
-                            <button
-                              key={idx}
-                              onClick={() => act.onClick(row)}
-                              className={`group h-9 min-w-[36px] flex items-center justify-center gap-1.5 rounded-lg bg-gray-100 border border-transparent ${c.base} ${c.hover} ${c.ring} hover:text-white hover:border-transparent px-3 transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95`}
-                              title={act.label}
-                            >
-                              {act.icon && <span className="transition-colors group-hover:text-white">{act.icon}</span>}
-                              {act.label && <span className="text-xs font-semibold group-hover:text-white">{act.label}</span>}
-                            </button>
-                          );
-                        })}
+                              {/* EXTRA ACTIONS */}
+                              {extraActions?.filter(act => !act.show || act.show(row)).map((act, idx) => {
+                                const colors: Record<string, { base: string; hover: string; ring: string }> = {
+                                  blue: { base: 'text-blue-600', hover: 'hover:bg-blue-600', ring: 'focus:ring-blue-500' },
+                                  green: { base: 'text-green-600', hover: 'hover:bg-green-600', ring: 'focus:ring-green-500' },
+                                  red: { base: 'text-red-600', hover: 'hover:bg-red-500', ring: 'focus:ring-red-500' },
+                                  orange: { base: 'text-orange-600', hover: 'hover:bg-orange-500', ring: 'focus:ring-orange-500' },
+                                  purple: { base: 'text-purple-600', hover: 'hover:bg-purple-600', ring: 'focus:ring-purple-500' },
+                                  emerald: { base: 'text-emerald-600', hover: 'hover:bg-emerald-500', ring: 'focus:ring-emerald-500' },
+                                };
+                                const c = colors[act.color || 'blue'] || colors.blue;
+                                return (
+                                  <button
+                                    key={idx}
+                                    onClick={() => act.onClick(row)}
+                                    className={`group h-9 min-w-[36px] flex items-center justify-center gap-1.5 rounded-lg bg-gray-100 border border-transparent ${c.base} ${c.hover} ${c.ring} hover:text-white hover:border-transparent px-3 transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95`}
+                                    title={act.label}
+                                  >
+                                    {act.icon && <span className="transition-colors group-hover:text-white">{act.icon}</span>}
+                                    {act.label && <span className="text-xs font-semibold group-hover:text-white">{act.label}</span>}
+                                  </button>
+                                );
+                              })}
                             </>
                           );
                         })()}
@@ -496,7 +494,7 @@ export default function DataTable<T extends Record<string, any>>({
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setPageSizeDropdownOpen(!pageSizeDropdownOpen)}
-                    className="flex items-center gap-2 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-all focus:border-[#A63C71] focus:ring-1 focus:ring-[#A63C71] hover:border-[#A63C71]/50 outline-none"
+                    className="flex items-center gap-2 cursor-pointer rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-all focus:border-[#502486] focus:ring-1 focus:ring-[#502486] hover:border-[#502486]/50 outline-none"
                   >
                     {internalPageSize}
                     <svg className={`w-4 h-4 transition-transform ${pageSizeDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
@@ -512,15 +510,14 @@ export default function DataTable<T extends Record<string, any>>({
                             onPageSizeChange(s);
                             setPageSizeDropdownOpen(false);
                           }}
-                          className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 flex items-center justify-between ${
-                            internalPageSize === s 
-                              ? 'bg-[#A63C71]/10 text-[#A63C71]' 
-                              : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                          }`}
+                          className={`cursor-pointer rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 flex items-center justify-between ${internalPageSize === s
+                            ? 'bg-[#502486]/10 text-[#502486]'
+                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                            }`}
                         >
                           <span>{s}</span>
                           {internalPageSize === s && (
-                            <div className="h-1.5 w-1.5 rounded-full bg-[#A63C71]"></div>
+                            <div className="h-1.5 w-1.5 rounded-full bg-[#502486]"></div>
                           )}
                         </div>
                       ))}
