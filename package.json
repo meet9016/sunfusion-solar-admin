@@ -1,0 +1,60 @@
+{
+  "name": "crmmm",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.12.0",
+    "@tiptap/pm": "^3.20.2",
+    "@tiptap/react": "^3.20.2",
+    "@tiptap/starter-kit": "^3.20.2",
+    "axios": "^1.13.4",
+    "formik": "^2.4.9",
+    "html2canvas": "^1.4.1",
+    "html2pdf.js": "^0.14.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.563.0",
+    "moment": "^2.30.1",
+    "next": "16.1.6",
+    "pdf-lib": "^1.17.1",
+    "react": "19.2.3",
+    "react-datepicker": "^9.1.0",
+    "react-dom": "19.2.3",
+    "react-hot-toast": "^2.6.0",
+    "react-icons": "^5.5.0",
+    "react-redux": "^9.3.0",
+    "react-select": "^5.10.2",
+    "react-simple-wysiwyg": "^3.4.1",
+    "react-toast": "^1.0.3",
+    "react-toastify": "^11.0.5",
+    "recharts": "^3.7.0",
+    "socket.io-client": "^4.8.3",
+    "sweetalert2": "^11.26.24",
+    "xlsx": "^0.18.5",
+    "xlsx-js-style": "^1.2.0",
+    "yup": "^1.7.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.5.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "postcss-preset-env": "^11.3.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "browserslist": [
+    "> 0.2%",
+    "last 2 versions",
+    "Chrome >= 109",
+    "not dead"
+  ]
+}
