@@ -1,138 +1,282 @@
-// components/leads/LeadsKanbanView.tsx
-// Kanban board with Board / Lost / Won sub-views + drag-and-drop
+'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-import { FiSearch, FiPhone, FiMail, FiEye, FiEdit, FiThumbsDown } from 'react-icons/fi';
-import axios from 'axios';
-import toast from 'react-hot-toast';
-import { baseUrl, getAuthToken } from '@/config';
-import { ApiLead, ApiStatus } from './types';
-import { Edit, Eye, RefreshCw, Package } from 'lucide-react';
-import DataTable, { Column } from '@/components/DataTable';
-
-interface Props {
-    leads: ApiLead[];
-    lostLeads: ApiLead[];
-    wonLeads: ApiLead[];
-    statuses: any[];
-    onEdit: (lead: ApiLead) => void;
-    onView: (lead: ApiLead) => void;
-    onRefresh: () => void;
-    counts?: Record<string, number>;
-    permissions?: { create: boolean; update: boolean; delete: boolean };
-}
-
-type SubView = 'board' | 'lost' | 'won';
+import { useState, useRef, useEffect } from 'react';
+import {
+  Phone,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Zap,
+  Eye,
+  Edit2,
+  MoreVertical,
+  Award,
+  ThumbsDown,
+  RefreshCw,
+  Package
+} from 'lucide-react';
+import { ApiLead } from './types';
 
 export default function KanbanCard({
-    lead, onDragStart, onView, onEdit, onMarkLost, onMarkWon, onReactivate, onMarkStock, isUpdating
+  lead,
+  onDragStart,
+  onView,
+  onEdit,
+  onMarkLost,
+  onMarkWon,
+  onReactivate,
+  onMarkStock,
+  isUpdating,
 }: {
-    lead: ApiLead;
-    onDragStart?: () => void;
-    onView: () => void;
-    onEdit?: () => void;
-    onMarkLost?: () => void;
-    onMarkWon?: () => void;
-    onReactivate?: () => void;
-    onMarkStock?: () => void;
-    isUpdating?: boolean;
+  lead: ApiLead;
+  onDragStart?: () => void;
+  onView: () => void;
+  onEdit?: () => void;
+  onMarkLost?: () => void;
+  onMarkWon?: () => void;
+  onReactivate?: () => void;
+  onMarkStock?: () => void;
+  isUpdating?: boolean;
 }) {
-    return (
-        <div
-            draggable={!isUpdating && !!onDragStart}
-            onDragStart={!isUpdating && onDragStart ? onDragStart : undefined}
-            className={`relative rounded-xl bg-white p-3 shadow-sm transition-shadow ${
-                isUpdating ? "opacity-60 pointer-events-none" : (onDragStart ? "cursor-move hover:shadow-md" : "hover:shadow-md")
-            }`}
-        >
-            {isUpdating && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-white/40">
-                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-500 border-t-transparent"></div>
-                </div>
-            )}
-            <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex items-center">
-                    <div className="font-semibold text-gray-900 truncate leading-tight">{lead.fullName}</div>
-                </div>
-                <div className="flex items-center gap-1 flex-shrink-0">
-                    <button
-                        onClick={onView}
-                        title="View"
-                        className="h-6 w-6 cursor-pointer rounded-full bg-blue-500 text-white flex items-center justify-center hover:-translate-y-0.5 hover:shadow transition-all"
-                    >
-                        <FiEye className="h-3 w-3" />
-                    </button>
-                    {onEdit && (
-                        <button
-                            onClick={onEdit}
-                            title="Edit"
-                            className="h-6 w-6 cursor-pointer rounded-full bg-green-600 text-white flex items-center justify-center hover:-translate-y-0.5 hover:shadow transition-all"
-                        >
-                            <FiEdit className="h-3 w-3" />
-                        </button>
-                    )}
-                    {onMarkLost && (
-                        <button
-                            onClick={onMarkLost}
-                            title="Mark as Lost"
-                            className="h-6 w-6 cursor-pointer rounded-full bg-red-100 text-red-600 flex items-center justify-center hover:-translate-y-0.5 hover:shadow transition-all"
-                        >
-                            <FiThumbsDown className="h-3 w-3" />
-                        </button>
-                    )}
-                    {onReactivate && (
-                        <button
-                            onClick={onReactivate}
-                            title="Reactivate Lead"
-                            className="h-6 w-6 cursor-pointer rounded-full bg-orange-100 text-orange-600 flex items-center justify-center hover:-translate-y-0.5 hover:shadow transition-all"
-                        >
-                            <RefreshCw className="h-3 w-3" />
-                        </button>
-                    )}
-                    {onMarkStock && (
-                        <button
-                            onClick={onMarkStock}
-                            title="Assign Stock"
-                            className="h-6 w-6 cursor-pointer rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center hover:-translate-y-0.5 hover:shadow transition-all"
-                        >
-                            <Package className="h-3 w-3" />
-                        </button>
-                    )}
-                </div>
-            </div>
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-            <div className="mt-2 flex flex-col gap-1.5 border-t border-gray-100 pt-2 text-sm text-gray-600">
-                <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0 text-gray-500">
-                        <div className="flex items-center gap-1">
-                            <FiPhone className="h-3 w-3 flex-shrink-0" />
-                            <span className="truncate text-xs font-medium">{lead.contact}</span>
-                        </div>
-                        {lead.kwRequirement && (
-                            <span className="text-[9px] font-bold bg-gray-100 px-1.5 py-0.5 rounded text-gray-600 flex-shrink-0">
-                                {lead.kwRequirement} KW
-                            </span>
-                        )}
-                    </div>
-                    <div className={`px-1.5 py-0.5 rounded text-[8px] font-bold tracking-wide flex-shrink-0 border ${
-                        lead.isVisitCompleted
-                            ? 'bg-green-50 text-green-700 border-green-200'
-                            : 'bg-orange-50 text-orange-700 border-orange-200'
-                    }`}>
-                        {lead.isVisitCompleted ? 'VISIT DONE' : 'VISIT PENDING'}
-                    </div>
-                </div>
-                <div className="flex items-center gap-1.5 min-w-0">
-                    {lead.assignedTo?.avatar ? (
-                        <img src={lead.assignedTo.avatar} className="h-4 w-4 rounded-full object-cover flex-shrink-0 border border-gray-200" alt="" />
-                    ) : (
-                        <div className="h-4 w-4 rounded-full bg-gradient-to-br from-pink-300 via-pink-400 to-[#502486] flex items-center justify-center text-[9px] font-bold text-white flex-shrink-0 shadow-sm ring-1 ring-pink-200/50">
-                            {lead.assignedTo?.fullName?.charAt(0).toUpperCase() || '?'}
-                        </div>
-                    )}
-                    <span className="truncate text-xs text-gray-700 font-medium">{lead.assignedTo?.fullName || 'Unassigned'}</span>
-                </div>
-            </div>
+  const isWon = lead.leadStatus?.name?.toLowerCase() === 'won';
+  const isLost = lead.leadStatus?.name?.toLowerCase().includes('lost');
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    if (menuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [menuOpen]);
+
+  return (
+    <div
+      draggable={!isUpdating && !!onDragStart}
+      onDragStart={!isUpdating && onDragStart ? onDragStart : undefined}
+      className={`group relative rounded-xl bg-white p-3.5 border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:border-slate-300 transition-all select-none ${
+        isUpdating
+          ? 'opacity-60 pointer-events-none'
+          : onDragStart
+          ? 'cursor-grab active:cursor-grabbing hover:-translate-y-0.5'
+          : 'hover:-translate-y-0.5'
+      }`}
+    >
+      {/* Loading Overlay */}
+      {isUpdating && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-white/70 backdrop-blur-xs">
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#502486] border-t-transparent" />
         </div>
-    );
+      )}
+
+      {/* Top Header: Lead Name & Solar kW Badge */}
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <h4
+            onClick={onView}
+            className="font-semibold text-slate-900 text-sm tracking-tight truncate leading-snug cursor-pointer hover:text-[#502486] transition-colors"
+            title={lead.fullName}
+          >
+            {lead.fullName}
+          </h4>
+          {lead.companyName && (
+            <div className="flex items-center gap-1.5 text-xs text-slate-500 truncate mt-0.5">
+              <Building2 className="h-3 w-3 shrink-0 text-slate-400" />
+              <span className="truncate">{lead.companyName}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Solar Requirement Badge */}
+        {lead.kwRequirement && (
+          <span className="inline-flex items-center gap-1 shrink-0 rounded-md bg-amber-50 border border-amber-200/80 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+            <Zap className="h-3 w-3 fill-amber-500 text-amber-500" />
+            <span>{lead.kwRequirement} kW</span>
+          </span>
+        )}
+      </div>
+
+      {/* Contact & Status Row */}
+      <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
+        {/* Phone */}
+        <div className="flex items-center gap-1.5 text-slate-600 min-w-0">
+          <Phone className="h-3 w-3 shrink-0 text-slate-400" />
+          <span className="font-medium text-slate-700 truncate text-xs">
+            {lead.contact || 'No phone'}
+          </span>
+        </div>
+
+        {/* Visit Status Chip */}
+        <div
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 border ${
+            lead.isVisitCompleted
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : 'bg-amber-50 text-amber-800 border-amber-200'
+          }`}
+        >
+          {lead.isVisitCompleted ? (
+            <>
+              <CheckCircle2 className="h-2.5 w-2.5 text-emerald-600" />
+              <span>Visit Done</span>
+            </>
+          ) : (
+            <>
+              <Clock className="h-2.5 w-2.5 text-amber-600" />
+              <span>Visit Pending</span>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Follow-up Reminder Pill */}
+      {(lead.nextFollowupDate || lead.nextFollowupTime) && (
+        <div className="mt-2 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-600 w-fit">
+          <Calendar className="h-3 w-3 text-slate-400" />
+          <span>
+            Follow-up: {lead.nextFollowupDate || ''}{' '}
+            {lead.nextFollowupTime ? `@ ${lead.nextFollowupTime}` : ''}
+          </span>
+        </div>
+      )}
+
+      {/* Footer: Assignee & Action Buttons */}
+      <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+        {/* Assigned Staff */}
+        <div className="flex items-center gap-1.5 min-w-0">
+          {lead.assignedTo?.avatar ? (
+            <img
+              src={lead.assignedTo.avatar}
+              alt=""
+              className="h-5 w-5 rounded-full object-cover shrink-0 border border-slate-200"
+            />
+          ) : (
+            <div className="h-5 w-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-[10px] font-bold shrink-0">
+              {lead.assignedTo?.fullName?.charAt(0).toUpperCase() || '?'}
+            </div>
+          )}
+          <span className="truncate text-xs font-medium text-slate-600">
+            {lead.assignedTo?.fullName || 'Unassigned'}
+          </span>
+        </div>
+
+        {/* Clean Professional Action Toolbar */}
+        <div className="flex items-center gap-0.5 shrink-0 relative" ref={menuRef}>
+          {/* View */}
+          <button
+            type="button"
+            onClick={onView}
+            title="View Details"
+            className="p-1 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
+          >
+            <Eye className="h-3.5 w-3.5" />
+          </button>
+
+          {/* Edit */}
+          {onEdit && (
+            <button
+              type="button"
+              onClick={onEdit}
+              title="Edit Lead"
+              className="p-1 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
+            >
+              <Edit2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+
+          {/* More Options Menu (Dropdown) */}
+          {(onMarkWon || onMarkLost || onReactivate || onMarkStock) && (
+            <div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMenuOpen(!menuOpen);
+                }}
+                title="More Actions"
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  menuOpen
+                    ? 'bg-slate-200 text-slate-900'
+                    : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                <MoreVertical className="h-3.5 w-3.5" />
+              </button>
+
+              {menuOpen && (
+                <div className="absolute right-0 bottom-full mb-1 w-44 rounded-xl bg-white border border-slate-200 shadow-xl py-1 z-30 animate-in fade-in zoom-in-95 duration-150">
+                  {onMarkWon && !isWon && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMenuOpen(false);
+                        onMarkWon();
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-50 transition-colors text-left cursor-pointer"
+                    >
+                      <Award className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>Mark as Won</span>
+                    </button>
+                  )}
+
+                  {onMarkLost && !isWon && !isLost && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMenuOpen(false);
+                        onMarkLost();
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors text-left cursor-pointer"
+                    >
+                      <ThumbsDown className="h-3.5 w-3.5 text-rose-600" />
+                      <span>Mark as Lost</span>
+                    </button>
+                  )}
+
+                  {onReactivate && isLost && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMenuOpen(false);
+                        onReactivate();
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-amber-700 hover:bg-amber-50 transition-colors text-left cursor-pointer"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5 text-amber-600" />
+                      <span>Reactivate Lead</span>
+                    </button>
+                  )}
+
+                  {onMarkStock && isWon && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setMenuOpen(false);
+                        onMarkStock();
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-50 transition-colors text-left cursor-pointer"
+                    >
+                      <Package className="h-3.5 w-3.5 text-indigo-600" />
+                      <span>Assign Stock</span>
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }

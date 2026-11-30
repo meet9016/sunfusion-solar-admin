@@ -1,14 +1,29 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import DataTable, { Column } from '@/components/DataTable';
 import RoleForm from '@/components/RoleForm';
 import axios from 'axios';
-import { baseUrl } from '@/config';
-import { getAuthToken } from '@/config';
+import { baseUrl, getAuthToken } from '@/config';
 import { toast } from 'react-toastify';
 import DeleteDialog from '@/components/DeleteDialog';
 import { useAppSelector } from '@/redux/hooks';
+import {
+  Shield,
+  ShieldCheck,
+  Users,
+  Lock,
+  Unlock,
+  CheckCircle2,
+  Sparkles,
+  Building2,
+  CheckSquare,
+  Package,
+  Layers,
+  Activity,
+  UserCheck,
+  FileText
+} from 'lucide-react';
 
 // ──────────────────────────────────────────────── Types
 type CapabilityPartial = Partial<{
@@ -41,6 +56,26 @@ interface Role {
   >;
 }
 
+const FEATURE_NAMES: Record<string, { label: string; short: string; color: string }> = {
+  lead: { label: 'Leads & Inquiries', short: 'Leads', color: 'bg-purple-50 text-[#502486] border-purple-200' },
+  leadStatus: { label: 'Lead Statuses', short: 'Lead Status', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  leadSource: { label: 'Lead Sources', short: 'Sources', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  leadLabel: { label: 'Lead Labels', short: 'Labels', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+  task: { label: 'Tasks', short: 'Tasks', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  taskStatus: { label: 'Task Statuses', short: 'Task Status', color: 'bg-teal-50 text-teal-700 border-teal-200' },
+  teams: { label: 'Teams', short: 'Teams', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
+  organizations: { label: 'Organizations', short: 'Orgs', color: 'bg-violet-50 text-violet-700 border-violet-200' },
+  category: { label: 'Categories', short: 'Category', color: 'bg-amber-50 text-amber-800 border-amber-200' },
+  product: { label: 'Products', short: 'Products', color: 'bg-orange-50 text-orange-700 border-orange-200' },
+  stock: { label: 'Stock & Inventory', short: 'Stock', color: 'bg-yellow-50 text-yellow-800 border-yellow-200' },
+  city: { label: 'Cities', short: 'Cities', color: 'bg-slate-100 text-slate-700 border-slate-200' },
+  staff: { label: 'Staff & Users', short: 'Staff', color: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200' },
+  role: { label: 'Roles & Depts', short: 'Roles', color: 'bg-rose-50 text-rose-700 border-rose-200' },
+  report: { label: 'Reports', short: 'Reports', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+};
+
+const ALL_FEATURES = Object.keys(FEATURE_NAMES);
+
 // ──────────────────────────────────────────────── Helper functions
 const normalizeCaps = (caps?: CapabilityPartial) => ({
   create: !!caps?.create,
@@ -50,14 +85,12 @@ const normalizeCaps = (caps?: CapabilityPartial) => ({
   delete: !!caps?.delete,
 });
 
-// FIXED: Added all features here
 const normalizeRole = (r: BackendRole): Role => {
-  const features = ['lead', 'task', 'taskStatus', 'staff', 'role', 'leadStatus', 'leadSource', 'leadLabel', 'teams', 'organizations', 'category', 'product', 'stock', 'city', 'report'];
   const rawPerms = r?.permissions;
   const srcPerms = Array.isArray(rawPerms) ? rawPerms[0] : rawPerms || {};
 
   const normalizedPerms: Record<string, ReturnType<typeof normalizeCaps>> = {};
-  for (const f of features) {
+  for (const f of ALL_FEATURES) {
     normalizedPerms[f] = normalizeCaps(srcPerms[f]);
   }
 
@@ -82,43 +115,15 @@ const serializeCaps = (caps?: {
   delete: !!caps?.delete,
 });
 
-// FIXED: Added all features here
 const toBackendRole = (r: Role): BackendRole => {
-  const lead = serializeCaps(r.permissions?.lead);
-  const task = serializeCaps(r.permissions?.task);
-  const taskStatus = serializeCaps(r.permissions?.taskStatus);
-  const staff = serializeCaps(r.permissions?.staff);
-  const role = serializeCaps(r.permissions?.role);
-  const leadStatus = serializeCaps(r.permissions?.leadStatus);
-  const leadSource = serializeCaps(r.permissions?.leadSource);
-  const leadLabel = serializeCaps(r.permissions?.leadLabel);
-  const teams = serializeCaps(r.permissions?.teams);
-  const organizations = serializeCaps(r.permissions?.organizations);
-  const category = serializeCaps(r.permissions?.category);
-  const product = serializeCaps(r.permissions?.product);
-  const stock = serializeCaps(r.permissions?.stock);
-  const city = serializeCaps(r.permissions?.city);
-  const report = serializeCaps(r.permissions?.report);
-  
+  const permissionsObj: Record<string, any> = {};
+  for (const f of ALL_FEATURES) {
+    permissionsObj[f] = serializeCaps(r.permissions?.[f]);
+  }
+
   return {
     roleName: r.roleName,
-    permissions: [{ 
-      lead, 
-      task, 
-      taskStatus,
-      staff, 
-      role, 
-      leadStatus, 
-      leadSource, 
-      leadLabel, 
-      teams, 
-      organizations,
-      category,
-      product,
-      stock,
-      city,
-      report
-    }],
+    permissions: [permissionsObj],
   };
 };
 
@@ -175,7 +180,11 @@ export function RolesContent() {
     const rawPerms = Array.isArray(role.permissions)
       ? role.permissions[0]
       : role.permissions || {};
-    setSetupPermissions(isAdmin ? { create: true, readAll: true, update: true, delete: true } : rawPerms.role || null);
+    setSetupPermissions(
+      isAdmin
+        ? { create: true, readAll: true, update: true, delete: true }
+        : rawPerms.role || null
+    );
   }, [currentStaff]);
 
   const fetchRoles = useCallback(async () => {
@@ -200,7 +209,6 @@ export function RolesContent() {
       setRolesData(normalized);
       setTotalRecords(pagination.totalRecords || 0);
       setTotalPages(pagination.totalPages || 1);
-      // Make sure we stay in valid page range
       if (currentPage > (pagination.totalPages || 1)) {
         setCurrentPage(pagination.totalPages || 1);
       }
@@ -223,17 +231,203 @@ export function RolesContent() {
     fetchRoles();
   };
 
-  const columns: Column<Role>[] = [
-    {
-      key: 'roleName',
-      label: 'DEPARTMENT NAME',
-      render: (value) => (
-        <div className="flex items-center gap-3">
-          <span className="font-semibold text-gray-900">{value}</span>
-        </div>
-      ),
-    },
-  ];
+  // Modern Columns Definition
+  const columns: Column<Role>[] = useMemo(
+    () => [
+      {
+        key: 'roleName',
+        label: 'DEPARTMENT & ROLE',
+        render: (value, row) => {
+          const lower = String(value || '').toLowerCase();
+          const isAdmin = lower === 'admin';
+          const isSales = lower === 'sales' || lower === 'telecalling';
+
+          return (
+            <div className="flex items-center gap-3.5 py-1">
+              {/* Avatar Icon */}
+              <div
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-sm border ${isAdmin
+                  ?    'bg-gradient-to-tr from-[#502486] to-[#7e3af2] text-white border-purple-300'
+                  : isSales
+                    ? 'bg-gradient-to-tr from-amber-500 to-amber-600 text-white border-amber-300'
+                    : 'bg-gradient-to-tr from-slate-700 to-slate-800 text-white border-slate-600'
+                  }`}
+              >
+                {isAdmin ? (
+                  <ShieldCheck className="h-5 w-5" />
+                ) : isSales ? (
+                  <Users className="h-5 w-5" />
+                ) : (
+                  <Building2 className="h-5 w-5" />
+                )}
+              </div>
+
+              {/* Title & Badge */}
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-gray-900 text-sm sm:text-base tracking-tight">
+                    {value}
+                  </span>
+                  {isAdmin && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-[#502486] border border-purple-200">
+                      <Sparkles className="h-3 w-3" />
+                      Super Admin
+                    </span>
+                  )}
+                  {isSales && (
+                    <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200">
+                      Core Pipeline
+                    </span>
+                  )}
+                </div>
+                {/* <p className="text-xs text-gray-500 mt-0.5">
+                  {isAdmin
+                    ? 'Unrestricted administrative access to all modules'
+                    : isSales
+                      ? 'Sales, lead tracking & customer conversion scope'
+                      : 'Custom departmental access permissions'}
+                </p> */}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        key: 'accessScope',
+        label: 'MODULE COVERAGE',
+        render: (_, row) => {
+          const perms = row.permissions || {};
+          const isAdm = row.roleName?.toLowerCase() === 'admin';
+
+          const activeCount = isAdm
+            ? ALL_FEATURES.length
+            : ALL_FEATURES.filter((f) => {
+              const c = perms[f];
+              return c && (c.readAll || c.readOwn || c.create || c.update || c.delete);
+            }).length;
+
+          const percentage = Math.round((activeCount / ALL_FEATURES.length) * 100);
+
+          return (
+            <div className="min-w-[170px] space-y-1.5 py-1">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-gray-800">
+                  {activeCount} of {ALL_FEATURES.length} Modules
+                </span>
+                <span
+                  className={`font-semibold ${percentage === 100
+                    ? 'text-[#502486]'
+                    : percentage > 50
+                      ? 'text-emerald-700'
+                      : 'text-amber-700'
+                    }`}
+                >
+                  {percentage}%
+                </span>
+              </div>
+              {/* Progress bar */}
+              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100 border border-gray-200/80">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${percentage === 100
+                    ? 'bg-gradient-to-r from-[#502486] to-[#7e3af2]'
+                    : percentage > 50
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500'
+                      : 'bg-gradient-to-r from-amber-400 to-orange-500'
+                    }`}
+                  style={{ width: `${percentage}%` }}
+                />
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        key: 'permittedModules',
+        label: 'ACTIVE MODULES',
+        render: (_, row) => {
+          const isAdm = row.roleName?.toLowerCase() === 'admin';
+          const perms = row.permissions || {};
+
+          const activeFeatures = isAdm
+            ? ALL_FEATURES
+            : ALL_FEATURES.filter((f) => {
+              const c = perms[f];
+              return c && (c.readAll || c.readOwn || c.create || c.update || c.delete);
+            });
+
+          if (activeFeatures.length === 0) {
+            return (
+              <span className="text-xs text-gray-400 italic">No modules granted</span>
+            );
+          }
+
+          if (isAdm) {
+            return (
+              <div className="flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-purple-50 px-2.5 py-1 text-xs font-semibold text-[#502486] border border-purple-200">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#502486]" />
+                  Full Access (All 15 Modules)
+                </span>
+              </div>
+            );
+          }
+
+          const visible = activeFeatures.slice(0, 3);
+          const remaining = activeFeatures.length - visible.length;
+
+          return (
+            <div className="flex flex-wrap items-center gap-1.5 py-1 max-w-[280px]">
+              {visible.map((feat) => {
+                const meta = FEATURE_NAMES[feat];
+                if (!meta) return null;
+                return (
+                  <span
+                    key={feat}
+                    className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold border ${meta.color}`}
+                  >
+                    {meta.short}
+                  </span>
+                );
+              })}
+              {remaining > 0 && (
+                <span
+                  className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-[11px] font-bold text-gray-600 border border-gray-200"
+                  title={activeFeatures.slice(3).map((f) => FEATURE_NAMES[f]?.label).join(', ')}
+                >
+                  +{remaining} more
+                </span>
+              )}
+            </div>
+          );
+        },
+      },
+      {
+        key: 'security',
+        label: 'SECURITY STATUS',
+        render: (_, row) => {
+          const lower = row.roleName?.toLowerCase();
+          const isProtected = lower === 'admin' || lower === 'sales';
+
+          return (
+            <div className="flex items-center gap-1.5 py-1">
+              {isProtected ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 border border-amber-200">
+                  <Lock className="h-3.5 w-3.5 text-amber-600" />
+                  Protected Role
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
+                  <Unlock className="h-3.5 w-3.5 text-emerald-600" />
+                  Custom Department
+                </span>
+              )}
+            </div>
+          );
+        },
+      },
+    ],
+    []
+  );
 
   const handleEdit = async (row: Role) => {
     try {
@@ -265,12 +459,12 @@ export function RolesContent() {
         await axios.put(`${baseUrl.updateRole}/${editingRole.id}`, payload, {
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
-        toast.success('Role updated successfully');
+        toast.success('Department updated successfully');
       } else {
         await axios.post(baseUrl.addRole, payload, {
           headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
-        toast.success('Role created successfully');
+        toast.success('Department created successfully');
       }
 
       refreshAfterMutation();
@@ -283,13 +477,11 @@ export function RolesContent() {
     }
   };
 
-  // Show delete confirmation dialog
   const handleDeleteClick = (role: Role) => {
     setRoleToDelete(role);
     setShowDeleteDialog(true);
   };
 
-  // Perform actual delete
   const handleConfirmDelete = async () => {
     if (!roleToDelete) return;
 
@@ -298,14 +490,12 @@ export function RolesContent() {
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       });
       refreshAfterMutation();
-      toast.success('Role deleted successfully');
-      
-      // Close dialog
+      toast.success('Department deleted successfully');
       setShowDeleteDialog(false);
       setRoleToDelete(null);
     } catch (err) {
       console.error('Failed to delete role:', err);
-      toast.error('Failed to delete role');
+      toast.error('Failed to delete department');
     }
   };
 
@@ -313,9 +503,7 @@ export function RolesContent() {
   const canUpdate = !!setupPermissions?.update;
   const canDelete = !!setupPermissions?.delete;
 
-  const canEditRole = (row: Role) => {
-    return true;
-  };
+  const canEditRole = (_row: Role) => true;
 
   const canDeleteRole = (row: Role) => {
     const name = row.roleName?.toLowerCase();
@@ -323,14 +511,24 @@ export function RolesContent() {
     return true;
   };
 
+  // KPI calculations
+  const totalRolesCount = rolesData.length;
+  const adminRolesCount = rolesData.filter(
+    (r) => r.roleName?.toLowerCase() === 'admin'
+  ).length;
+  const customRolesCount = rolesData.filter(
+    (r) => r.roleName?.toLowerCase() !== 'admin' && r.roleName?.toLowerCase() !== 'sales'
+  ).length;
+
   return (
     <>
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-
+        {/* Modern DataTable */}
         <DataTable
           data={rolesData}
           columns={columns}
-          title=""
+          title="Departments & Permissions"
+          subtitle=""
           searchable={true}
           pagination={true}
           currentPage={currentPage}
@@ -355,9 +553,9 @@ export function RolesContent() {
           addButton={
             canCreate
               ? {
-                  label: "Add Department",
-                  onClick: handleAdd,
-                }
+                label: 'Add Department',
+                onClick: handleAdd,
+              }
               : undefined
           }
         />
@@ -379,27 +577,29 @@ export function RolesContent() {
                 setShowDeleteDialog(false);
                 setRoleToDelete(null);
               }}
-              className="rounded-lg cursor-pointer border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="rounded-xl cursor-pointer border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
             >
               Cancel
             </button>
             <button
               onClick={handleConfirmDelete}
-              className="rounded-lg cursor-pointer bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+              className="rounded-xl cursor-pointer bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-700 shadow-sm transition-colors"
             >
-              Delete
+              Delete Department
             </button>
           </>
         }
       >
         <div className="py-4">
-          <p className="text-gray-700">
-            Are you sure you want to delete the department "{roleToDelete?.roleName}"? 
-            This action cannot be undone.
+          <p className="text-gray-700 text-sm leading-relaxed">
+            Are you sure you want to delete the department{' '}
+            <strong className="text-gray-900 font-bold">"{roleToDelete?.roleName}"</strong>?
+            This will permanently remove this role and its assigned permission matrix from the system.
           </p>
         </div>
       </DeleteDialog>
 
+      {/* Modern Role Form Dialog */}
       <RoleForm
         key={isFormOpen ? (editingRole ? `edit-${editingRole.id}` : 'add') : 'closed'}
         isOpen={isFormOpen}
@@ -415,9 +615,5 @@ export function RolesContent() {
 }
 
 export default function Roles() {
-  return (
-    <>
-      <RolesContent />
-    </>
-  );
+  return <RolesContent />;
 }

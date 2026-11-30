@@ -175,7 +175,7 @@ export function UserContent() {
       key: 'image',
       label: 'IMAGE',
       render: (value, row) => (
-        <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-sky-900">
+        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-purple-200 bg-purple-50/60 shadow-xs">
           {value ? (
             <img
               src={value.startsWith('http') ? value : `${process.env.NEXT_PUBLIC_IMAGE_URL}/images/StaffProfileImages/${value}`}
@@ -183,7 +183,7 @@ export function UserContent() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <span className="text-xs font-bold text-gray-500">
+            <span className="text-xs font-bold text-[#502486]">
               {row.fullName?.charAt(0) || '?'}
             </span>
           )}
@@ -228,13 +228,6 @@ export function UserContent() {
                 }`}
               />
             </button>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                isActive ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-              }`}
-            >
-              {isActive ? 'Active' : 'Inactive'}
-            </span>
           </div>
         );
       },

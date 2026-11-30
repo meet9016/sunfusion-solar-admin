@@ -221,11 +221,6 @@ export default function DataTable<T extends Record<string, any>>({
             {subtitle && (
               <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
             )}
-            {totalRecords > 0 && (
-              <p className="text-xs text-gray-400 mt-2">
-                Showing {filteredData.length} of {totalRecords} entries
-              </p>
-            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -284,27 +279,27 @@ export default function DataTable<T extends Record<string, any>>({
       </div>
 
       {/* Table - Modern Design */}
-      <div className="border-t border-gray-100 overflow-auto max-h-[calc(100vh-280px)]">
-        <table className="w-full divide-y divide-gray-100 relative">
-          <thead className="bg-gray-100 sticky top-0 z-20 shadow-sm">
+      <div className="border-t border-gray-200 overflow-auto max-h-[calc(100vh-280px)]">
+        <table className="w-full relative border-collapse">
+          <thead className="bg-slate-50 sticky top-0 z-20 shadow-xs border-b border-gray-200">
             <tr>
               {columns.map((column) => (
                 <th
                   key={String(column.key)}
-                  className={`px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600 whitespace-nowrap bg-gray-100 ${column.className || ''}`}
+                  className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-700 whitespace-nowrap bg-slate-50 border-b border-gray-200 ${column.className || ''}`}
                 >
                   {column.label}
                 </th>
               ))}
               {actions && (onView || onEdit || onDelete || extraActions) && (
-                <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-600 whitespace-nowrap bg-gray-100">
+                <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-700 whitespace-nowrap bg-slate-50 border-b border-gray-200">
                   Actions
                 </th>
               )}
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-50 bg-white">
+          <tbody className="divide-y divide-gray-200 bg-white">
             {loading ? (
               <tr>
                 <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center">
@@ -379,24 +374,24 @@ export default function DataTable<T extends Record<string, any>>({
                   onMouseEnter={() => setHoveredRow(index)}
                   onMouseLeave={() => setHoveredRow(null)}
                   className={`
-                    transition-all duration-200
-                    ${striped && index % 2 === 1 ? 'bg-gray-50/50' : 'bg-white'}
-                    ${hoveredRow === index ? 'bg-blue-50/30' : ''}
-                    border-b border-gray-50 last:border-0
+                    transition-all duration-150
+                    ${striped && index % 2 === 1 ? 'bg-slate-50/40' : 'bg-white'}
+                    ${hoveredRow === index ? 'bg-purple-50/30' : ''}
+                    border-b border-gray-200
                   `}
                 >
                   {columns.map((column) => (
                     <td
                       key={String(column.key)}
-                      className={`px-6 py-4 text-sm text-gray-700 whitespace-nowrap ${column.className || ''}`}
+                      className={`px-4 py-2.5 text-sm text-gray-700 whitespace-nowrap ${column.className || ''}`}
                     >
                       {renderCell(column, row)}
                     </td>
                   ))}
 
                   {actions && (onView || onEdit || onDelete || extraActions) && (
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-2">
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-1.5">
 
                         {(() => {
                           const isEditable = typeof canEdit === 'function' ? canEdit(row) : (canEdit !== undefined ? !!canEdit : true);
@@ -408,9 +403,9 @@ export default function DataTable<T extends Record<string, any>>({
                               {onView && (
                                 <button
                                   onClick={() => onView(row)}
-                                  className="group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-[#0a2352] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 active:scale-95"
+                                  className="group h-8 w-8 flex items-center justify-center rounded-lg bg-gray-100 text-gray-600 transition-all duration-200 hover:bg-[#502486] hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 active:scale-95"
                                 >
-                                  <FiEye className="h-4 w-4 group-hover:scale-110 transition-transform" />
+                                  <FiEye className="h-3.5 w-3.5 group-hover:scale-110 transition-transform" />
                                 </button>
                               )}
 
@@ -421,13 +416,13 @@ export default function DataTable<T extends Record<string, any>>({
                                     if (isEditable) onEdit(row);
                                   }}
                                   disabled={!isEditable}
-                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isEditable
+                                  className={`group h-8 w-8 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isEditable
                                     ? 'text-gray-300 opacity-50 cursor-not-allowed'
                                     : 'text-green-600 hover:bg-green-600 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 active:scale-95'
                                     }`}
                                   title={!isEditable ? "Cannot edit this item" : "Edit"}
                                 >
-                                  <FiEdit className={`h-4 w-4 ${isEditable ? 'group-hover:scale-110' : ''} transition-transform`} />
+                                  <FiEdit className={`h-3.5 w-3.5 ${isEditable ? 'group-hover:scale-110' : ''} transition-transform`} />
                                 </button>
                               )}
 
@@ -438,13 +433,13 @@ export default function DataTable<T extends Record<string, any>>({
                                     if (isDeletable) onDelete(row);
                                   }}
                                   disabled={!isDeletable}
-                                  className={`group h-9 w-9 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isDeletable
+                                  className={`group h-8 w-8 flex items-center justify-center rounded-lg bg-gray-100 transition-all duration-200 ${!isDeletable
                                     ? 'text-gray-300 opacity-50 cursor-not-allowed'
                                     : 'text-red-600 hover:bg-red-500 hover:text-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 active:scale-95'
                                     }`}
                                   title={!isDeletable ? "Cannot delete this item" : "Delete"}
                                 >
-                                  <FiTrash2 className={`h-4 w-4 ${isDeletable ? 'group-hover:scale-110' : ''} transition-transform`} />
+                                  <FiTrash2 className={`h-3.5 w-3.5 ${isDeletable ? 'group-hover:scale-110' : ''} transition-transform`} />
                                 </button>
                               )}
 
@@ -455,7 +450,7 @@ export default function DataTable<T extends Record<string, any>>({
                                   green: { base: 'text-green-600', hover: 'hover:bg-green-600', ring: 'focus:ring-green-500' },
                                   red: { base: 'text-red-600', hover: 'hover:bg-red-500', ring: 'focus:ring-red-500' },
                                   orange: { base: 'text-orange-600', hover: 'hover:bg-orange-500', ring: 'focus:ring-orange-500' },
-                                  purple: { base: 'text-purple-600', hover: 'hover:bg-purple-600', ring: 'focus:ring-purple-500' },
+                                  purple: { base: 'text-[#502486]', hover: 'hover:bg-[#502486]', ring: 'focus:ring-[#502486]' },
                                   emerald: { base: 'text-emerald-600', hover: 'hover:bg-emerald-500', ring: 'focus:ring-emerald-500' },
                                 };
                                 const c = colors[act.color || 'blue'] || colors.blue;
@@ -463,7 +458,7 @@ export default function DataTable<T extends Record<string, any>>({
                                   <button
                                     key={idx}
                                     onClick={() => act.onClick(row)}
-                                    className={`group h-9 min-w-[36px] flex items-center justify-center gap-1.5 rounded-lg bg-gray-100 border border-transparent ${c.base} ${c.hover} ${c.ring} hover:text-white hover:border-transparent px-3 transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95`}
+                                    className={`group h-8 min-w-[32px] flex items-center justify-center gap-1 rounded-lg bg-gray-100 border border-transparent ${c.base} ${c.hover} ${c.ring} hover:text-white hover:border-transparent px-2.5 transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95`}
                                     title={act.label}
                                   >
                                     {act.icon && <span className="transition-colors group-hover:text-white">{act.icon}</span>}
