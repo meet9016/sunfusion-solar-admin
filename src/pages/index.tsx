@@ -64,6 +64,7 @@ interface SummaryCard {
   key: string;
   label: string;
   value: number | string;
+  subValue?: string;
   Icon: ComponentType<{ className?: string }>;
   iconBg: string;
   iconColor: string;
@@ -75,11 +76,12 @@ const CustomLightTooltip = ({ active, payload }: any) => {
     const color = entry.payload?.fill || entry.color || "#502486";
     const value = entry.value;
     const name = entry.name;
+    const totalKw = entry.payload?.totalKw;
     return (
       <div className="bg-white p-2.5 rounded-xl shadow-md border border-gray-100 min-w-[90px] text-left">
         <p className="font-bold text-xs text-gray-800">{name}</p>
         <p className="font-bold text-xs mt-0.5" style={{ color: color }}>
-          {value} {value === 1 ? "Lead" : "Leads"}
+          {value} {value === 1 ? "Lead" : "Leads"}{totalKw !== undefined ? ` • ${totalKw} kW` : ""}
         </p>
       </div>
     );
@@ -300,9 +302,9 @@ export default function Dashboard() {
   };
 
   const initialDates = getInitialDates();
-  const [fromDate, setFromDate] = useState(initialDates.from);
-  const [toDate, setToDate] = useState(initialDates.to);
-  const [activeFilter, setActiveFilter] = useState<'today' | 'month' | 'prev-month' | 'year' | 'custom' | ''>('month');
+  const [fromDate, setFromDate] = useState('');
+  const [toDate, setToDate] = useState('');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'today' | 'month' | 'prev-month' | 'year' | 'custom' | ''>('all');
   const [kwFilter, setKwFilter] = useState<number>(new Date().getFullYear());
   const [allLeads, setAllLeads] = useState<any[]>([]);
 
@@ -657,6 +659,7 @@ export default function Dashboard() {
         key: "total",
         label: "Total Leads",
         value: summary.counts.total || 0,
+        subValue: `${summary.counts.totalKw || 0} kW`,
         Icon: Users,
         iconBg: "bg-blue-500/10",
         iconColor: "text-blue-500",
@@ -665,6 +668,7 @@ export default function Dashboard() {
         key: "new",
         label: "Total New Leads",
         value: summary.counts.new || 0,
+        subValue: `${summary.counts.newKw || 0} kW`,
         Icon: TrendingUp,
         iconBg: "bg-purple-500/10",
         iconColor: "text-purple-500",
@@ -673,6 +677,7 @@ export default function Dashboard() {
         key: "won",
         label: "Total Won Leads",
         value: summary.counts.won || 0,
+        subValue: `${summary.counts.wonKw || 0} kW`,
         Icon: CheckCircle2,
         iconBg: "bg-emerald-500/10",
         iconColor: "text-emerald-500",
@@ -681,6 +686,7 @@ export default function Dashboard() {
         key: "lost",
         label: "Total Lost Leads",
         value: summary.counts.lost || 0,
+        subValue: `${summary.counts.lostKw || 0} kW`,
         Icon: XCircle,
         iconBg: "bg-red-500/10",
         iconColor: "text-red-500",
@@ -723,21 +729,22 @@ export default function Dashboard() {
     })
     : [];
 
-  const statusChartData = sortedStatusCounts.map((s, idx) => ({
+  const statusChartData = sortedStatusCounts.map((s: any, idx: number) => ({
     name: s.statusName,
     value: s.count,
+    totalKw: s.totalKw || 0,
     fill: statusColorPalette[idx % statusColorPalette.length]
   }));
 
-  const handleQuickFilter = (range: 'today' | 'month' | 'prev-month' | 'year' | 'custom') => {
+  const handleQuickFilter = (range: 'all' | 'today' | 'month' | 'prev-month' | 'year' | 'custom' | '') => {
     setIsRevenueYearClicked(false);
     setIsKwYearClicked(false);
     const currentYear = new Date().getFullYear();
     setRevenueFilter(currentYear);
     setKwFilter(currentYear);
 
-    if (activeFilter === range) {
-      setActiveFilter('');
+    if (range === 'all' || range === '' || activeFilter === range) {
+      setActiveFilter('all');
       setFromDate('');
       setToDate('');
       return;
@@ -981,6 +988,7 @@ export default function Dashboard() {
           <div className="flex flex-wrap items-center gap-4 bg-gray-50/50 border border-gray-200/60 rounded-3xl p-2.5 shadow-sm">
             <div className="flex flex-wrap items-center gap-3">
               {[
+                { label: "All", value: "all" },
                 { label: "Today", value: "today" },
                 { label: "This Month", value: "month" },
                 { label: "Previous Month", value: "prev-month" },
@@ -1112,9 +1120,16 @@ export default function Dashboard() {
                 <span className="text-[14px] text-gray-500 tracking-wider truncate">
                   {card.label}
                 </span>
-                <span className="text-2xl text-gray-900">
-                  {card.value}
-                </span>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-2xl font-bold text-gray-900">
+                    {card.value}
+                  </span>
+                  {card.subValue && (
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-[#502486]/10 text-[#502486] whitespace-nowrap">
+                      {card.subValue}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           ))}
@@ -1309,9 +1324,16 @@ export default function Dashboard() {
                           <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
                           <span className="text-sm font-semibold text-gray-700">{s.name}</span>
                         </div>
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                          {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          {s.totalKw !== undefined && (
+                            <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                              {s.totalKw} kW
+                            </span>
+                          )}
+                          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                            {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -1510,9 +1532,16 @@ export default function Dashboard() {
                         <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
                         <span className="text-sm font-semibold text-gray-700">{s.name}</span>
                       </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                        {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        {s.totalKw !== undefined && (
+                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                            {s.totalKw} kW
+                          </span>
+                        )}
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                          {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -1811,9 +1840,16 @@ export default function Dashboard() {
                         <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
                         <span className="text-sm font-semibold text-gray-700">{s.name}</span>
                       </div>
-                      <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                        {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        {s.totalKw !== undefined && (
+                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                            {s.totalKw} kW
+                          </span>
+                        )}
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                          {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
