@@ -42,7 +42,7 @@ const validationSchema = Yup.object({
   status: Yup.string().required('Status is required'),
 });
 
-export function CityContent() {
+export function CityContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [allData, setAllData] = useState<CityItem[]>([]);
   const [totalRecords, setTotalRecords] = useState(0);
   const [search, setSearch] = useState('');
@@ -193,8 +193,9 @@ export function CityContent() {
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
+        fullHeight={fullHeight}
         data={allData}
         columns={columns}
         searchable
@@ -312,5 +313,5 @@ export function CityContent() {
 }
 
 export default function CityPage() {
-  return <CityContent />;
+  return <CityContent fullHeight={true} />;
 }

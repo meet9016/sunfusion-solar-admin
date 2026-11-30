@@ -246,19 +246,19 @@ export default function Setup() {
 
           <div className="md:col-span-9">
             <div className="rounded-md border border-gray-200 bg-white p-6">
-              {activeTab === 'Department Management' && <RolesContent />}
-              {activeTab === 'User' && <UserContent />}
-              {activeTab === 'Lead Sources' && <LeadSourcesContent />}
-              {activeTab === 'Lead Status' && <LeadStatusContent />}
+              {activeTab === 'Department Management' && <RolesContent fullHeight={false} />}
+              {activeTab === 'User' && <UserContent fullHeight={false} />}
+              {activeTab === 'Lead Sources' && <LeadSourcesContent fullHeight={false} />}
+              {activeTab === 'Lead Status' && <LeadStatusContent fullHeight={false} />}
               {activeTab === 'Lead Labels' && <LeadLabelsContent />}
               {activeTab === 'Teams' && <TeamsContent />}
               {activeTab === 'Organizations' && <OrganizationsContent />}
               {activeTab === 'Task Status' && <TaskStatusContent />}
               {activeTab === 'Field Settings' && <FieldSettingsContent />}
-              {activeTab === 'Category' && <CategoryContent />}
-              {activeTab === 'Product' && <ProductContent />}
-              {activeTab === 'Stock In' && <StockInContent />}
-              {activeTab === 'Stock Out' && <StockOutContent />}
+              {activeTab === 'Category' && <CategoryContent fullHeight={false} />}
+              {activeTab === 'Product' && <ProductContent fullHeight={false} />}
+              {activeTab === 'Stock In' && <StockInContent fullHeight={false} />}
+              {activeTab === 'Stock Out' && <StockOutContent fullHeight={false} />}
               {activeTab === 'Kanban Status' && (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">

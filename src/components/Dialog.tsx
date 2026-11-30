@@ -11,7 +11,6 @@ interface DialogProps {
   footer?: React.ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }
-
 export default function Dialog({
   isOpen,
   onClose,

@@ -51,7 +51,7 @@ const validationSchema = Yup.object({
 
 /* ================= CONTENT ================= */
 
-export function LeadSourcesContent() {
+export function LeadSourcesContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [allData, setAllData] = useState<LeadItem[]>([]);
   const [totalRecords, setTotalRecords] = useState(0);
   const [search, setSearch] = useState('');
@@ -194,12 +194,9 @@ export function LeadSourcesContent() {
   /* ================= UI ================= */
 
   return (
-    <div className="space-y-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Lead Sources</h1>
-      </div>
-
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
+        fullHeight={fullHeight}
         data={allData}
         columns={columns}
         searchable

@@ -58,7 +58,7 @@ const validationSchema = Yup.object({
     .max(200, 'Note must be at most 200 characters'),
 });
 
-export function StockInContent() {
+export function StockInContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [allData, setAllData] = useState<TransactionType[]>([]);
   const dispatch = useAppDispatch();
   const { data: categories, status: catStatus } = useAppSelector((state) => state.category);
@@ -260,44 +260,47 @@ export function StockInContent() {
     { key: 'createdAt', label: 'DATE' },
   ];
 
-  return (
-    <div className="space-y-6">
-      <div className="mb-6 flex justify-between items-center">
-        <h2 className="text-xl font-bold text-gray-800">Stock In</h2>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <label className="text-sm font-semibold text-gray-700">Filter by Month:</label>
-          <div className="relative">
-            <DatePicker
-              selected={selectedMonth ? new Date(selectedMonth) : null}
-              onChange={(date: Date | null) => {
-                if (date) {
-                  const year = date.getFullYear();
-                  const month = String(date.getMonth() + 1).padStart(2, '0');
-                  setSelectedMonth(`${year}-${month}`);
-                } else {
-                  setSelectedMonth('');
-                }
-              }}
-              dateFormat="MMMM yyyy"
-              showMonthYearPicker
-              placeholderText="Select Month"
-              className="pl-3 pr-8 h-[38px] rounded-[4px] border border-gray-300 bg-white text-sm font-medium text-gray-800 !outline-none focus:!border-[#502486] focus:!ring-1 focus:!ring-[#502486] transition-all cursor-pointer w-[150px]"
-              isClearable
-            />
-          </div>
-          </div>
-          <button
-            onClick={exportToExcel}
-            className="flex items-center justify-center gap-2 h-[38px] px-4 rounded-lg bg-[#502486] text-white hover:bg-[#3e1b69] transition-colors font-medium text-sm shadow-sm"
-          >
-            <Download size={16} />
-            Export to Excel
-          </button>
+  const stockInActions = (
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-2">
+        <label className="text-xs sm:text-sm font-medium text-gray-600 whitespace-nowrap">Filter by Month:</label>
+        <div className="relative">
+          <DatePicker
+            selected={selectedMonth ? new Date(selectedMonth) : null}
+            onChange={(date: Date | null) => {
+              if (date) {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                setSelectedMonth(`${year}-${month}`);
+              } else {
+                setSelectedMonth('');
+              }
+            }}
+            dateFormat="MMMM yyyy"
+            showMonthYearPicker
+            placeholderText="Select Month"
+            className="pl-3 pr-8 h-10 rounded-md border border-gray-200 bg-white text-sm font-medium text-gray-800 !outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 hover:border-gray-300 transition-all cursor-pointer w-[140px] sm:w-[150px]"
+            isClearable
+          />
         </div>
       </div>
+      <button
+        type="button"
+        onClick={exportToExcel}
+        className="flex items-center justify-center gap-2 h-10 px-3.5 rounded-md bg-[#502486] text-white hover:bg-[#3e1b69] transition-colors font-medium text-sm shadow-sm cursor-pointer whitespace-nowrap"
+      >
+        <Download size={16} />
+        <span className="hidden sm:inline">Export to Excel</span>
+        <span className="sm:hidden">Export</span>
+      </button>
+    </div>
+  );
 
+  return (
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
+        fullHeight={fullHeight}
+        headerActionsLeft={stockInActions}
         data={allData}
         columns={columns}
         searchable
@@ -473,5 +476,5 @@ export function StockInContent() {
 }
 
 export default function StockInPage() {
-  return <StockInContent />;
+  return <StockInContent fullHeight={true} />;
 }

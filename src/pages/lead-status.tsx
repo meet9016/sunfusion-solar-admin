@@ -57,7 +57,7 @@ const validationSchema = Yup.object({
     .max(9999, 'Order must be at most 9999'),
 });
 
-export function LeadStatusContent() {
+export function LeadStatusContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [allData, setAllData] = useState<LeadItem[]>([]);
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebounce(search, 600);
@@ -233,11 +233,10 @@ export function LeadStatusContent() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="mb-6">
-        <p className="text-sm text-gray-500">Manage lead statuses. "New Lead", "Won", and "Lost" are system reserved statuses.</p>
-      </div>
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col gap-3' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
+
       <DataTable
+        fullHeight={fullHeight}
         data={allData}
         columns={columns}
         searchable

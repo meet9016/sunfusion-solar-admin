@@ -44,7 +44,7 @@ const validationSchema = Yup.object({
     .max(100, 'Name must be at most 100 characters'),
 });
 
-export function CategoryContent() {
+export function CategoryContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const dispatch = useAppDispatch();
   const { data: reduxCategories, status: reduxStatus } = useAppSelector((state) => state.category);
   
@@ -202,8 +202,9 @@ export function CategoryContent() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
+        fullHeight={fullHeight}
         data={allData}
         columns={columns}
         searchable
@@ -338,5 +339,5 @@ export function CategoryContent() {
 }
 
 export default function CategoryPage() {
-  return <CategoryContent />;
+  return <CategoryContent fullHeight={true} />;
 }

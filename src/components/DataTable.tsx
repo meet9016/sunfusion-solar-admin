@@ -60,6 +60,11 @@ interface DataTableProps<T> {
     color?: 'blue' | 'green' | 'red' | 'orange' | 'purple' | 'emerald';
     show?: (row: T) => boolean;
   }[];
+  fullHeight?: boolean;
+  className?: string;
+  headerActions?: React.ReactNode;
+  headerActionsLeft?: React.ReactNode;
+  belowHeaderContent?: React.ReactNode;
 }
 
 export default function DataTable<T extends Record<string, any>>({
@@ -89,6 +94,11 @@ export default function DataTable<T extends Record<string, any>>({
   onRefresh,
   onExport,
   extraActions,
+  fullHeight = false,
+  className = '',
+  headerActions,
+  headerActionsLeft,
+  belowHeaderContent,
 }: DataTableProps<T>) {
   const [searchValue, setSearchValue] = useState(externalSearchValue);
   const [internalPage, setInternalPage] = useState(currentPage);
@@ -208,9 +218,9 @@ export default function DataTable<T extends Record<string, any>>({
     : filteredData;
 
   return (
-    <div className="rounded-md bg-white border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-2xl">
+    <div className={`rounded-md bg-white border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-2xl ${fullHeight ? 'h-full flex flex-col' : ''} ${className}`}>
       {/* Header - Premium Design */}
-      <div className="bg-gradient-to-r from-gray-50 via-white to-gray-50 border-b border-gray-200 px-3 py-3">
+      <div className="bg-gradient-to-r from-gray-50 via-white to-gray-50 border-b border-gray-200 px-3 py-3 shrink-0">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             {title && (
@@ -224,6 +234,8 @@ export default function DataTable<T extends Record<string, any>>({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {headerActionsLeft}
+
             {onRefresh && (
               <button
                 onClick={onRefresh}
@@ -257,6 +269,8 @@ export default function DataTable<T extends Record<string, any>>({
               </div>
             )}
 
+            {headerActions}
+
             {/* <button
               onClick={() => setShowFilters(!showFilters)}
               className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-4 h-10 text-sm font-medium text-gray-700 transition-all duration-200 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
@@ -276,10 +290,11 @@ export default function DataTable<T extends Record<string, any>>({
             )}
           </div>
         </div>
+        {belowHeaderContent}
       </div>
 
       {/* Table - Modern Design */}
-      <div className="border-t border-gray-200 overflow-auto max-h-[calc(100vh-280px)]">
+      <div className={`border-t border-gray-200 overflow-auto ${fullHeight ? 'flex-1 min-h-0' : 'max-h-[calc(100vh-280px)]'}`}>
         <table className="w-full relative border-collapse">
           <thead className="bg-slate-50 sticky top-0 z-20 shadow-xs border-b border-gray-200">
             <tr>
@@ -481,7 +496,7 @@ export default function DataTable<T extends Record<string, any>>({
 
       {/* Pagination - Modern Design */}
       {pagination && calculatedTotalPages > 0 && !loading && displayedData.length > 0 && (
-        <div className="border-t border-gray-100 bg-gradient-to-r from-gray-50 to-white px-4 md:px-6 py-5 sticky bottom-0 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div className={`border-t border-gray-100 bg-gradient-to-r from-gray-50 to-white px-4 md:px-6 py-5 sticky bottom-0 z-20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] ${fullHeight ? 'mt-auto shrink-0' : ''}`}>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-4 text-sm">
               <div className="flex items-center gap-2">

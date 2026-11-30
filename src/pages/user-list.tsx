@@ -38,7 +38,7 @@ function useDebounce<T>(value: T, delay: number = 500): T {
   return debouncedValue;
 }
 
-export function UserContent() {
+export function UserContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [staffManagementData, setStaffManagementData] = useState<StaffManagement[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingExecutive, setEditingExecutive] = useState<StaffManagement | null>(null);
@@ -331,9 +331,10 @@ export function UserContent() {
 
   return (
     <>
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
 
         <DataTable
+          fullHeight={fullHeight}
           data={staffManagementData}
           columns={columns}
           searchable

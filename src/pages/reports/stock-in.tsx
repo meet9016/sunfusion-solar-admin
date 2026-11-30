@@ -156,104 +156,117 @@ export default function StockInReportPage() {
     setIsFilterOpen(false);
   };
 
-  return (
-    <div className="p-6 space-y-6">
-      <div className="flex justify-between items-center bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-        <div className="flex items-center gap-3">
-          <div className="bg-[#502486]/10 p-3 rounded-xl">
-            <FileText className="h-6 w-6 text-[#502486]" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Stock In Report</h1>
-            <p className="text-sm text-gray-500">View and export stock in transactions</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors ${
-              isFilterOpen 
-                ? 'bg-gray-100 text-gray-800 border-gray-300' 
-                : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
-            }`}
-          >
-            <Filter className="h-4 w-4" />
-            Filters
-          </button>
-          <button
-            onClick={handleExport}
-            disabled={isExporting || data.length === 0}
-            className="flex items-center gap-2 bg-[#502486] text-white px-4 py-2 rounded-lg hover:bg-[#3e1b69] transition-colors disabled:opacity-50"
-          >
-            <Download className="h-4 w-4" />
-            {isExporting ? 'Exporting...' : 'Export to Excel'}
-          </button>
-        </div>
-      </div>
+  const hasActiveFilters = !!(fromDate || toDate || categoryId || productId);
 
-      <div 
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isFilterOpen ? 'max-h-40 opacity-100 mb-6' : 'max-h-0 opacity-0 mb-0'
+  const stockInReportActions = (
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        onClick={() => setIsFilterOpen(!isFilterOpen)}
+        className={`flex items-center gap-2 px-3.5 h-10 rounded-md text-xs md:text-sm font-medium transition-all cursor-pointer border ${
+          isFilterOpen || hasActiveFilters
+            ? 'bg-gray-100 text-gray-800 border-gray-300'
+            : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
         }`}
       >
-        <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-          <div className="flex items-end gap-4">
-            <div className="flex-[2]">
-              <DateRangePicker
-                fromDate={fromDate}
-                toDate={toDate}
-                onFromDateChange={setFromDate}
-                onToDateChange={setToDate}
-                onReset={() => {
-                  setFromDate('');
-                  setToDate('');
-                }}
-              />
-            </div>
-            <div className="flex-1">
-              <FormSelect
-                label="Category"
-                name="categoryId"
-                value={categoryId}
-                onChange={(e) => {
-                  setCategoryId(e);
-                  setProductId('');
-                }}
-                options={categories.map((cat) => ({ value: cat._id, label: cat.name }))}
-                placeholder="All Categories"
-              />
-            </div>
-            <div className="flex-1">
-              <FormSelect
-                label="Product"
-                name="productId"
-                value={productId}
-                onChange={(e) => setProductId(e)}
-                options={availableProducts.map((prod) => ({ value: prod._id, label: prod.name }))}
-                placeholder="All Products"
-              />
-            </div>
-            <div className="flex-none mb-1">
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="px-6 py-2 h-[42px] rounded-lg border border-slate-300 bg-white text-gray-700 font-medium hover:bg-slate-50 transition-colors"
-              >
-                Clear
-              </button>
-            </div>
+        <Filter className="h-4 w-4" />
+        <span>Filters</span>
+        {hasActiveFilters && (
+          <span className="h-2 w-2 bg-[#502486] rounded-full"></span>
+        )}
+      </button>
+
+      <button
+        type="button"
+        onClick={handleExport}
+        disabled={isExporting || data.length === 0}
+        className="flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-[#502486] text-white hover:bg-[#3e1b69] transition-colors font-medium text-sm shadow-sm cursor-pointer disabled:opacity-50 whitespace-nowrap"
+      >
+        <Download size={16} />
+        <span>{isExporting ? 'Exporting...' : 'Export to Excel'}</span>
+      </button>
+    </div>
+  );
+
+  const filterDrawerContent = (
+    <div
+      className={`grid transition-all duration-300 ease-in-out ${
+        isFilterOpen
+          ? 'grid-rows-[1fr] opacity-100 mt-4 pt-4 border-t border-gray-100'
+          : 'grid-rows-[0fr] opacity-0 overflow-hidden'
+      }`}
+    >
+      <div className="overflow-hidden">
+        <div className="flex flex-col sm:flex-row items-end gap-4">
+          <div className="flex-[2] w-full">
+            <DateRangePicker
+              fromDate={fromDate}
+              toDate={toDate}
+              onFromDateChange={setFromDate}
+              onToDateChange={setToDate}
+              onReset={() => {
+                setFromDate('');
+                setToDate('');
+              }}
+              labelType="top"
+            />
+          </div>
+          <div className="flex-1 w-full">
+            <FormSelect
+              label="Category"
+              name="categoryId"
+              value={categoryId}
+              onChange={(e) => {
+                setCategoryId(e);
+                setProductId('');
+              }}
+              options={categories.map((cat) => ({ value: cat._id, label: cat.name }))}
+              placeholder="All Categories"
+            />
+          </div>
+          <div className="flex-1 w-full">
+            <FormSelect
+              label="Product"
+              name="productId"
+              value={productId}
+              onChange={(e) => setProductId(e)}
+              options={availableProducts.map((prod) => ({ value: prod._id, label: prod.name }))}
+              placeholder="All Products"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="px-4 py-2 h-10 rounded-md border border-slate-300 bg-white text-gray-700 font-medium hover:bg-slate-50 transition-colors cursor-pointer text-sm whitespace-nowrap"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsFilterOpen(false)}
+              className="px-4 py-2 h-10 rounded-md bg-blue-50 text-secondary font-bold hover:bg-blue-100 transition-colors cursor-pointer text-sm whitespace-nowrap"
+            >
+              Collapse
+            </button>
           </div>
         </div>
       </div>
+    </div>
+  );
 
-      <div className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-        <DataTable
-          columns={columns}
-          data={data}
-          keyExtractor={(item) => item._id}
-          isLoading={isLoading}
-        />
-      </div>
+  return (
+    <div className="h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-500">
+      <DataTable
+        fullHeight={true}
+        columns={columns}
+        data={data}
+        loading={isLoading}
+        searchable={true}
+        pagination={true}
+        headerActions={stockInReportActions}
+        belowHeaderContent={filterDrawerContent}
+      />
     </div>
   );
 }

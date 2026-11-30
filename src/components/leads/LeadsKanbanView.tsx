@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   XCircle,
   Inbox,
-  Award
+  Award,
+  Package
 } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -912,25 +913,14 @@ export default function LeadsKanbanView({
 
       {/* ── Won Deals Sub-View ── */}
       {subView === 'won' && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs w-full">
-          <div className="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
-            <div>
-              <h2 className="text-base font-bold text-slate-900">
-                Converted / Won Deals
-              </h2>
-              <p className="text-xs text-slate-500">
-                Successfully closed opportunities ready for work order and installation
-              </p>
-            </div>
-            <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-xs font-bold text-emerald-800">
-              {wonPagination?.totalItems ?? wonLeads.length} Deals
-            </span>
-          </div>
+        <div className="flex-1 min-h-[calc(100vh-270px)] md:min-h-[calc(100vh-280px)] flex flex-col w-full">
           <DataTable
+            fullHeight={true}
             data={wonLeads}
             columns={wonLeadsColumns}
             loading={loading}
             pagination
+            searchable
             searchValue={filters.search}
             onSearch={onSearch}
             currentPage={wonPagination?.currentPage ?? 1}
@@ -966,7 +956,7 @@ export default function LeadsKanbanView({
                     },
                     {
                       label: 'Stock',
-                      icon: <span className="text-xs font-bold font-serif text-blue-600">📦</span>,
+                      icon: <Package className="h-3.5 w-3.5" />,
                       color: 'blue',
                       onClick: (row) => setStockLead(row),
                       show: (row) => canEditLead(row),

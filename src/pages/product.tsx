@@ -49,7 +49,7 @@ const validationSchema = Yup.object({
 });
 
 
-export function ProductContent() {
+export function ProductContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [allData, setAllData] = useState<ProductItem[]>([]);
   const [categories, setCategories] = useState<{ _id: string; name: string }[]>([]);
 
@@ -211,9 +211,10 @@ export function ProductContent() {
 
 
   return (
-    <div className="space-y-6">
+    <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
 
       <DataTable
+        fullHeight={fullHeight}
         data={allData}
         columns={columns}
         searchable
@@ -355,5 +356,5 @@ export function ProductContent() {
 }
 
 export default function ProductPage() {
-  return <ProductContent />;
+  return <ProductContent fullHeight={true} />;
 }

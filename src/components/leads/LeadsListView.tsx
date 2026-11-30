@@ -82,6 +82,10 @@ interface Props {
   };
   onSearch?: (value: string) => void;
   currentUser?: any;
+  headerActions?: React.ReactNode;
+  belowHeaderContent?: React.ReactNode;
+  title?: string;
+  fullHeight?: boolean;
 }
 
 function mapLead(item: any, staffMembers?: any[]): TableLead {
@@ -153,6 +157,10 @@ export default function LeadsListView({
   pagination,
   onSearch,
   currentUser,
+  headerActions,
+  belowHeaderContent,
+  title = "",
+  fullHeight = true,
 }: Props) {
   const router = useRouter();
   const [leads, setLeads] = useState<TableLead[]>([]);
@@ -323,8 +331,12 @@ export default function LeadsListView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className={fullHeight ? "h-full flex flex-col min-h-0" : "space-y-4"}>
       <DataTable
+        fullHeight={fullHeight}
+        title={title}
+        headerActions={headerActions}
+        belowHeaderContent={belowHeaderContent}
         data={leads}
         columns={columns}
         loading={loading}

@@ -275,209 +275,204 @@ export default function LeadsPage() {
   }
 
   // ── Main render ───────────────────────────────────────────────────────────
-  return (
-    <div className="flex min-h-[calc(100vh-100px)] flex-col gap-4 relative">
-
-      {/* ── Page Header & Unified Toolbar ───────────────────────────────── */}
-      <div className="rounded-md border border-gray-200 bg-white px-4 md:px-6 py-4 transition-all duration-300">
-        <div className="flex flex-col md:flex-row md:items-center gap-4">
-          <div className="flex items-center justify-between">
-            <h1 className="text-xl md:text-2xl font-bold text-gray-900">Leads</h1>
-            
-            {/* Mobile View Toggle */}
-            <div className="md:hidden relative flex items-center bg-gray-100 p-1 rounded-md w-fit">
-              <button
-                onClick={() => switchView('list')}
-                className={`relative z-10 cursor-pointer flex items-center justify-center w-8 h-8 rounded-md transition-colors ${viewMode === 'list' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
-              >
-                <ListCollapse className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => switchView('kanban')}
-                className={`relative z-10 cursor-pointer flex items-center justify-center w-8 h-8 rounded-md transition-colors ${viewMode === 'kanban' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
-              >
-                <Kanban className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-
-
-          <div className="flex flex-wrap items-center gap-2 md:gap-3 md:ml-auto">
-            {/* Tab Toggle (All/My) */}
-            {canReadAll && canReadOwn && (
-              <div className="flex items-center bg-gray-100 p-1 rounded-md">
-                <button
-                  onClick={() => setActiveTab('all')}
-                  className={`px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-all ${activeTab === 'all' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  All
-                </button>
-                <button
-                  onClick={() => setActiveTab('my')}
-                  className={`px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-all ${activeTab === 'my' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
-                >
-                  My
-                </button>
-              </div>
-            )}
-
-            {/* Advanced Filter Button */}
-            <button
-              onClick={() => setShowFilterDrawer(!showFilterDrawer)}
-              className="flex items-center gap-2 px-3 py-2 rounded-md text-xs md:text-sm font-medium transition-all cursor-pointer bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200"
-            >
-              <Filter className="h-4 w-4" />
-              <span className="hidden sm:inline">Filters</span>
-              {hasActiveFilters && (
-                <span className="h-2 w-2 bg-primary-500 rounded-full"></span>
-              )}
-            </button>
-
-            {/* Excel Export Button - Admin only */}
-            {isAdmin && (
-              <button
-                onClick={handleExport}
-                disabled={exporting}
-                title="Export to Excel"
-                className="flex items-center gap-2 px-3 py-2 rounded-md text-xs md:text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer disabled:opacity-60"
-              >
-                <Download className="h-4 w-4" />
-                <span className="hidden sm:inline">{exporting ? '...' : 'Export'}</span>
-              </button>
-            )}
-
-            {/* Bulk Import Button - Admin only */}
-            {isAdmin && canCreate && (
-              <button
-                onClick={() => setShowBulkImport(true)}
-                title="Bulk Import Leads"
-                className="flex items-center gap-2 px-3 py-2 rounded-md text-xs md:text-sm font-medium bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition-all cursor-pointer"
-              >
-                <Upload className="h-4 w-4" />
-                <span className="hidden sm:inline">Import</span>
-              </button>
-            )}
-
-            {/* Desktop View toggle */}
-            <div className="hidden md:flex relative items-center bg-gray-100 p-1 rounded-md w-fit">
-              <button
-                onClick={() => switchView('list')}
-                className={`relative z-10 cursor-pointer flex items-center justify-center w-10 h-10 rounded-md transition-colors ${viewMode === 'list' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
-                title="List View"
-              >
-                <ListCollapse className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => switchView('kanban')}
-                className={`relative z-10 cursor-pointer flex items-center justify-center w-10 h-10 rounded-md transition-colors ${viewMode === 'kanban' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
-                title="Kanban View"
-              >
-                <Kanban className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Add Lead button */}
-            {canCreate && (
-              <button
-                onClick={handleOpenAdd}
-                className="flex cursor-pointer items-center gap-2 rounded-md bg-secondary px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-[#3e1b69] hover:shadow-lg active:scale-95 transition-all"
-              >
-                <Plus className="h-4 w-4" />
-                Add Lead
-              </button>
-            )}
-          </div>
+  const renderToolbarButtons = (isInsideTable: boolean = false) => (
+    <div className="flex flex-wrap items-center gap-2 md:gap-3">
+      {/* Tab Toggle (All/My) */}
+      {canReadAll && canReadOwn && (
+        <div className={`flex items-center bg-gray-100 p-1 rounded-md ${isInsideTable ? 'h-10' : ''}`}>
+          <button
+            onClick={() => setActiveTab('all')}
+            className={`px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${activeTab === 'all' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+          >
+            All
+          </button>
+          <button
+            onClick={() => setActiveTab('my')}
+            className={`px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${activeTab === 'my' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-600 hover:text-gray-900'}`}
+          >
+            My
+          </button>
         </div>
+      )}
 
-        {/* ── Filter Section (Inline Expandable) ────────────────────────────── */}
-        <div
-          className={`grid transition-all duration-300 ease-in-out ${
-            showFilterDrawer
-              ? 'grid-rows-[1fr] opacity-100 mt-4 pt-4 border-t border-gray-100'
-              : 'grid-rows-[0fr] opacity-0 overflow-hidden'
-          }`}
+      {/* Advanced Filter Button */}
+      <button
+        onClick={() => setShowFilterDrawer(!showFilterDrawer)}
+        className={`flex items-center gap-2 px-3.5 rounded-md text-xs md:text-sm font-medium transition-all cursor-pointer bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200 ${isInsideTable ? 'h-10' : 'py-2'}`}
+      >
+        <Filter className="h-4 w-4" />
+        <span className="hidden sm:inline">Filters</span>
+        {hasActiveFilters && (
+          <span className="h-2 w-2 bg-primary-500 rounded-full"></span>
+        )}
+      </button>
+
+      {/* Excel Export Button - Admin only */}
+      {isAdmin && (
+        <button
+          onClick={handleExport}
+          disabled={exporting}
+          title="Export to Excel"
+          className={`flex items-center gap-2 px-3.5 rounded-md text-xs md:text-sm font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer disabled:opacity-60 ${isInsideTable ? 'h-10' : 'py-2'}`}
         >
-          <div className="overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
-              <div className="space-y-2">
-                <FormMultiSelect
-                  label="Lead Status"
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e)}
-                  options={statuses.map((s) => ({ value: s._id, label: s.name }))}
-                />
-              </div>
+          <Download className="h-4 w-4" />
+          <span className="hidden sm:inline">{exporting ? '...' : 'Export'}</span>
+        </button>
+      )}
 
+      {/* Bulk Import Button - Admin only */}
+      {isAdmin && canCreate && (
+        <button
+          onClick={() => setShowBulkImport(true)}
+          title="Bulk Import Leads"
+          className={`flex items-center gap-2 px-3.5 rounded-md text-xs md:text-sm font-medium bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition-all cursor-pointer ${isInsideTable ? 'h-10' : 'py-2'}`}
+        >
+          <Upload className="h-4 w-4" />
+          <span className="hidden sm:inline">Import</span>
+        </button>
+      )}
 
-
-              <div className="space-y-2">
-                <FormMultiSelect
-                  label="Assigned Staff"
-                  value={staffFilter}
-                  onChange={(e) => setStaffFilter(e)}
-                  options={staffMembers.map((s) => ({ value: s._id, label: s.fullName }))}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <FormMultiSelect
-                  label="Lead Source"
-                  value={sourceFilter}
-                  onChange={(e) => setSourceFilter(e)}
-                  options={sources.map((s) => ({ value: s._id, label: s.name }))}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <FormSelect
-                  label="Visit Status"
-                  value={visitFilter}
-                  onChange={(val) => setVisitFilter(val)}
-                  options={[
-                    { value: '', label: 'All' },
-                    { value: 'scheduled', label: 'Pending' },
-                    { value: 'completed', label: 'Visit Done' }
-                  ]}
-                />
-              </div>
-
-              <div className="lg:col-span-2 w-full">
-                <DateRangePicker
-                  fromDate={fromDate}
-                  toDate={toDate}
-                  onFromDateChange={setFromDate}
-                  onToDateChange={setToDate}
-                  onReset={() => { setFromDate(''); setToDate(''); }}
-                  labelType="top"
-                />
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-3 mt-4">
-              <button
-                onClick={clearFilters}
-                className="px-4 py-1.5 text-xs font-semibold text-gray-500 hover:text-gray-700 transition-all cursor-pointer"
-              >
-                Clear All
-              </button>
-              <button
-                onClick={() => setShowFilterDrawer(false)}
-                className="px-4 py-1.5 text-xs font-bold text-secondary bg-blue-50 hover:bg-blue-100 rounded-md transition-all cursor-pointer"
-              >
-                Collapse
-              </button>
-            </div>
-          </div>
-        </div>
+      {/* View toggle */}
+      <div className={`flex relative items-center bg-gray-100 p-1 rounded-md w-fit ${isInsideTable ? 'h-10' : ''}`}>
+        <button
+          onClick={() => switchView('list')}
+          className={`relative z-10 cursor-pointer flex items-center justify-center ${isInsideTable ? 'w-8 h-8 md:w-9 md:h-8' : 'w-8 h-8 md:w-10 md:h-10'} rounded-md transition-colors ${viewMode === 'list' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
+          title="List View"
+        >
+          <ListCollapse className="h-4 md:h-5 w-4 md:w-5" />
+        </button>
+        <button
+          onClick={() => switchView('kanban')}
+          className={`relative z-10 cursor-pointer flex items-center justify-center ${isInsideTable ? 'w-8 h-8 md:w-9 md:h-8' : 'w-8 h-8 md:w-10 md:h-10'} rounded-md transition-colors ${viewMode === 'kanban' ? 'bg-secondary text-white shadow-sm' : 'text-gray-700'}`}
+          title="Kanban View"
+        >
+          <Kanban className="h-4 md:h-5 w-4 md:w-5" />
+        </button>
       </div>
 
+      {/* Add Lead button */}
+      {canCreate && (
+        <button
+          onClick={handleOpenAdd}
+          className={`flex cursor-pointer items-center gap-2 rounded-md bg-secondary px-5 text-sm font-semibold text-white shadow-md hover:bg-[#3e1b69] hover:shadow-lg active:scale-95 transition-all ${isInsideTable ? 'h-10' : 'py-2.5 px-6'}`}
+        >
+          <Plus className="h-4 w-4" />
+          <span>Add Lead</span>
+        </button>
+      )}
+    </div>
+  );
+
+  const renderFilterDrawer = () => (
+    <div
+      className={`grid transition-all duration-300 ease-in-out ${
+        showFilterDrawer
+          ? 'grid-rows-[1fr] opacity-100 mt-4 pt-4 border-t border-gray-100'
+          : 'grid-rows-[0fr] opacity-0 overflow-hidden'
+      }`}
+    >
+      <div className="overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+          <div className="space-y-2">
+            <FormMultiSelect
+              label="Lead Status"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e)}
+              options={statuses.map((s) => ({ value: s._id, label: s.name }))}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <FormMultiSelect
+              label="Assigned Staff"
+              value={staffFilter}
+              onChange={(e) => setStaffFilter(e)}
+              options={staffMembers.map((s) => ({ value: s._id, label: s.fullName }))}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <FormMultiSelect
+              label="Lead Source"
+              value={sourceFilter}
+              onChange={(e) => setSourceFilter(e)}
+              options={sources.map((s) => ({ value: s._id, label: s.name }))}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <FormSelect
+              label="Visit Status"
+              value={visitFilter}
+              onChange={(val) => setVisitFilter(val)}
+              options={[
+                { value: '', label: 'All' },
+                { value: 'scheduled', label: 'Pending' },
+                { value: 'completed', label: 'Visit Done' }
+              ]}
+            />
+          </div>
+
+          <div className="lg:col-span-2 w-full">
+            <DateRangePicker
+              fromDate={fromDate}
+              toDate={toDate}
+              onFromDateChange={setFromDate}
+              onToDateChange={setToDate}
+              onReset={() => { setFromDate(''); setToDate(''); }}
+              labelType="top"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-3 mt-4">
+          <button
+            onClick={clearFilters}
+            className="px-4 py-1.5 text-xs font-semibold text-gray-500 hover:text-gray-700 transition-all cursor-pointer"
+          >
+            Clear All
+          </button>
+          <button
+            onClick={() => setShowFilterDrawer(false)}
+            className="px-4 py-1.5 text-xs font-bold text-secondary bg-blue-50 hover:bg-blue-100 rounded-md transition-all cursor-pointer"
+          >
+            Collapse
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className={viewMode === 'list' ? "h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col relative" : "flex min-h-[calc(100vh-100px)] flex-col gap-4 relative"}>
+
+      {/* ── Page Header & Unified Toolbar (Kanban View) ────────────────── */}
+      {viewMode === 'kanban' && (
+        <div className="rounded-md border border-gray-200 bg-white px-4 md:px-6 py-4 transition-all duration-300">
+          <div className="flex flex-col md:flex-row md:items-center gap-4">
+            <div className="flex items-center justify-between">
+              <h1 className="text-xl md:text-2xl font-bold text-gray-900">Leads</h1>
+            </div>
+
+            <div className="md:ml-auto">
+              {renderToolbarButtons(false)}
+            </div>
+          </div>
+
+          {renderFilterDrawer()}
+        </div>
+      )}
+
       {/* ── Main Content ─────────────────────────────────────────────────── */}
-      <div className="flex-1 relative min-h-[400px]">
+      <div className={viewMode === 'list' ? "flex-1 min-h-0 flex flex-col" : "flex-1 relative min-h-[400px]"}>
         {/* Content Wrapper */}
-        <div className="h-full">
+        <div className={viewMode === 'list' ? "h-full flex-1 min-h-0 flex flex-col" : "h-full"}>
           {viewMode === 'list' ? (
             <LeadsListView
+              title=""
+              headerActions={renderToolbarButtons(true)}
+              belowHeaderContent={renderFilterDrawer()}
+              fullHeight={true}
               statuses={statuses}
               sources={sources}
               staffMembers={staffMembers}
@@ -491,11 +486,11 @@ export default function LeadsPage() {
               filters={filters}
               externalLeads={leadsList}
               loading={loading}
-            pagination={listPagination}
-            onSearch={(val) => setSearch(val)}
-            currentUser={currentUser}
-          />
-        ) : (
+              pagination={listPagination}
+              onSearch={(val) => setSearch(val)}
+              currentUser={currentUser}
+            />
+          ) : (
           <LeadsKanbanView
             loading={loading}
             leads={leads}
