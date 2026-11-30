@@ -125,6 +125,7 @@ export default function LeadsKanbanView({
   const [subView, setSubView] = useState<SubView>('board');
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverColumnId, setDragOverColumnId] = useState<string | null>(null);
+  const [justDroppedId, setJustDroppedId] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [projectDetailLead, setProjectDetailLead] = useState<ApiLead | null>(null);
   const [paymentLead, setPaymentLead] = useState<ApiLead | null>(null);
@@ -358,6 +359,10 @@ export default function LeadsKanbanView({
     const currentDropId = draggingId;
     setDraggingId(null);
     setUpdatingId(currentDropId);
+    setJustDroppedId(currentDropId);
+    setTimeout(() => {
+      setJustDroppedId((id) => (id === currentDropId ? null : id));
+    }, 1500);
 
     // Optimistic UI update
     setBoardLeads((prev) => {
@@ -735,20 +740,24 @@ export default function LeadsKanbanView({
               return (
                 <div
                   key={group.id}
-                  className={`w-[305px] flex-shrink-0 flex flex-col rounded-xl border border-slate-200/90 bg-slate-100/60 shadow-xs transition-all ${
+                  className={`w-[305px] flex-shrink-0 flex flex-col rounded-xl border transition-all duration-300 ease-out shadow-xs ${
                     isDragTarget
-                      ? 'border-[#502486] ring-2 ring-[#502486]/30 bg-purple-50/20'
-                      : ''
+                      ? 'border-[#502486] ring-2 ring-[#502486]/40 bg-purple-50/25 scale-[1.01] shadow-md'
+                      : 'border-slate-200/90 bg-slate-100/60'
                   }`}
                   onDragOver={(e) => {
                     e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
                     if (dragOverColumnId !== group.id) {
                       setDragOverColumnId(group.id);
                     }
                   }}
-                  onDragLeave={() => {
-                    if (dragOverColumnId === group.id) {
-                      setDragOverColumnId(null);
+                  onDragLeave={(e) => {
+                    const related = e.relatedTarget as Node | null;
+                    if (!e.currentTarget.contains(related)) {
+                      if (dragOverColumnId === group.id) {
+                        setDragOverColumnId(null);
+                      }
                     }
                   }}
                   onDrop={() => handleDrop(group.id)}
@@ -776,7 +785,7 @@ export default function LeadsKanbanView({
 
                   {/* Cards Scroll Container */}
                   <div
-                    className="flex-1 overflow-y-auto p-2.5 space-y-2.5 scrollbar-thin scrollbar-thumb-slate-300"
+                    className="flex-1 overflow-y-auto p-2.5 space-y-2.5 scrollbar-thin scrollbar-thumb-slate-300 scroll-smooth"
                     onScroll={(e) => {
                       const t = e.target as HTMLDivElement;
                       if (
@@ -787,6 +796,17 @@ export default function LeadsKanbanView({
                       }
                     }}
                   >
+                    {/* Animated Drop Target Indicator */}
+                    {isDragTarget && draggingId && (
+                      <div className="rounded-xl border-2 border-dashed border-[#502486] bg-[#502486]/5 py-3.5 px-3 flex items-center justify-center gap-2 text-xs font-semibold text-[#502486] animate-kanban-pulse transition-all shadow-inner">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#502486] opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#502486]"></span>
+                        </span>
+                        <span>Drop lead here to change stage</span>
+                      </div>
+                    )}
+
                     {group.isLoading ? (
                       <div className="flex h-36 flex-col items-center justify-center gap-2">
                         <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#502486] border-t-transparent" />
@@ -804,6 +824,8 @@ export default function LeadsKanbanView({
                           key={lead._id}
                           lead={lead}
                           isUpdating={updatingId === lead._id}
+                          isDragging={draggingId === lead._id}
+                          isJustDropped={justDroppedId === lead._id}
                           onDragStart={
                             canEditLead(lead) &&
                             lead.leadStatus?.name?.toLowerCase() !== 'won' &&
@@ -811,6 +833,10 @@ export default function LeadsKanbanView({
                               ? () => setDraggingId(lead._id)
                               : undefined
                           }
+                          onDragEnd={() => {
+                            setDraggingId(null);
+                            setDragOverColumnId(null);
+                          }}
                           onView={() => onView?.(lead)}
                           onEdit={
                             canEditLead(lead) ? () => onEdit?.(lead) : undefined

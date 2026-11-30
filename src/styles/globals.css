@@ -423,3 +423,55 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   outline: none !important;
   border: none !important;
 }
+
+/* Kanban Drag and Drop Animations */
+@keyframes kanbanCardDrop {
+  0% {
+    opacity: 0.3;
+    transform: translateY(-14px) scale(0.96);
+  }
+  55% {
+    transform: translateY(2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kanbanDropzonePulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.995);
+    border-color: rgba(80, 36, 134, 0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.005);
+    border-color: rgba(80, 36, 134, 1);
+  }
+}
+
+@keyframes kanbanGlowRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(80, 36, 134, 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(80, 36, 134, 0.14);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(80, 36, 134, 0);
+  }
+}
+
+.animate-kanban-drop {
+  animation: kanbanCardDrop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-kanban-pulse {
+  animation: kanbanDropzonePulse 1.6s ease-in-out infinite;
+}
+
+.animate-kanban-glow {
+  animation: kanbanGlowRing 1.4s ease-out forwards;
+}

@@ -14,13 +14,15 @@ import {
   Award,
   ThumbsDown,
   RefreshCw,
-  Package
+  Package,
+  GripVertical
 } from 'lucide-react';
 import { ApiLead } from './types';
 
 export default function KanbanCard({
   lead,
   onDragStart,
+  onDragEnd,
   onView,
   onEdit,
   onMarkLost,
@@ -28,9 +30,12 @@ export default function KanbanCard({
   onReactivate,
   onMarkStock,
   isUpdating,
+  isDragging,
+  isJustDropped,
 }: {
   lead: ApiLead;
-  onDragStart?: () => void;
+  onDragStart?: (e: React.DragEvent) => void;
+  onDragEnd?: (e: React.DragEvent) => void;
   onView: () => void;
   onEdit?: () => void;
   onMarkLost?: () => void;
@@ -38,6 +43,8 @@ export default function KanbanCard({
   onReactivate?: () => void;
   onMarkStock?: () => void;
   isUpdating?: boolean;
+  isDragging?: boolean;
+  isJustDropped?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -58,18 +65,40 @@ export default function KanbanCard({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [menuOpen]);
 
+  const handleDragStart = (e: React.DragEvent) => {
+    if (isUpdating || !onDragStart) return;
+    try {
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', lead._id);
+    } catch {}
+    onDragStart(e);
+  };
+
   return (
     <div
       draggable={!isUpdating && !!onDragStart}
-      onDragStart={!isUpdating && onDragStart ? onDragStart : undefined}
-      className={`group relative rounded-xl bg-white p-3.5 border border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:border-slate-300 transition-all select-none ${
-        isUpdating
+      onDragStart={handleDragStart}
+      onDragEnd={onDragEnd}
+      className={`group relative rounded-xl bg-white p-3.5 border transition-all duration-300 ease-out select-none ${
+        isJustDropped
+          ? 'animate-kanban-drop animate-kanban-glow border-[#502486] ring-2 ring-[#502486]/40 shadow-md'
+          : ''
+      } ${
+        isDragging
+          ? 'opacity-35 scale-[0.98] border-dashed border-[#502486] bg-purple-50/40 shadow-none'
+          : isUpdating
           ? 'opacity-60 pointer-events-none'
           : onDragStart
-          ? 'cursor-grab active:cursor-grabbing hover:-translate-y-0.5'
-          : 'hover:-translate-y-0.5'
+          ? 'cursor-grab active:cursor-grabbing hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(80,36,134,0.08)] hover:border-[#502486]/40 border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
+          : 'hover:-translate-y-0.5 border-slate-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'
       }`}
     >
+      {/* Subtle Drag Grip Indicator */}
+      {onDragStart && !isUpdating && (
+        <div className="absolute top-2.5 right-2 opacity-0 group-hover:opacity-40 transition-opacity pointer-events-none text-slate-400">
+          <GripVertical className="h-3.5 w-3.5" />
+        </div>
+      )}
       {/* Loading Overlay */}
       {isUpdating && (
         <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-white/70 backdrop-blur-xs">
@@ -116,11 +145,10 @@ export default function KanbanCard({
 
         {/* Visit Status Chip */}
         <div
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 border ${
-            lead.isVisitCompleted
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide shrink-0 border ${lead.isVisitCompleted
               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
               : 'bg-amber-50 text-amber-800 border-amber-200'
-          }`}
+            }`}
         >
           {lead.isVisitCompleted ? (
             <>
@@ -137,7 +165,7 @@ export default function KanbanCard({
       </div>
 
       {/* Follow-up Reminder Pill */}
-      {(lead.nextFollowupDate || lead.nextFollowupTime) && (
+      {/* {(lead.nextFollowupDate || lead.nextFollowupTime) && (
         <div className="mt-2 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-medium text-slate-600 w-fit">
           <Calendar className="h-3 w-3 text-slate-400" />
           <span>
@@ -145,7 +173,7 @@ export default function KanbanCard({
             {lead.nextFollowupTime ? `@ ${lead.nextFollowupTime}` : ''}
           </span>
         </div>
-      )}
+      )} */}
 
       {/* Footer: Assignee & Action Buttons */}
       <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -201,11 +229,10 @@ export default function KanbanCard({
                   setMenuOpen(!menuOpen);
                 }}
                 title="More Actions"
-                className={`p-1 rounded-md transition-colors cursor-pointer ${
-                  menuOpen
+                className={`p-1 rounded-md transition-colors cursor-pointer ${menuOpen
                     ? 'bg-slate-200 text-slate-900'
                     : 'text-slate-400 hover:text-slate-800 hover:bg-slate-100'
-                }`}
+                  }`}
               >
                 <MoreVertical className="h-3.5 w-3.5" />
               </button>
