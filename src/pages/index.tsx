@@ -36,12 +36,15 @@ import {
   XCircle,
   Mail as MailIcon,
   Download,
+  Eye,
+  FileText,
 } from "lucide-react";
 import axios from "axios";
 import { baseUrl, getAuthToken } from "@/config";
 import moment from "moment";
 import { useAppSelector } from '@/redux/hooks';
 import DashboardLeadUpdateDialog from "@/components/leads/DashboardLeadUpdateDialog";
+import LeadViewDialog from "@/components/leads/LeadViewDialog";
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
 import { toast } from 'react-toastify';
@@ -54,10 +57,12 @@ interface StatusCount {
 }
 
 interface LeadSummary {
-  totalLeads: number;
-  currentMonthLeads: number;
-  totalRevenue: number;
-  statusWiseCounts: StatusCount[];
+  counts?: any;
+  charts?: any;
+  totalLeads?: number;
+  currentMonthLeads?: number;
+  totalRevenue?: number;
+  statusWiseCounts?: StatusCount[];
 }
 
 interface SummaryCard {
@@ -276,6 +281,16 @@ export default function Dashboard() {
   const [isUpdateLeadDialogOpen, setIsUpdateLeadDialogOpen] = useState(false);
   const [selectedLeadForUpdate, setSelectedLeadForUpdate] = useState<any>(null);
 
+  // Quotation Leads
+  const [quotationLeads, setQuotationLeads] = useState<any[]>([]);
+  const [quotationLoading, setQuotationLoading] = useState(false);
+  const [quotationPage, setQuotationPage] = useState(1);
+  const [quotationTotalPages, setQuotationTotalPages] = useState(1);
+  const [quotationTotalRecords, setQuotationTotalRecords] = useState(0);
+  const [viewingLead, setViewingLead] = useState<any | null>(null);
+  const leadStatusesData = useAppSelector((state: any) => state.leadStatus?.data);
+  const leadStatuses = Array.isArray(leadStatusesData) ? leadStatusesData : [];
+
   const [permissions, setPermissions] = useState<{ readAll: boolean; readOwn: boolean; viewStaff: boolean }>({ readAll: false, readOwn: false, viewStaff: false });
   const [activeTab, setActiveTab] = useState<'overview' | 'stock'>('overview');
   const [stockProducts, setStockProducts] = useState<any[]>([]);
@@ -385,8 +400,8 @@ export default function Dashboard() {
       if (data?.charts?.visits) {
         setVisitChartData(data.charts.visits);
       }
-    } catch (err) {
-      console.error("Dashboard stats error:", err);
+    } catch (err: any) {
+      console.warn("Dashboard stats error:", err?.message || err);
     }
   };
 
@@ -403,8 +418,8 @@ export default function Dashboard() {
         lost: 0,
       }));
       setStaffPerformance(chartData);
-    } catch (err) {
-      console.error("Staff performance error:", err);
+    } catch (err: any) {
+      console.warn("Staff performance error:", err?.message || err);
     }
   };
 
@@ -416,8 +431,8 @@ export default function Dashboard() {
         params: { year: isKwYearClicked ? kwFilter : undefined }
       });
       setKwGrowthData(res.data.data);
-    } catch (err) {
-      console.error("KW Growth error:", err);
+    } catch (err: any) {
+      console.warn("KW Growth error:", err?.message || err);
     }
   };
 
@@ -430,8 +445,8 @@ export default function Dashboard() {
       });
       setRevenueGrowthData(res.data.data.chartData);
       setTotalRevenueChart(res.data.data.total);
-    } catch (err) {
-      console.error("Revenue Growth error:", err);
+    } catch (err: any) {
+      console.warn("Revenue Growth error:", err?.message || err);
     }
   };
 
@@ -448,13 +463,13 @@ export default function Dashboard() {
     try {
       const res = await axios.get(`${baseUrl.updateLead}/visit-stats`, {
         headers: { Authorization: `Bearer ${token}` },
-        params: visitFilter !== "all" ? { filter: visitFilter } : {}
+        params: { filter: visitFilter }
       });
       if (res.data?.data) {
         setVisitChartData(res.data.data);
       }
-    } catch (err) {
-      console.error("Visit stats error:", err);
+    } catch (err: any) {
+      console.warn("Visit stats error:", err?.message || err);
     }
   };
 
@@ -464,12 +479,12 @@ export default function Dashboard() {
     try {
       const res = await axios.get(`${baseUrl.updateLead}/visit-leads`, {
         headers: { Authorization: `Bearer ${token}` },
-        params: { page, limit: 10, filter: visitFilter !== "all" ? visitFilter : "today" }
+        params: { page, limit: 10, filter: visitFilter }
       });
       setVisitLeads(res.data.data || []);
       setVisitTotalPages(res.data.pagination?.totalPages || 1);
-    } catch (error) {
-      console.error("Error fetching visit leads:", error);
+    } catch (error: any) {
+      console.warn("Error fetching visit leads:", error?.message || error);
     } finally {
       setVisitLeadsLoading(false);
     }
@@ -518,8 +533,8 @@ export default function Dashboard() {
       setUpcomingFollowups(filteredData);
       setUpcomingTotalPages(pagination?.totalPages || 1);
       setUpcomingPage(pagination?.currentPage || 1);
-    } catch (err) {
-      console.error("Upcoming followups error:", err);
+    } catch (err: any) {
+      console.warn("Upcoming followups error:", err?.message || err);
       setUpcomingFollowups([]);
     } finally {
       setUpcomingLoading(false);
@@ -545,11 +560,29 @@ export default function Dashboard() {
       setDueFollowups(filteredData);
       setDueTotalPages(pagination?.totalPages || 1);
       setDuePage(pagination?.currentPage || 1);
-    } catch (err) {
-      console.error("Due followups error:", err);
+    } catch (err: any) {
+      console.warn("Due followups error:", err?.message || err);
       setDueFollowups([]);
     } finally {
       setDueLoading(false);
+    }
+  };
+
+  const fetchQuotationLeads = async (page: number) => {
+    if (!token) return;
+    setQuotationLoading(true);
+    try {
+      const res = await axios.get(`${baseUrl.updateLead}/quotation-leads`, {
+        headers: { Authorization: `Bearer ${token}` },
+        params: { page, limit: 10 }
+      });
+      setQuotationLeads(res.data?.data || []);
+      setQuotationTotalPages(res.data?.pagination?.totalPages || 1);
+      setQuotationTotalRecords(res.data?.pagination?.totalRecords || 0);
+    } catch (err: any) {
+      console.warn("Quotation leads error:", err?.message || err);
+    } finally {
+      setQuotationLoading(false);
     }
   };
 
@@ -565,6 +598,7 @@ export default function Dashboard() {
     if (token && user) {
       fetchUpcomingFollowups(1);
       fetchDueFollowups(1);
+      fetchQuotationLeads(1);
 
       if (permissions.viewStaff) {
         fetchStaffPerformance();
@@ -942,6 +976,182 @@ export default function Dashboard() {
                 onClick={() => setPage(page + 1)}
                 disabled={page === totalPages}
                 className="p-1.5 rounded-lg hover:bg-white disabled:opacity-30 transition-colors"
+              >
+                <ChevronRight className="h-4 w-4 text-gray-600" />
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+
+  const getQuotationDetails = (lead: any) => {
+    const quotations = lead.quotations || [];
+    if (!quotations.length) return null;
+    const lastQ = quotations[quotations.length - 1];
+
+    let payableAmount = "-";
+    if (Array.isArray(lastQ?.rows)) {
+      const row = lastQ.rows.find((r: any) => {
+        const t = (r?.title || "").toLowerCase();
+        return t.includes("payable") || t.includes("effective") || t.includes("gross") || t.includes("total");
+      });
+      if (row && Array.isArray(row.values) && row.values[0]) {
+        payableAmount = `₹${Number(row.values[0]).toLocaleString("en-IN") || row.values[0]}`;
+      }
+    }
+    if (payableAmount === "-" && lastQ?.customerPayableAmount) {
+      payableAmount = `₹${Number(lastQ.customerPayableAmount).toLocaleString("en-IN")}`;
+    } else if (payableAmount === "-" && lastQ?.effectivePrice) {
+      payableAmount = `₹${Number(lastQ.effectivePrice).toLocaleString("en-IN")}`;
+    }
+
+    const dateStr = lastQ?.createdAt || lastQ?.date;
+    const formattedDate = dateStr ? moment(dateStr).format("DD-MM-YYYY") : "-";
+
+    return {
+      lastQ,
+      solarModule: lastQ?.solarModule || "-",
+      inverter: lastQ?.inverter || "-",
+      kw: lastQ?.kw || lead?.kwRequirement || null,
+      date: formattedDate,
+      payableAmount,
+    };
+  };
+
+  const renderQuotationTable = () => (
+    <div className="rounded-3xl bg-white border border-gray-200 overflow-hidden h-full flex flex-col transition-all hover:shadow-md">
+      <div className="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50/50 to-white">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-purple-50">
+              <FileText className="h-5 w-5 text-[#502486]" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900">Lead Quotations</h3>
+            </div>
+          </div>
+          <span className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold bg-purple-100 text-[#502486]">
+            {quotationTotalRecords || quotationLeads.length} {(quotationTotalRecords || quotationLeads.length) === 1 ? 'Lead' : 'Leads'}
+          </span>
+        </div>
+      </div>
+
+      {quotationLoading ? (
+        <div className="p-12 text-center flex-1 flex items-center justify-center">
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
+        </div>
+      ) : quotationLeads.length === 0 ? (
+        <div className="p-12 text-center flex-1 flex items-center justify-center">
+          <div className="flex flex-col items-center gap-2">
+            <div className="p-3 bg-gray-50 rounded-full">
+              <CheckCircle2 className="h-8 w-8 text-gray-400" />
+            </div>
+            <p className="text-sm text-gray-500">No quotation leads found</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="overflow-y-auto max-h-[350px] flex-1">
+            <table className="min-w-full divide-y divide-gray-100 text-left border-collapse">
+              <thead className="sticky top-0 bg-white z-10 border-b border-gray-200">
+                <tr>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50/50">Lead Name & Contact</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50/50">Module / Inverter</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50/50">Quotation Date</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50/50">Payable Amount</th>
+                  <th className="px-6 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50/50 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50 bg-white">
+                {quotationLeads.map((lead, index) => {
+                  const qDetails = getQuotationDetails(lead);
+                  return (
+                    <tr
+                      key={lead._id || lead.id || index}
+                      className="hover:bg-purple-50/20 transition-colors group"
+                    >
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="font-bold text-gray-900 text-sm">
+                          {lead.fullName || "Unknown"}
+                        </div>
+                        {lead.contact && (
+                          <div className="text-xs text-gray-500 flex items-center gap-1.5 mt-1 font-medium">
+                            <Phone className="h-3.5 w-3.5 text-gray-400" />
+                            {lead.contact}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-xs font-semibold text-gray-800 truncate max-w-[150px]" title={qDetails?.solarModule}>
+                          {qDetails?.solarModule || "-"}
+                        </div>
+                        <div className="text-[11px] text-gray-500 truncate max-w-[150px] mt-0.5" title={qDetails?.inverter}>
+                          {qDetails?.inverter || "-"}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-xs sm:text-sm font-bold text-gray-900">
+                          {qDetails?.date || "-"}
+                        </div>
+                        {qDetails?.kw && (
+                          <div className="text-xs text-[#502486] font-semibold mt-0.5">
+                            {qDetails.kw} KW
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="text-xs sm:text-sm font-bold text-emerald-600">
+                          {qDetails?.payableAmount || "-"}
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-center">
+                        <button
+                          type="button"
+                          onClick={() => setViewingLead(lead)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#502486]/10 hover:bg-[#502486]/20 text-[#502486] border border-[#502486]/20 text-xs font-semibold transition-colors cursor-pointer"
+                          title="View Lead Details & Quotations"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>View</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {quotationTotalPages > 1 && (
+            <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-gray-50/50">
+              <button
+                onClick={() => {
+                  if (quotationPage > 1) {
+                    const prev = quotationPage - 1;
+                    setQuotationPage(prev);
+                    fetchQuotationLeads(prev);
+                  }
+                }}
+                disabled={quotationPage === 1}
+                className="p-1.5 rounded-lg hover:bg-white disabled:opacity-30 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4 text-gray-600" />
+              </button>
+              <span className="text-xs font-medium text-gray-500">
+                Page {quotationPage} of {quotationTotalPages}
+              </span>
+              <button
+                onClick={() => {
+                  if (quotationPage < quotationTotalPages) {
+                    const next = quotationPage + 1;
+                    setQuotationPage(next);
+                    fetchQuotationLeads(next);
+                  }
+                }}
+                disabled={quotationPage === quotationTotalPages}
+                className="p-1.5 rounded-lg hover:bg-white disabled:opacity-30 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4 text-gray-600" />
               </button>
@@ -1464,6 +1674,11 @@ export default function Dashboard() {
                 "Due Date",
               )}
             </div>
+
+            {/* Lead Quotations */}
+            <div className="h-full min-h-[450px]">
+              {renderQuotationTable()}
+            </div>
           </div>
         ) : isTelecaller ? (
           /* ================= TELECALLING VIEW GRID ================= */
@@ -1639,6 +1854,11 @@ export default function Dashboard() {
                 },
                 "Due Date",
               )}
+            </div>
+
+            {/* Lead Quotations */}
+            <div className="h-full min-h-[450px]">
+              {renderQuotationTable()}
             </div>
           </div>
         ) : (
@@ -1948,6 +2168,11 @@ export default function Dashboard() {
                 "Due Date",
               )}
             </div>
+
+            {/* Lead Quotations */}
+            <div className="h-full min-h-[450px]">
+              {renderQuotationTable()}
+            </div>
           </div>
         )}
         </>
@@ -2066,7 +2291,7 @@ export default function Dashboard() {
             setIsUpdateLeadDialogOpen(false);
             setSelectedLeadForUpdate(null);
           }}
-          fetchApi={fetchDueFollowups}
+          fetchApi={() => fetchDueFollowups(duePage)}
         />
       )}
 
@@ -2094,6 +2319,33 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+      )}
+
+      {viewingLead && (
+        <LeadViewDialog
+          lead={viewingLead}
+          statuses={leadStatuses}
+          onClose={() => setViewingLead(null)}
+          onRefresh={() => {
+            fetchUpcomingFollowups(upcomingPage);
+            fetchDueFollowups(duePage);
+            fetchVisitLeads(visitPage);
+            fetchQuotationLeads(quotationPage);
+            fetchLeadSummary();
+          }}
+          currentUser={user}
+          isAdmin={user?.role?.roleName?.toLowerCase().includes("admin") || false}
+          permissions={{
+            create: false,
+            readAll: permissions.readAll,
+            readOwn: permissions.readOwn,
+            update: true,
+            delete: false,
+            assign: false,
+            transfer: false,
+            convert: false,
+          }}
+        />
       )}
     </div>
   );

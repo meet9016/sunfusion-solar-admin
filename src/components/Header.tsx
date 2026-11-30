@@ -101,8 +101,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
           console.log('Notification permission denied');
           // You can show a toast or tooltip here to inform the user
         }
-      } catch (error) {
-        console.error('Error requesting notification permission:', error);
+      } catch (error: any) {
+        console.warn('Error requesting notification permission:', error?.message || error);
       }
     }
   };
@@ -147,8 +147,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
         headers: { Authorization: `Bearer ${token}` }
       });
       setNotifications(res.data?.data || []);
-    } catch (error) {
-      console.error('Failed to fetch notifications', error);
+    } catch (error: any) {
+      console.warn('Failed to fetch notifications:', error?.message || error);
     }
   };
 
@@ -202,7 +202,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
     });
 
     socket.on('connect_error', (error: any) => {
-      console.error('[Socket] 🚨 Connect Error:', error.message);
+      console.warn('[Socket] Connect Error:', error?.message || error);
     });
 
     // =========================
@@ -217,7 +217,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
     });
 
     socket.io.on('reconnect_error', (err: any) => {
-      console.error('[Socket] 🚨 Reconnect Error:', err.message);
+      console.warn('[Socket] Reconnect Error:', err?.message || err);
     });
 
     // =========================
@@ -265,8 +265,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
               router.push(
                 notif.type === 'task' ? '/tasks' : '/leads/list'
               );
-            } catch (e) {
-              console.error(e);
+            } catch (e: any) {
+              console.warn(e?.message || e);
             }
             browserNotif.close();
           };
@@ -321,8 +321,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
           ? { ...notification, isRead: true }
           : notification
       ));
-    } catch (error) {
-      console.error('Failed to mark read', error);
+    } catch (error: any) {
+      console.warn('Failed to mark read:', error?.message || error);
     }
   };
 
@@ -342,8 +342,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
         ...notification,
         isRead: true
       })));
-    } catch (error) {
-      console.error('Failed to mark all as read', error);
+    } catch (error: any) {
+      console.warn('Failed to mark all as read:', error?.message || error);
     } finally {
       setMarkingAllRead(false);
     }
@@ -372,8 +372,8 @@ export default function Header({ toggleSidebar }: HeaderProps) {
       } else if (notif.type === 'lead') {
         router.push(`/leads/list`);
       }
-    } catch (error) {
-      console.error('Failed to mark read', error);
+    } catch (error: any) {
+      console.warn('Failed to mark read:', error?.message || error);
     }
   };
 

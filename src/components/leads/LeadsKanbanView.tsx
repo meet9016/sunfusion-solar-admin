@@ -669,11 +669,10 @@ export default function LeadsKanbanView({
           <button
             type="button"
             onClick={() => handleSubViewChange('board')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              subView === 'board'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${subView === 'board'
+              ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             <Kanban className="h-3.5 w-3.5 text-[#502486]" />
             <span>Active Board</span>
@@ -685,11 +684,10 @@ export default function LeadsKanbanView({
           <button
             type="button"
             onClick={() => handleSubViewChange('won')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              subView === 'won'
-                ? 'bg-white text-emerald-800 shadow-xs border border-emerald-200'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${subView === 'won'
+              ? 'bg-white text-emerald-800 shadow-xs border border-emerald-200'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             <Award className="h-3.5 w-3.5 text-emerald-600" />
             <span>Won Deals</span>
@@ -701,11 +699,10 @@ export default function LeadsKanbanView({
           <button
             type="button"
             onClick={() => handleSubViewChange('lost')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              subView === 'lost'
-                ? 'bg-white text-rose-800 shadow-xs border border-rose-200'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${subView === 'lost'
+              ? 'bg-white text-rose-800 shadow-xs border border-rose-200'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             <XCircle className="h-3.5 w-3.5 text-rose-600" />
             <span>Lost Leads</span>
@@ -740,11 +737,10 @@ export default function LeadsKanbanView({
               return (
                 <div
                   key={group.id}
-                  className={`w-[305px] flex-shrink-0 flex flex-col rounded-xl border transition-all duration-300 ease-out shadow-xs ${
-                    isDragTarget
-                      ? 'border-[#502486] ring-2 ring-[#502486]/40 bg-purple-50/25 scale-[1.01] shadow-md'
-                      : 'border-slate-200/90 bg-slate-100/60'
-                  }`}
+                  className={`w-[305px] flex-shrink-0 flex flex-col rounded-xl border transition-all duration-300 ease-out shadow-xs ${isDragTarget
+                    ? 'border-[#502486] ring-2 ring-[#502486]/40 bg-purple-50/25 scale-[1.01] shadow-md'
+                    : 'border-slate-200/90 bg-slate-100/60'
+                    }`}
                   onDragOver={(e) => {
                     e.preventDefault();
                     e.dataTransfer.dropEffect = 'move';
@@ -828,8 +824,8 @@ export default function LeadsKanbanView({
                           isJustDropped={justDroppedId === lead._id}
                           onDragStart={
                             canEditLead(lead) &&
-                            lead.leadStatus?.name?.toLowerCase() !== 'won' &&
-                            !lead.leadStatus?.name?.toLowerCase().includes('lost')
+                              lead.leadStatus?.name?.toLowerCase() !== 'won' &&
+                              !lead.leadStatus?.name?.toLowerCase().includes('lost')
                               ? () => setDraggingId(lead._id)
                               : undefined
                           }
@@ -843,26 +839,26 @@ export default function LeadsKanbanView({
                           }
                           onMarkLost={
                             canEditLead(lead) &&
-                            lead.leadStatus?.name?.toLowerCase() !== 'won' &&
-                            !lead.leadStatus?.name?.toLowerCase().includes('lost')
+                              lead.leadStatus?.name?.toLowerCase() !== 'won' &&
+                              !lead.leadStatus?.name?.toLowerCase().includes('lost')
                               ? () => markLost(lead._id)
                               : undefined
                           }
                           onMarkWon={
                             canEditLead(lead) &&
-                            lead.leadStatus?.name?.toLowerCase() !== 'won'
+                              lead.leadStatus?.name?.toLowerCase() !== 'won'
                               ? () => markWon(lead._id)
                               : undefined
                           }
                           onReactivate={
                             canEditLead(lead) &&
-                            lead.leadStatus?.name?.toLowerCase().includes('lost')
+                              lead.leadStatus?.name?.toLowerCase().includes('lost')
                               ? () => reactivate(lead._id)
                               : undefined
                           }
                           onMarkStock={
                             canEditLead(lead) &&
-                            lead.leadStatus?.name?.toLowerCase() === 'won'
+                              lead.leadStatus?.name?.toLowerCase() === 'won'
                               ? () => setStockLead(lead)
                               : undefined
                           }
@@ -923,14 +919,14 @@ export default function LeadsKanbanView({
             extraActions={
               permissions?.update || permissions?.readOwn
                 ? [
-                    {
-                      label: 'Reactivate',
-                      onClick: (row) => reactivate(row._id),
-                      icon: <RefreshCw className="h-3.5 w-3.5" />,
-                      color: 'orange',
-                      show: (row) => canEditLead(row),
-                    },
-                  ]
+                  {
+                    label: 'Reactivate',
+                    onClick: (row) => reactivate(row._id),
+                    icon: <RefreshCw className="h-3.5 w-3.5" />,
+                    color: 'orange',
+                    show: (row) => canEditLead(row),
+                  },
+                ]
                 : undefined
             }
           />
@@ -966,28 +962,28 @@ export default function LeadsKanbanView({
             extraActions={
               permissions?.update || permissions?.readOwn
                 ? [
-                    {
-                      label: 'Add',
-                      icon: <Plus className="h-3.5 w-3.5" />,
-                      color: 'emerald',
-                      onClick: (row) => setProjectDetailLead(row),
-                      show: (row) => canEditLead(row),
-                    },
-                    {
-                      label: 'Pay',
-                      icon: <span className="text-xs font-bold">₹</span>,
-                      color: 'emerald',
-                      onClick: (row) => setPaymentLead(row),
-                      show: (row) => canEditLead(row),
-                    },
-                    {
-                      label: 'Stock',
-                      icon: <Package className="h-3.5 w-3.5" />,
-                      color: 'blue',
-                      onClick: (row) => setStockLead(row),
-                      show: (row) => canEditLead(row),
-                    },
-                  ]
+                  {
+                    label: 'Add',
+                    icon: <Plus className="h-3.5 w-3.5" />,
+                    color: 'emerald',
+                    onClick: (row) => setProjectDetailLead(row),
+                    show: (row) => canEditLead(row),
+                  },
+                  {
+                    label: 'Pay',
+                    icon: <span className="text-xs font-bold">₹</span>,
+                    color: 'emerald',
+                    onClick: (row) => setPaymentLead(row),
+                    show: (row) => canEditLead(row),
+                  },
+                  {
+                    label: 'Stock',
+                    icon: <Package className="h-3.5 w-3.5" />,
+                    color: 'blue',
+                    onClick: (row) => setStockLead(row),
+                    show: (row) => canEditLead(row),
+                  },
+                ]
                 : undefined
             }
           />
