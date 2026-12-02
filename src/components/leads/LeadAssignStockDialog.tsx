@@ -3,7 +3,7 @@ import { X, PackagePlus, AlertCircle, History } from "lucide-react";
 import axios from "axios";
 import { baseUrl, getAuthToken } from "@/config";
 import { ApiLead } from "./types";
-import toast from "react-hot-toast";
+import toast from '@/utills/toast';
 import { useAppDispatch } from '@/redux/hooks';
 import { fetchProducts } from '@/redux/slices/productSlice';
 

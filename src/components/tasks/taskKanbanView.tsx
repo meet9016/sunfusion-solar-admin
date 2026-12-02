@@ -3,7 +3,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { Clock, Eye, Edit, Trash2 } from 'lucide-react';
 import moment from 'moment';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { baseUrl, getAuthToken } from '@/config';
 import { Task } from '@/components/TaskDialog';
 import { TaskStatus, getPriorityCls, getPriorityLabel } from './taskConstants';

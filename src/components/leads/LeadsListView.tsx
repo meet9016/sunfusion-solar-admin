@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { Phone, Mail, Plus, FileText } from 'lucide-react';
 import { baseUrl, getAuthToken } from '@/config';
 import { ApiSource, ApiStatus, ApiUser, ApiLead } from './types';
@@ -233,7 +233,7 @@ export default function LeadsListView({
     /* { 
       key: 'paymentAmount', 
       label: 'AMOUNT',
-      render: (v) => (v ? <span className="font-bold text-emerald-600">₹{v.toLocaleString()}</span> : <span className="text-gray-400">-</span>)
+      render: (v) => (v ? <span className="font-bold text-emerald-600">â‚¹{v.toLocaleString()}</span> : <span className="text-gray-400">-</span>)
     }, */
     {
       key: 'docs',
@@ -366,7 +366,7 @@ export default function LeadsListView({
           },
           {
             label: 'Pay',
-            icon: <span className="text-xs font-bold">₹</span>,
+            icon: <span className="text-xs font-bold">â‚¹</span>,
             color: 'emerald',
             show: (row) => row.status?.toLowerCase() === 'won' || row.status?.toLowerCase() === 'won leads',
             onClick: (row) => {

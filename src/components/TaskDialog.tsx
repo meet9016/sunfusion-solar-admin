@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState, useMemo } from 'react';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { baseUrl, getAuthToken } from '@/config';
@@ -279,7 +279,7 @@ export default function TaskDialog({ isOpen, onClose, mode, initialData, onSucce
 
     const attachmentId = attachment._id;
 
-    // Mark as deleting → shows spinner on this item
+    // Mark as deleting â†’ shows spinner on this item
     setDeletingAttachmentIds(prev => new Set(prev).add(attachmentId));
 
     try {
@@ -289,7 +289,7 @@ export default function TaskDialog({ isOpen, onClose, mode, initialData, onSucce
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
-      // Remove from local list — UI updates immediately
+      // Remove from local list â€” UI updates immediately
       setExistingAttachments(prev =>
         prev.filter(a => a._id !== attachmentId)
       );
@@ -459,7 +459,7 @@ export default function TaskDialog({ isOpen, onClose, mode, initialData, onSucce
               // onBlur={() => formik.setFieldTouched('status')}
               options={dropdownStatuses.map((s: any) => ({ value: s._id, label: s.name! }))}
               error={undefined}
-              placeholder="— Select Status —"
+              placeholder="â€” Select Status â€”"
               required={requiredFields.includes('status')}
             />
             <FormSelect
@@ -470,7 +470,7 @@ export default function TaskDialog({ isOpen, onClose, mode, initialData, onSucce
               onBlur={() => formik.setFieldTouched('priority')}
               options={PRIORITY_OPTIONS.map((p) => ({ value: p.value, label: p.label }))}
               error={undefined}
-              placeholder="— Select Priority —"
+              placeholder="â€” Select Priority â€”"
               required={requiredFields.includes('priority')}
             />
           </div>
@@ -661,7 +661,7 @@ export default function TaskDialog({ isOpen, onClose, mode, initialData, onSucce
               <ul className="mt-1 space-y-0.5">
                 {attachments.map((f, i) => (
                   <li key={i} className="text-xs text-gray-500 flex items-center gap-1">
-                    <span>📎</span> {f.name}
+                    <span>ðŸ“Ž</span> {f.name}
                   </li>
                 ))}
               </ul>

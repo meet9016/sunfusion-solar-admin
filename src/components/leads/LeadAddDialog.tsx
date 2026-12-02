@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 import axios from 'axios';
 import Dialog from '@/components/Dialog';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { ApiLead } from './types';
 import FormInput from '../ui/Input';
 import { FormSelect } from '../ui/FormSelect';
@@ -351,7 +351,7 @@ export default function LeadAddDialog({
                 error={getFieldError('fullName')}
                 required={requiredFields.includes('fullName')}
               />
-              {/* Mobile Number — numeric only, max 10 digits */}
+              {/* Mobile Number â€” numeric only, max 10 digits */}
               <div className="w-full mb-4">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm font-semibold text-gray-700">

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Dialog from '@/components/Dialog';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { RolesContent } from './roles';
 import { UserContent } from './user-list';
 import { LeadSourcesContent } from './lead-sources';

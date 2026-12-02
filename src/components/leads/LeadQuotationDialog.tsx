@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Dialog from '@/components/Dialog';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { ApiLead } from './types';
+import { prepareLeadForQuotation } from './quotationPayload';
 import FormInput from '../ui/Input';
 import { Trash2, X, Download } from 'lucide-react';
 import { TableSelect } from '../ui/TableSelect';
@@ -30,13 +31,13 @@ const DEFAULT_ROWS = [
   { title: 'DC Cable', values: [''] },
   { title: 'Earthing Cable', values: [''] },
   { title: 'LA Cable', values: [''] },
-  { title: 'Gross ₹', values: [''] },
-  { title: 'Central Gov Subsidy ₹', values: [''] },
-  { title: 'Gujarat Gov Subsidy ₹', values: [''] },
-  { title: 'Net Payable ₹', values: [''] },
-  { title: 'Electricity ₹/unit', values: [''] },
-  { title: 'GEDA Registration ₹', values: [''] },
-  { title: 'Meter Charge ₹', values: [''] },
+  { title: 'Gross â‚¹', values: [''] },
+  { title: 'Central Gov Subsidy â‚¹', values: [''] },
+  { title: 'Gujarat Gov Subsidy â‚¹', values: [''] },
+  { title: 'Net Payable â‚¹', values: [''] },
+  { title: 'Electricity â‚¹/unit', values: [''] },
+  { title: 'GEDA Registration â‚¹', values: [''] },
+  { title: 'Meter Charge â‚¹', values: [''] },
 ];
 
 const DROPDOWN_FIELDS = [
@@ -131,32 +132,32 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
           const numOptions = qData.options?.length || 1;
           const titleMap: Record<string, string> = {
             'system capacity': 'size kw',
-            'subsidy': 'central gov subsidy ₹',
-            'subsidy ₹': 'central gov subsidy ₹',
-            'central subsidy': 'central gov subsidy ₹',
-            'central subsidy ₹': 'central gov subsidy ₹',
-            'central gov subsidy': 'central gov subsidy ₹',
-            'central gov subsidy ₹': 'central gov subsidy ₹',
-            'central govt subsidy': 'central gov subsidy ₹',
-            'central govt subsidy ₹': 'central gov subsidy ₹',
-            'cen.govt subsidy': 'central gov subsidy ₹',
-            'cen.govt subsidy ₹': 'central gov subsidy ₹',
-            'cen govt subsidy': 'central gov subsidy ₹',
-            'cen govt subsidy ₹': 'central gov subsidy ₹',
-            'guj.govt subsidy': 'gujarat gov subsidy ₹',
-            'guj.govt subsidy ₹': 'gujarat gov subsidy ₹',
-            'guj govt subsidy': 'gujarat gov subsidy ₹',
-            'guj govt subsidy ₹': 'gujarat gov subsidy ₹',
-            'gujrat gov subsidy': 'gujarat gov subsidy ₹',
-            'gujrat gov subsidy ₹': 'gujarat gov subsidy ₹',
-            'gujarat gov subsidy': 'gujarat gov subsidy ₹',
-            'gujarat gov subsidy ₹': 'gujarat gov subsidy ₹',
-            'gujrat subsidy': 'gujarat gov subsidy ₹',
-            'gujrat subsidy ₹': 'gujarat gov subsidy ₹',
-            'gujarat subsidy': 'gujarat gov subsidy ₹',
-            'gujarat subsidy ₹': 'gujarat gov subsidy ₹',
-            'effective price': 'net payable ₹',
-            'customer payable amount': 'gross ₹',
+            'subsidy': 'central gov subsidy â‚¹',
+            'subsidy â‚¹': 'central gov subsidy â‚¹',
+            'central subsidy': 'central gov subsidy â‚¹',
+            'central subsidy â‚¹': 'central gov subsidy â‚¹',
+            'central gov subsidy': 'central gov subsidy â‚¹',
+            'central gov subsidy â‚¹': 'central gov subsidy â‚¹',
+            'central govt subsidy': 'central gov subsidy â‚¹',
+            'central govt subsidy â‚¹': 'central gov subsidy â‚¹',
+            'cen.govt subsidy': 'central gov subsidy â‚¹',
+            'cen.govt subsidy â‚¹': 'central gov subsidy â‚¹',
+            'cen govt subsidy': 'central gov subsidy â‚¹',
+            'cen govt subsidy â‚¹': 'central gov subsidy â‚¹',
+            'guj.govt subsidy': 'gujarat gov subsidy â‚¹',
+            'guj.govt subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'guj govt subsidy': 'gujarat gov subsidy â‚¹',
+            'guj govt subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'gujrat gov subsidy': 'gujarat gov subsidy â‚¹',
+            'gujrat gov subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'gujarat gov subsidy': 'gujarat gov subsidy â‚¹',
+            'gujarat gov subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'gujrat subsidy': 'gujarat gov subsidy â‚¹',
+            'gujrat subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'gujarat subsidy': 'gujarat gov subsidy â‚¹',
+            'gujarat subsidy â‚¹': 'gujarat gov subsidy â‚¹',
+            'effective price': 'net payable â‚¹',
+            'customer payable amount': 'gross â‚¹',
           };
 
           const legacyRows = [
@@ -166,30 +167,30 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
             'meter charges registration',
             'customer payable amount',
             'subsidy',
-            'subsidy ₹',
+            'subsidy â‚¹',
             'effective price',
             'central subsidy',
-            'central subsidy ₹',
+            'central subsidy â‚¹',
             'central gov subsidy',
-            'central gov subsidy ₹',
+            'central gov subsidy â‚¹',
             'central govt subsidy',
-            'central govt subsidy ₹',
+            'central govt subsidy â‚¹',
             'cen.govt subsidy',
-            'cen.govt subsidy ₹',
+            'cen.govt subsidy â‚¹',
             'cen govt subsidy',
-            'cen govt subsidy ₹',
+            'cen govt subsidy â‚¹',
             'guj.govt subsidy',
-            'guj.govt subsidy ₹',
+            'guj.govt subsidy â‚¹',
             'guj govt subsidy',
-            'guj govt subsidy ₹',
+            'guj govt subsidy â‚¹',
             'gujrat gov subsidy',
-            'gujrat gov subsidy ₹',
+            'gujrat gov subsidy â‚¹',
             'gujarat gov subsidy',
-            'gujarat gov subsidy ₹',
+            'gujarat gov subsidy â‚¹',
             'gujrat subsidy',
-            'gujrat subsidy ₹',
+            'gujrat subsidy â‚¹',
             'gujarat subsidy',
-            'gujarat subsidy ₹'
+            'gujarat subsidy â‚¹'
           ];
 
           const newRows = DEFAULT_ROWS.map(defRow => {
@@ -334,7 +335,7 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
     newRows[rowIndex] = { ...newRows[rowIndex], values: [...newRows[rowIndex].values] };
     newRows[rowIndex].values[colIndex] = val;
 
-    const grossIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'GROSS ₹');
+    const grossIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'GROSS â‚¹');
     const subsidyIdx = newRows.findIndex(r => {
       const t = r.title.trim().toUpperCase();
       return (t.includes('SUBSIDY') || t.includes('CENTRAL') || t.includes('CEN.')) && !t.includes('GUJ') && !t.includes('NET') && !t.includes('LESS');
@@ -343,7 +344,7 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
       const t = r.title.trim().toUpperCase();
       return t.includes('GUJ') && t.includes('SUBSIDY');
     });
-    const netIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'NET PAYABLE ₹');
+    const netIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'NET PAYABLE â‚¹');
 
     if (grossIdx !== -1 && netIdx !== -1) {
       const grossVal = parseFloat(newRows[grossIdx].values[colIndex]) || 0;
@@ -470,10 +471,11 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
                 const toastId = toast.loading('Downloading PDF...');
                 const qData = { date, solarModule, inverter, options, rows };
                 const apiUrl = baseUrl.getBaseUrl;
+                const preparedLead = await prepareLeadForQuotation(lead);
 
                 const response = await axios.post(`${apiUrl}quotation/generate`, {
                   quotation: qData,
-                  lead: lead
+                  lead: preparedLead
                 }, {
                   responseType: 'blob',
                   headers: { Authorization: `Bearer ${getAuthToken()}` }

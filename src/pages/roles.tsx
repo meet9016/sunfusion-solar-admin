@@ -5,7 +5,7 @@ import DataTable, { Column } from '@/components/DataTable';
 import RoleForm from '@/components/RoleForm';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import DeleteDialog from '@/components/DeleteDialog';
 import { useAppSelector } from '@/redux/hooks';
 import {
@@ -25,7 +25,7 @@ import {
   FileText
 } from 'lucide-react';
 
-// ──────────────────────────────────────────────── Types
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Types
 type CapabilityPartial = Partial<{
   create: boolean;
   readOwn: boolean;
@@ -76,7 +76,7 @@ const FEATURE_NAMES: Record<string, { label: string; short: string; color: strin
 
 const ALL_FEATURES = Object.keys(FEATURE_NAMES);
 
-// ──────────────────────────────────────────────── Helper functions
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Helper functions
 const normalizeCaps = (caps?: CapabilityPartial) => ({
   create: !!caps?.create,
   readOwn: !!caps?.readOwn,
@@ -127,7 +127,7 @@ const toBackendRole = (r: Role): BackendRole => {
   };
 };
 
-// ──────────────────────────────────────────────── Debounce hook
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Debounce hook
 function useDebounce<T>(value: T, delay: number = 500): T {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
@@ -142,7 +142,7 @@ function useDebounce<T>(value: T, delay: number = 500): T {
   return debouncedValue;
 }
 
-// ──────────────────────────────────────────────── Main component
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Main component
 export function RolesContent({ fullHeight = true }: { fullHeight?: boolean } = {}) {
   const [rolesData, setRolesData] = useState<Role[]>([]);
   const [isFormOpen, setIsFormOpen] = useState(false);

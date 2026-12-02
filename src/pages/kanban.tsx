@@ -10,7 +10,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import CustomTimePicker from "@/components/ui/CustomTimePicker";
 import axios from "axios";
-import toast from "react-hot-toast";
+import toast from '@/utills/toast';
 import { useRouter } from "next/router";
 import { baseUrl, getAuthToken } from "@/config";
 import { useAppSelector } from '@/redux/hooks';
@@ -951,7 +951,7 @@ export default function LeadsPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-full bg-red-200 text-red-700 flex items-center justify-center">
-                    ×
+                    Ã—
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-red-800">
@@ -1016,7 +1016,7 @@ export default function LeadsPage() {
                                 <span className="font-semibold text-gray-900">
                                   {l.fullName}
                                 </span>
-                                <span className="text-xs text-red-600">• Lost</span>
+                                <span className="text-xs text-red-600">â€¢ Lost</span>
                               </div>
                             </td>
                             <td className="px-4 py-3">{l.companyName}</td>
@@ -1076,7 +1076,7 @@ export default function LeadsPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="h-6 w-6 rounded-full bg-green-200 text-green-700 flex items-center justify-center">
-                    ✓
+                    âœ“
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-green-800">
@@ -1160,7 +1160,7 @@ export default function LeadsPage() {
                             </td>
                             <td className="px-4 py-3">{l.assignedTo?.fullName || '-'}</td>
                             <td className="px-4 py-3">
-                              {l.amount ? `₹${l.amount.toLocaleString()}` : "-"}
+                              {l.amount ? `â‚¹${l.amount.toLocaleString()}` : "-"}
                             </td>
                             <td className="sticky right-0 z-10 bg-white px-4 py-3 shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.1)]">
                               <div className="flex gap-2">
@@ -1472,7 +1472,7 @@ export default function LeadsPage() {
               {addForm?.attachments && addForm.attachments.length > 0 && (
                 <ul className="mt-2 space-y-1 text-sm text-slate-600">
                   {addForm.attachments.map((file, index) => (
-                    <li key={index}>📎 {file.name}</li>
+                    <li key={index}>ðŸ“Ž {file.name}</li>
                   ))}
                 </ul>
               )}
@@ -1631,7 +1631,7 @@ export default function LeadsPage() {
                   <div className="text-sm text-green-600 font-medium">Won Information</div>
                   <div className="mt-2 text-sm">
                     <div>Won Date: {viewLead.wonDate ? new Date(viewLead.wonDate).toLocaleDateString() : 'N/A'}</div>
-                    <div>Amount: {viewLead.amount ? `₹${viewLead.amount.toLocaleString()}` : 'Not specified'}</div>
+                    <div>Amount: {viewLead.amount ? `â‚¹${viewLead.amount.toLocaleString()}` : 'Not specified'}</div>
                   </div>
                 </div>
               )}
@@ -1648,7 +1648,7 @@ export default function LeadsPage() {
               <div className="p-6 space-y-4">
                 <div className="space-y-1 text-left">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                    <span className="text-[#502486]">✖</span> Remove Reason
+                    <span className="text-[#502486]">âœ–</span> Remove Reason
                   </label>
                   <input
                     type="text"
@@ -1660,7 +1660,7 @@ export default function LeadsPage() {
                 </div>
                 <div className="space-y-1 text-left">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                    <span>📅</span> Lost Date
+                    <span>ðŸ“…</span> Lost Date
                   </label>
                   <DatePicker
                     selected={lostModalData.date ? new Date(lostModalData.date) : null}
@@ -1703,7 +1703,7 @@ export default function LeadsPage() {
               <div className="p-6 space-y-4">
                 <div className="space-y-1 text-left">
                   <label className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                    <span className="text-blue-600">📅</span> Visit Date <span className="text-red-500">*</span>
+                    <span className="text-blue-600">ðŸ“…</span> Visit Date <span className="text-red-500">*</span>
                   </label>
                   <DatePicker
                     selected={visitScheduleDate ? new Date(visitScheduleDate) : null}

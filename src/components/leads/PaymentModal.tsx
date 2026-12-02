@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { X, Plus, Loader2 } from 'lucide-react';
 import axios from 'axios';
-import toast from 'react-hot-toast';
+import toast from '@/utills/toast';
 import { baseUrl, getAuthToken } from '@/config';
 import { ApiLead } from './types';
 
@@ -131,7 +131,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
             <form onSubmit={handleAddPayment} className="space-y-4">
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
-                  <span className="text-[#502486]">₹</span> Amount <span className="text-red-600">*</span>
+                  <span className="text-[#502486]">â‚¹</span> Amount <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="number"
@@ -146,7 +146,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
 
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
-                  <span className="text-blue-600">📅</span> Payment Date <span className="text-red-600">*</span>
+                  <span className="text-blue-600">ðŸ“…</span> Payment Date <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="date"
@@ -159,7 +159,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
 
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
-                  <span className="text-purple-600">💳</span> Payment Mode <span className="text-red-600">*</span>
+                  <span className="text-purple-600">ðŸ’³</span> Payment Mode <span className="text-red-600">*</span>
                 </label>
                 <div className="grid grid-cols-3 gap-3">
                   {(['Cash', 'GPay', 'Bank Transfer'] as const).map((mode) => (
@@ -181,7 +181,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
 
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2 flex items-center gap-2">
-                  <span className="text-green-600">📷</span> Payment Proof (Optional)
+                  <span className="text-green-600">ðŸ“·</span> Payment Proof (Optional)
                 </label>
                 <div className="flex items-center gap-2">
                   <input
@@ -194,7 +194,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
                 {form.proof && (
                   <p className="text-sm text-gray-600 mt-1">{form.proof.name}</p>
                 )}
-                <p className="text-xs text-gray-500 mt-1">JPG, PNG, WEBP — Max 2MB</p>
+                <p className="text-xs text-gray-500 mt-1">JPG, PNG, WEBP â€” Max 2MB</p>
               </div>
 
               <div className="flex gap-3 pt-4">
@@ -221,7 +221,7 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
               <div className="bg-[#502486] text-white px-4 py-3 rounded-lg flex items-center justify-between">
                 <span className="font-bold">Total Received</span>
                 <span className="text-lg font-bold flex items-center gap-2">
-                  <span className="text-blue-300">₹</span>
+                  <span className="text-blue-300">â‚¹</span>
                   {totalReceived.toLocaleString()}
                 </span>
                 <button
@@ -249,11 +249,11 @@ export default function PaymentModal({ isOpen, lead, onClose, onPaymentAdded }: 
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                            <span className="text-[#502486]">₹</span>
+                            <span className="text-[#502486]">â‚¹</span>
                             {payment.amount.toLocaleString()}
                           </p>
                           <p className="text-sm text-gray-600">
-                            {new Date(payment.date).toLocaleDateString('en-IN')} • {payment.mode}
+                            {new Date(payment.date).toLocaleDateString('en-IN')} â€¢ {payment.mode}
                           </p>
                         </div>
                         {payment.proof && (

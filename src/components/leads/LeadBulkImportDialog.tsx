@@ -6,7 +6,7 @@ import {
   CheckCircle2, AlertCircle, Loader2, Info, ChevronRight,
 } from 'lucide-react';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 
 interface Props {
   isOpen: boolean;
@@ -23,7 +23,7 @@ interface ImportResult {
 }
 
 export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Props) {
-  // ── All hooks MUST be at the top — before any early return ────────────────
+  // â”€â”€ All hooks MUST be at the top â€” before any early return â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);
   const [downloadingTemplate, setDownloadingTemplate] = useState(false);
@@ -69,10 +69,10 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
     if (f) validateAndSetFile(f);
   }, [validateAndSetFile]);
 
-  // ── Early return AFTER all hooks ──────────────────────────────────────────
+  // â”€â”€ Early return AFTER all hooks â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (!isOpen) return null;
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
+  // â”€â”€ Handlers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] ?? null;
     if (f) validateAndSetFile(f);
@@ -159,10 +159,10 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
     window.URL.revokeObjectURL(url);
   };
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  // â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop — not dismissible while uploading */}
+      {/* Backdrop â€” not dismissible while uploading */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={step === 'uploading' ? undefined : handleClose}
@@ -170,7 +170,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
 
       <div className="relative z-10 w-full max-w-xl rounded-2xl bg-white shadow-2xl flex flex-col overflow-hidden">
 
-        {/* ── Header ─────────────────────────────────────────────────────── */}
+        {/* â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-blue-600 to-indigo-700">
           <div className="flex items-center gap-3">
             <div className="flex items-center justify-center h-9 w-9 rounded-xl bg-white/10">
@@ -191,7 +191,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
           )}
         </div>
 
-        {/* ── UPLOADING — full-panel animated loader ──────────────────────── */}
+        {/* â”€â”€ UPLOADING â€” full-panel animated loader â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {step === 'uploading' && (
           <div className="flex flex-col items-center justify-center gap-6 py-16 px-8 bg-white">
             <div className="relative flex items-center justify-center">
@@ -227,7 +227,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
           </div>
         )}
 
-        {/* ── SUCCESS / PARTIAL ───────────────────────────────────────────── */}
+        {/* â”€â”€ SUCCESS / PARTIAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {step === 'done' && result && (
           <div className="flex flex-col items-center gap-5 py-10 px-8 bg-white">
             {/* Animated icon */}
@@ -250,7 +250,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
 
             <div className="text-center">
               <h3 className="text-xl font-bold text-gray-900">
-                {result.failed === 0 ? '🎉 Import Successful!' : 'Import Completed with Errors'}
+                {result.failed === 0 ? 'ðŸŽ‰ Import Successful!' : 'Import Completed with Errors'}
               </h3>
               <p className="text-sm text-gray-500 mt-1">
                 {result.failed === 0
@@ -263,12 +263,12 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
             <div className="flex gap-4 w-full">
               <div className="flex-1 rounded-xl border-2 border-green-200 bg-green-50 p-4 text-center">
                 <p className="text-4xl font-extrabold text-green-600">{result.imported}</p>
-                <p className="text-xs font-semibold text-green-700 mt-1 uppercase tracking-wide">✅ Imported</p>
+                <p className="text-xs font-semibold text-green-700 mt-1 uppercase tracking-wide">âœ… Imported</p>
               </div>
               <div className={`flex-1 rounded-xl border-2 p-4 text-center ${result.failed > 0 ? 'border-red-200 bg-red-50' : 'border-gray-100 bg-gray-50'}`}>
                 <p className={`text-4xl font-extrabold ${result.failed > 0 ? 'text-red-600' : 'text-gray-300'}`}>{result.failed}</p>
                 <p className={`text-xs font-semibold mt-1 uppercase tracking-wide ${result.failed > 0 ? 'text-red-600' : 'text-gray-400'}`}>
-                  {result.failed > 0 ? '❌ Failed' : '— Failed'}
+                  {result.failed > 0 ? 'âŒ Failed' : 'â€” Failed'}
                 </p>
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
           </div>
         )}
 
-        {/* ── ERROR ───────────────────────────────────────────────────────── */}
+        {/* â”€â”€ ERROR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {step === 'error' && (
           <div className="flex flex-col items-center gap-5 py-10 px-8 bg-white">
             <div className="relative flex items-center justify-center">
@@ -330,12 +330,12 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
           </div>
         )}
 
-        {/* ── IDLE FORM ───────────────────────────────────────────────────── */}
+        {/* â”€â”€ IDLE FORM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
         {step === 'idle' && (
           <>
             <div className="p-6 space-y-5 overflow-y-auto max-h-[80vh]">
 
-              {/* Step 1 – Download Template */}
+              {/* Step 1 â€“ Download Template */}
               <div className="rounded-xl border border-blue-100 bg-blue-50 p-4 space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-white text-xs font-bold">1</span>
@@ -362,7 +362,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
                 </button>
               </div>
 
-              {/* Step 2 – Upload */}
+              {/* Step 2 â€“ Upload */}
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-white text-xs font-bold">2</span>
@@ -386,7 +386,7 @@ export default function LeadBulkImportDialog({ isOpen, onClose, onImported }: Pr
                       <FileSpreadsheet className="h-10 w-10 text-green-500" />
                       <div className="text-center">
                         <p className="font-semibold text-green-700 text-sm">{file.name}</p>
-                        <p className="text-xs text-green-600">{(file.size / 1024).toFixed(1)} KB • Click to change</p>
+                        <p className="text-xs text-green-600">{(file.size / 1024).toFixed(1)} KB â€¢ Click to change</p>
                       </div>
                     </>
                   ) : (

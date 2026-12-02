@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import toast from 'react-hot-toast';
+import toast from '@/utills/toast';
 import {
   X, Upload, FileText, Image, ChevronRight, CheckCircle,
   Zap, Settings, CreditCard, FileCheck
@@ -88,7 +88,7 @@ const LOAN_DOC_FIELDS = [
 
 type SectionKey = 'project' | 'photos' | 'regDocs' | 'payment' | 'loanDocs';
 
-// ─── Option lists ───────────────────────────────────────────────────────────────
+// â”€â”€â”€ Option lists â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const PHASE_OPTS = [{ value: 'single', label: 'Single' }, { value: 'three', label: 'Three' }];
 const ROOF_OPTS = [
   { value: 'rcc', label: 'RCC' },
@@ -102,7 +102,7 @@ const ELCB_BY_OPTS = [{ value: 'sms', label: 'SMS' }, { value: 'customer', label
 const WIRING_OPTS = [{ value: 'open', label: 'Open' }, { value: 'consild', label: 'Consild' }];
 const PAYMENT_OPTS = [{ value: 'cash', label: 'Cash' }, { value: 'cheque', label: 'Cheque' }];
 
-// ─── File Input Component ─────────────────────────────────────────────────────
+// â”€â”€â”€ File Input Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface FileInputProps {
   fieldKey: string;
   label: string;
@@ -509,7 +509,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
             </div>
           ) : (
             <>
-              {/* ─── Project Info ───────────────────────────────────────────────── */}
+              {/* â”€â”€â”€ Project Info â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               {activeSection === 'project' && (
                 <div>
                   <SectionTitle>Add Details After Project Done</SectionTitle>
@@ -777,7 +777,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                     <p className="text-xs font-bold text-gray-700 uppercase tracking-wide mb-3">HDGI Pipe in Feet</p>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       <FormInput
-                        label="80 × 40"
+                        label="80 Ã— 40"
                         name="hdgiPipe80x40"
                         type="number"
                         placeholder="0 = acceptable"
@@ -785,7 +785,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                         onChange={(e) => handleFormChange('hdgiPipe80x40', e.target.value)}
                       />
                       <FormInput
-                        label="60 × 40"
+                        label="60 Ã— 40"
                         name="hdgiPipe60x40"
                         type="number"
                         placeholder="0 = acceptable"
@@ -793,7 +793,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                         onChange={(e) => handleFormChange('hdgiPipe60x40', e.target.value)}
                       />
                       <FormInput
-                        label="40 × 40"
+                        label="40 Ã— 40"
                         name="hdgiPipe40x40"
                         type="number"
                         placeholder="0 = acceptable"
@@ -801,7 +801,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                         onChange={(e) => handleFormChange('hdgiPipe40x40', e.target.value)}
                       />
                       <FormInput
-                        label="20 × 40 Pati Pipe"
+                        label="20 Ã— 40 Pati Pipe"
                         name="hdgiPipe20x40PatiPipe"
                         type="number"
                         placeholder="0 = acceptable"
@@ -813,7 +813,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                 </div>
               )}
 
-              {/* ─── Site Photos ─────────────────────────────────────────────────── */}
+              {/* â”€â”€â”€ Site Photos â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               {activeSection === 'photos' && (
                 <div>
                   <SectionTitle>Required Photos for Installation</SectionTitle>
@@ -832,7 +832,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                 </div>
               )}
 
-              {/* ─── Registration Docs ───────────────────────────────────────────── */}
+              {/* â”€â”€â”€ Registration Docs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               {activeSection === 'regDocs' && (
                 <div>
                   <SectionTitle>Required Documents for Registration</SectionTitle>
@@ -852,7 +852,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                 </div>
               )}
 
-              {/* ─── Payment ─────────────────────────────────────────────────────── */}
+              {/* â”€â”€â”€ Payment â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               {activeSection === 'payment' && (
                 <div>
                   <SectionTitle>Payment Details</SectionTitle>
@@ -911,7 +911,7 @@ export default function ProjectDetailDrawer({ isOpen, lead, onClose, onSaved }: 
                 </div>
               )}
 
-              {/* ─── Loan Docs ───────────────────────────────────────────────────── */}
+              {/* â”€â”€â”€ Loan Docs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
               {activeSection === 'loanDocs' && (
                 <div>
                   <SectionTitle>Required Documents for Loan</SectionTitle>

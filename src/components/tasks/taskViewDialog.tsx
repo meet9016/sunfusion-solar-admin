@@ -1,7 +1,7 @@
 'use client';
 import { Eye, Download } from 'lucide-react';
 import moment from 'moment';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { getAuthToken } from '@/config';
 import Dialog from '@/components/Dialog';
 import { Task } from '@/components/TaskDialog';
@@ -159,7 +159,7 @@ export default function TaskViewDialog({ task, taskStatuses, onClose }: TaskView
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900 truncate">{a.originalName}</p>
                       <p className="text-xs text-gray-500">
-                        {a.size ? Math.round(a.size / 1024) : 0} KB •{' '}
+                        {a.size ? Math.round(a.size / 1024) : 0} KB â€¢{' '}
                         {isImage ? 'Image' : a.filename.split('.').pop()?.toUpperCase()}
                       </p>
                     </div>

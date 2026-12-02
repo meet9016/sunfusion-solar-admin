@@ -3,7 +3,7 @@
 
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import axios from 'axios';
-import toast from 'react-hot-toast';
+import toast from '@/utills/toast';
 import { baseUrl, getAuthToken } from '@/config';
 import { ApiLead, ApiUser } from './types';
 import {
@@ -662,7 +662,7 @@ export default function LeadsKanbanView({
 
   return (
     <div className="flex h-full flex-col gap-3.5">
-      {/* ── Top Bar: Segmented Switcher & Pipeline Stats ── */}
+      {/* â”€â”€ Top Bar: Segmented Switcher & Pipeline Stats â”€â”€ */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Clean Segmented Tabs */}
         <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 shadow-2xs">
@@ -718,7 +718,7 @@ export default function LeadsKanbanView({
             <span>
               <strong>{statusGroups.length}</strong> Stages
             </span>
-            <span>•</span>
+            <span>â€¢</span>
             <span>
               <strong>{totalBoardLeads}</strong> Active Opportunities
             </span>
@@ -726,7 +726,7 @@ export default function LeadsKanbanView({
         )}
       </div>
 
-      {/* ── Main Kanban Columns Board ── */}
+      {/* â”€â”€ Main Kanban Columns Board â”€â”€ */}
       {subView === 'board' && (
         <div className="overflow-x-auto w-full pb-3">
           <div className="flex gap-3.5 h-[calc(100vh-270px)] min-w-max p-0.5">
@@ -879,7 +879,7 @@ export default function LeadsKanbanView({
         </div>
       )}
 
-      {/* ── Lost Leads Sub-View ── */}
+      {/* â”€â”€ Lost Leads Sub-View â”€â”€ */}
       {subView === 'lost' && (
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs w-full">
           <div className="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
@@ -933,7 +933,7 @@ export default function LeadsKanbanView({
         </div>
       )}
 
-      {/* ── Won Deals Sub-View ── */}
+      {/* â”€â”€ Won Deals Sub-View â”€â”€ */}
       {subView === 'won' && (
         <div className="flex-1 min-h-[calc(100vh-270px)] md:min-h-[calc(100vh-280px)] flex flex-col w-full">
           <DataTable
@@ -971,7 +971,7 @@ export default function LeadsKanbanView({
                   },
                   {
                     label: 'Pay',
-                    icon: <span className="text-xs font-bold">₹</span>,
+                    icon: <span className="text-xs font-bold">â‚¹</span>,
                     color: 'emerald',
                     onClick: (row) => setPaymentLead(row),
                     show: (row) => canEditLead(row),

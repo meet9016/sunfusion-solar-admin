@@ -47,7 +47,7 @@ import DashboardLeadUpdateDialog from "@/components/leads/DashboardLeadUpdateDia
 import LeadViewDialog from "@/components/leads/LeadViewDialog";
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 
 
 interface StatusCount {
@@ -86,7 +86,7 @@ const CustomLightTooltip = ({ active, payload }: any) => {
       <div className="bg-white p-2.5 rounded-xl shadow-md border border-gray-100 min-w-[90px] text-left">
         <p className="font-bold text-xs text-gray-800">{name}</p>
         <p className="font-bold text-xs mt-0.5" style={{ color: color }}>
-          {value} {value === 1 ? "Lead" : "Leads"}{totalKw !== undefined ? ` • ${totalKw} kW` : ""}
+          {value} {value === 1 ? "Lead" : "Leads"}{totalKw !== undefined ? ` â€¢ ${totalKw} kW` : ""}
         </p>
       </div>
     );
@@ -736,7 +736,7 @@ export default function Dashboard() {
       ...(!isTelecaller ? [{
         key: "revenue",
         label: "Total Revenue",
-        value: `₹${(summary.counts?.revenue || 0).toLocaleString()}`,
+        value: `â‚¹${(summary.counts?.revenue || 0).toLocaleString()}`,
         Icon: Activity,
         iconBg: "bg-amber-500/10",
         iconColor: "text-amber-500",
@@ -998,13 +998,13 @@ export default function Dashboard() {
         return t.includes("payable") || t.includes("effective") || t.includes("gross") || t.includes("total");
       });
       if (row && Array.isArray(row.values) && row.values[0]) {
-        payableAmount = `₹${Number(row.values[0]).toLocaleString("en-IN") || row.values[0]}`;
+        payableAmount = `â‚¹${Number(row.values[0]).toLocaleString("en-IN") || row.values[0]}`;
       }
     }
     if (payableAmount === "-" && lastQ?.customerPayableAmount) {
-      payableAmount = `₹${Number(lastQ.customerPayableAmount).toLocaleString("en-IN")}`;
+      payableAmount = `â‚¹${Number(lastQ.customerPayableAmount).toLocaleString("en-IN")}`;
     } else if (payableAmount === "-" && lastQ?.effectivePrice) {
-      payableAmount = `₹${Number(lastQ.effectivePrice).toLocaleString("en-IN")}`;
+      payableAmount = `â‚¹${Number(lastQ.effectivePrice).toLocaleString("en-IN")}`;
     }
 
     const dateStr = lastQ?.createdAt || lastQ?.date;
@@ -1188,7 +1188,7 @@ export default function Dashboard() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
           <div>
             <h2 className="text-3xl font-bold text-gray-900 tracking-tight">
-              {greeting}, {user?.fullName?.split(' ')[0] || 'User'}! 👋
+              {greeting}, {user?.fullName?.split(' ')[0] || 'User'}! ðŸ‘‹
             </h2>
             <p className="text-gray-500 mt-1 flex items-center gap-2">
               Here's what's happening with your projects today.
@@ -1389,7 +1389,7 @@ export default function Dashboard() {
                   />
                 </div>
                 <h3 className="text-lg text-gray-500 mt-1">
-                  ₹{(totalRevenueChart || 0).toLocaleString()}
+                  â‚¹{(totalRevenueChart || 0).toLocaleString()}
                 </h3>
               </div>
 
@@ -1445,7 +1445,7 @@ export default function Dashboard() {
                                   {payload[0].payload.name}
                                 </p>
                                 <p className="font-semibold text-[#502486]">
-                                  ₹{Number(payload[0].payload.amt).toLocaleString()}
+                                  â‚¹{Number(payload[0].payload.amt).toLocaleString()}
                                 </p>
                               </div>
                             );
@@ -1879,7 +1879,7 @@ export default function Dashboard() {
                   />
                 </div>
                 <h3 className="text-lg text-gray-500 mt-1">
-                  ₹{(totalRevenueChart || 0).toLocaleString()}
+                  â‚¹{(totalRevenueChart || 0).toLocaleString()}
                 </h3>
               </div>
 
@@ -1935,7 +1935,7 @@ export default function Dashboard() {
                                   {payload[0].payload.name}
                                 </p>
                                 <p className="font-semibold text-[#502486]">
-                                  ₹{Number(payload[0].payload.amt).toLocaleString()}
+                                  â‚¹{Number(payload[0].payload.amt).toLocaleString()}
                                 </p>
                               </div>
                             );

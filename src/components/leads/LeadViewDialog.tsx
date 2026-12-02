@@ -3,7 +3,7 @@
 
 // import { useState, useEffect } from 'react';
 // import axios from 'axios';
-// import { toast } from 'react-toastify';
+// import { toast } from '@/utills/toast';
 // import Dialog, { CenterDialog } from '@/components/Dialog';
 // import { baseUrl, getAuthToken } from '@/config';
 // import { ApiLead, ApiStatus } from './types';
@@ -366,7 +366,7 @@ import { useAppSelector } from '@/redux/hooks';
 //                         <div className="flex-1 min-w-0">
 //                           <p className="text-sm font-medium text-gray-900 truncate">{att.originalName}</p>
 //                           <p className="text-xs text-gray-500">
-//                             {att.size ? `${(att.size / 1024).toFixed(1)} KB` : ''} •
+//                             {att.size ? `${(att.size / 1024).toFixed(1)} KB` : ''} â€¢
 //                             {att.filename?.split('.').pop()?.toUpperCase()}
 //                           </p>
 //                         </div>
@@ -412,7 +412,7 @@ import { useAppSelector } from '@/redux/hooks';
 //                 <div className="mb-2 text-sm font-semibold text-green-700">Won Information</div>
 //                 <div className="space-y-1 text-sm text-green-800">
 //                   <div>Won Date: {lead.wonDate ? new Date(lead.wonDate).toLocaleDateString() : 'N/A'}</div>
-//                   <div>Amount: {lead.amount ? `₹${lead.amount.toLocaleString()}` : 'Not specified'}</div>
+//                   <div>Amount: {lead.amount ? `â‚¹${lead.amount.toLocaleString()}` : 'Not specified'}</div>
 //                 </div>
 //               </div>
 //             )}
@@ -472,7 +472,7 @@ import { useAppSelector } from '@/redux/hooks';
 
 import { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import Dialog, { CenterDialog } from '@/components/Dialog';
 import { baseUrl, getAuthToken } from '@/config';
 import { ApiLead, ApiStatus } from './types';
@@ -480,6 +480,7 @@ import { FiPhone, FiMail, FiMapPin, FiCalendar, FiClock, FiCheckSquare, FiMessag
 import { Eye, Download, FileText, Image, File, FileSpreadsheet, Search, Trash2, MessageCircle, CheckCircle2 } from 'lucide-react';
 import { getFileIcon } from '@/utills/utill';
 import LeadQuotationDialog from './LeadQuotationDialog';
+import { prepareLeadForQuotation } from './quotationPayload';
 import { FormSelect } from '../ui/FormSelect';
 import DatePicker from 'react-datepicker';
 import Swal from 'sweetalert2';
@@ -1035,9 +1036,10 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
       let qData = quotation;
 
       const apiUrl = baseUrl.getBaseUrl;
+      const preparedLead = await prepareLeadForQuotation(lead);
       const response = await axios.post(`${apiUrl}quotation/generate`, {
         quotation: qData,
-        lead: lead
+        lead: preparedLead
       }, {
         responseType: 'blob',
         headers: { Authorization: `Bearer ${getAuthToken()}` }
@@ -1070,9 +1072,10 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
       let qData = quotation;
 
       const apiUrl = baseUrl.getBaseUrl;
+      const preparedLead = await prepareLeadForQuotation(lead);
       const response = await axios.post(`${apiUrl}quotation/whatsapp`, {
         quotation: qData,
-        lead: lead
+        lead: preparedLead
       }, {
         headers: { Authorization: `Bearer ${getAuthToken()}` }
       });
@@ -1569,7 +1572,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                             <div className="flex-1 min-w-0">
                               <p className="text-sm font-medium text-gray-900 truncate">{att.originalName}</p>
                               <p className="text-xs text-gray-500">
-                                {att.size ? `${(att.size / 1024).toFixed(1)} KB` : ''} •
+                                {att.size ? `${(att.size / 1024).toFixed(1)} KB` : ''} â€¢
                                 {att.filename?.split('.').pop()?.toUpperCase()}
                               </p>
                             </div>
@@ -1630,7 +1633,7 @@ export default function LeadViewDialog({ lead, statuses, onClose, onRefresh, cur
                 <div className="mb-2 text-sm font-semibold text-green-700">Won Information</div>
                 <div className="space-y-1 text-sm text-green-800">
                   <div>Won Date: {lead.wonDate ? new Date(lead.wonDate).toLocaleDateString() : 'N/A'}</div>
-                  <div>Amount: {lead.amount ? `₹${lead.amount.toLocaleString()}` : 'Not specified'}</div>
+                  <div>Amount: {lead.amount ? `â‚¹${lead.amount.toLocaleString()}` : 'Not specified'}</div>
                 </div>
               </div>
             )}

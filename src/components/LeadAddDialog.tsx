@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Dialog from '@/components/Dialog';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import Label from './ui/Label';
 import Select from 'react-select';
 import CustomTimePicker from './ui/CustomTimePicker';
@@ -407,7 +407,7 @@ export default function LeadAddDialog({
                 required
                 className="w-full border border-slate-400 rounded px-3 py-2 text-black"
               >
-                <option value="">— Select —</option>
+                <option value="">â€” Select â€”</option>
                 {leadSources.map((item) => (
                   <option key={item._id} value={item._id}>
                     {item.name || 'Unnamed'}
@@ -426,7 +426,7 @@ export default function LeadAddDialog({
                 disabled={isAlreadyWon}
                 className={`w-full border border-slate-400 rounded px-3 py-2 text-black ${isAlreadyWon ? 'opacity-60 cursor-not-allowed bg-gray-100' : ''}`}
               >
-                <option value="">— Select —</option>
+                <option value="">â€” Select â€”</option>
                 {leadStatuses.map((item) => (
                   <option key={item._id} value={item._id}>
                     {item.name || 'Unnamed'}
@@ -444,7 +444,7 @@ export default function LeadAddDialog({
                 required
                 className="w-full border border-slate-400 rounded px-3 py-2 text-black"
               >
-                <option value="">— Select —</option>
+                <option value="">â€” Select â€”</option>
                 {staffList.map((item) => (
                   <option key={item._id} value={item._id}>
                     {item.fullName || item.name || 'Unnamed'}{item.departmentName ? ` (${item.departmentName})` : ''}
@@ -578,7 +578,7 @@ export default function LeadAddDialog({
                   <ul className="mt-2 space-y-1">
                     {attachmentsFiles.map((file, i) => (
                       <li key={i} className="text-sm text-slate-600">
-                        📎 {file.name}
+                        ðŸ“Ž {file.name}
                       </li>
                     ))}
                   </ul>

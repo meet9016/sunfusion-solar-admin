@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "react-toastify/dist/ReactToastify.css";
 @import "react-datepicker/dist/react-datepicker.css";
 
 :root {
@@ -474,4 +473,13 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 .animate-kanban-glow {
   animation: kanbanGlowRing 1.4s ease-out forwards;
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }

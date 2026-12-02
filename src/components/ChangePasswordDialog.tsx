@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import Swal from 'sweetalert2';
 import { Eye, EyeOff, Lock, KeyRound, AlertCircle, Check } from 'lucide-react';
 import { FiX } from 'react-icons/fi';

@@ -1,8 +1,7 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { Poppins } from "next/font/google";
-import { ToastContainer } from "react-toastify";
-import { Toaster } from "react-hot-toast";
+import { Toaster } from "sonner";
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
@@ -105,18 +104,16 @@ function AppContent({ Component, pageProps }: AppProps) {
           </main>
         </div>
       </div>
-      <ToastContainer
+      <Toaster
         position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="colored"
+        expand={false}
+        visibleToasts={4}
+        gap={10}
+        toastOptions={{
+          unstyled: true,
+          className: "w-[360px] max-w-[calc(100vw-24px)]",
+        }}
       />
-      <Toaster position="top-right" reverseOrder={false} />
     </div>
   );
 }

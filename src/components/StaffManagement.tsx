@@ -6,7 +6,7 @@ import * as Yup from 'yup';
 import Dialog from './Dialog';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import FormInput from './ui/Input';
 import FormSelect, { FormMultiSelect } from './ui/FormSelect';
 import { FiCamera } from 'react-icons/fi';
@@ -105,7 +105,7 @@ export default function SalesExecutiveForm({
 
   useEffect(() => {
     if (initialData?.id) {
-      // 🟢 EDIT MODE
+      // ðŸŸ¢ EDIT MODE
       formik.setValues({
         id: initialData.id,
         image: initialData.image,
@@ -124,7 +124,7 @@ export default function SalesExecutiveForm({
         );
       }
     } else {
-      // 🔵 ADD MODE → RESET FORM
+      // ðŸ”µ ADD MODE â†’ RESET FORM
       resetForm();
     }
   }, [initialData, isOpen]);
@@ -216,7 +216,7 @@ export default function SalesExecutiveForm({
         toast.success('User created successfully');
       }
 
-      // ✅ reset only when creating
+      // âœ… reset only when creating
       if (!isUpdate) {
         resetForm();
       }
@@ -370,7 +370,7 @@ export default function SalesExecutiveForm({
             onChange={(e) => { formik.setFieldValue('department', e); formik.setFieldTouched('department', true, false); }}
             onBlur={formik.handleBlur}
             options={department?.map((d: any) => ({ value: d._id, label: d.roleName || d.name })) || []}
-            placeholder="— Select Department —"
+            placeholder="â€” Select Department â€”"
             error={formik.touched.department && formik.errors.department ? formik.errors.department : undefined}
           />
           <FormMultiSelect
@@ -380,7 +380,7 @@ export default function SalesExecutiveForm({
             onChange={(val) => { formik.setFieldValue('city', val); formik.setFieldTouched('city', true, false); }}
             onBlur={formik.handleBlur}
             options={cities.map((c: any) => ({ value: c._id, label: c.cityName }))}
-            placeholder="— Select Cities —"
+            placeholder="â€” Select Cities â€”"
             error={formik.touched.city && formik.errors.city ? formik.errors.city as string : undefined}
             required
           />
@@ -394,7 +394,7 @@ export default function SalesExecutiveForm({
               { value: 'active', label: 'Active' },
               { value: 'inactive', label: 'Inactive' },
             ]}
-            placeholder="— Select Status —"
+            placeholder="â€” Select Status â€”"
             error={formik.touched.status && formik.errors.status ? formik.errors.status : undefined}
           />
         </div>

@@ -9,7 +9,7 @@ import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
 import DeleteDialog from '@/components/DeleteDialog';
 import FormInput from '@/components/ui/Input';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { useAppSelector } from '@/redux/hooks';
 
 function useDebounce<T>(value: T, delay: number = 500): T {
@@ -338,7 +338,7 @@ export function LeadLabelsContent() {
                     {labelToDelete?.count && labelToDelete.count > 0 && (
                         <div className="mt-3 rounded-md bg-amber-50 p-3">
                             <p className="text-sm text-amber-800">
-                                ⚠️ Warning: This label is currently used by <strong>{labelToDelete.count}</strong> {labelToDelete.count === 1 ? 'lead' : 'leads'}.
+                                âš ï¸ Warning: This label is currently used by <strong>{labelToDelete.count}</strong> {labelToDelete.count === 1 ? 'lead' : 'leads'}.
                                 Deleting it may affect those leads.
                             </p>
                         </div>

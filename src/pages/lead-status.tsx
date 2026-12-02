@@ -9,7 +9,7 @@ import Dialog from '@/components/Dialog';
 import DataTable, { Column } from '@/components/DataTable';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import DeleteDialog from '@/components/DeleteDialog';
 import FormInput from '@/components/ui/Input';
 
@@ -406,7 +406,7 @@ export function LeadStatusContent({ fullHeight = true }: { fullHeight?: boolean 
 
           {formik.values._id && isReserved(formik.values.originalName) && (
             <div className="rounded-md bg-yellow-50 p-3 text-sm text-yellow-800">
-              <p className="font-medium">⚠️ System Reserved Status</p>
+              <p className="font-medium">âš ï¸ System Reserved Status</p>
               <p className="mt-1 text-xs">This is a system reserved status. Some modifications may be limited.</p>
             </div>
           )}

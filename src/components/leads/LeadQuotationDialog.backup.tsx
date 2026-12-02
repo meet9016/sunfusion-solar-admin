@@ -1,8 +1,8 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Dialog from '@/components/Dialog';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { ApiLead } from './types';
 import FormInput from '../ui/Input';
 import DropdownWithAdd from '../ui/DropdownWithAdd';

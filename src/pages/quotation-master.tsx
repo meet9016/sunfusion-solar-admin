@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
 import DataTable from '@/components/DataTable';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { Plus, Loader2 } from 'lucide-react';
 import DeleteDialog from '@/components/DeleteDialog';
 

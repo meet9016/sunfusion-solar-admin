@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import { Save, CheckCircle2, Circle } from 'lucide-react';
 
 const LEAD_FIELDS = [

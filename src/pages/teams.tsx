@@ -8,7 +8,7 @@ import DataTable, { Column } from '@/components/DataTable';
 import DeleteDialog from '@/components/DeleteDialog';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
-import { toast } from 'react-toastify';
+import { toast } from '@/utills/toast';
 import FormInput from '@/components/ui/Input';
 
 type Team = { _id: string; name: string; createdAt?: string };
@@ -249,7 +249,7 @@ export function TeamsContent() {
             Are you sure you want to delete team "<strong>{toDelete?.name}</strong>"?
           </p>
           <p className="mt-2 text-sm text-red-600">
-            ⚠️ This action cannot be undone. All members in this team will be affected.
+            âš ï¸ This action cannot be undone. All members in this team will be affected.
           </p>
         </div>
       </DeleteDialog>
