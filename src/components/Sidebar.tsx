@@ -24,6 +24,7 @@ import {
   Building2,
   Megaphone,
   FileText,
+  Receipt,
 } from 'lucide-react';
 import { useAppSelector } from '@/redux/hooks';
 import axios from "axios";
@@ -143,6 +144,12 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
       icon: Settings2,
       label: "Quotation Master",
       path: "/quotation-master",
+    });
+
+    menuItems.push({
+      icon: Receipt,
+      label: "Invoice",
+      path: "/invoice",
     });
 
     menuItems.push({
