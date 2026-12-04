@@ -57,6 +57,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
     if (path === "/leads/kanban") return "Leads Kanban";
     if (path === "/setup") return "Setup";
     if (path === "/tasks") return "Tasks";
+    if (path === "/profile") return "Edit Profile";
 
     const segments = path.split('/').filter(Boolean);
     if (segments.length > 0) {
@@ -508,14 +509,14 @@ export default function Header({ toggleSidebar }: HeaderProps) {
             </div>
           )}
         </div>
-        {/* User Profile Info with Dropdown */}
+        {/* User Profile Info -> Edit Profile */}
         {currentUser && (
           <div className="relative border-l border-gray-200 pl-3 md:pl-4 mr-1 md:mr-2" ref={profileMenuRef}>
             <button
               type="button"
-              onClick={() => setShowProfileMenu(!showProfileMenu)}
-              className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-gray-50 transition-all text-left group"
-              title="Click for account options"
+              onClick={() => router.push('/profile')}
+              className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-gray-50 transition-all text-left group cursor-pointer"
+              title="Edit Profile"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#502486]/40 bg-gray-50 shadow-inner group-hover:ring-2 group-hover:ring-[#502486]/30 transition-all">
                 {currentUser.profileImage ? (

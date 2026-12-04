@@ -718,7 +718,7 @@ export default function LeadsKanbanView({
             <span>
               <strong>{statusGroups.length}</strong> Stages
             </span>
-            <span>â€¢</span>
+        
             <span>
               <strong>{totalBoardLeads}</strong> Active Opportunities
             </span>

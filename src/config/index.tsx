@@ -79,6 +79,7 @@ export const baseUrl = {
   assignStock: (id: string) => `${API}lead/${id}/assign-stock`,
   exportStockInReport: `${API}stock/export`,
   invoice: `${API}invoice`,
+  companyProfile: `${API}company-profile`,
 };
 
 const TOKEN_COOKIE_NAME = "crm_token";

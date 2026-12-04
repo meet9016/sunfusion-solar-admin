@@ -736,7 +736,7 @@ export default function Dashboard() {
       ...(!isTelecaller ? [{
         key: "revenue",
         label: "Total Revenue",
-        value: `â‚¹${(summary.counts?.revenue || 0).toLocaleString()}`,
+        value: `${(summary.counts?.revenue || 0).toLocaleString()}`,
         Icon: Activity,
         iconBg: "bg-amber-500/10",
         iconColor: "text-amber-500",
@@ -854,9 +854,8 @@ export default function Dashboard() {
                   <button
                     key={f}
                     onClick={() => setVisitFilter(f as any)}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md capitalize transition-colors ${
-                      visitFilter === f ? 'bg-white text-[#502486] shadow-sm' : 'text-gray-500 hover:text-gray-900'
-                    }`}
+                    className={`px-3 py-1 text-xs font-semibold rounded-md capitalize transition-colors ${visitFilter === f ? 'bg-white text-[#502486] shadow-sm' : 'text-gray-500 hover:text-gray-900'
+                      }`}
                   >
                     {f}
                   </button>
@@ -1188,7 +1187,7 @@ export default function Dashboard() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 bg-white p-6 rounded-3xl border border-gray-200 shadow-sm">
           <div>
             <h2 className="text-3xl font-bold text-gray-900 tracking-tight">
-              {greeting}, {user?.fullName?.split(' ')[0] || 'User'}! ðŸ‘‹
+              {greeting}, {user?.fullName?.split(' ')[0] || 'User'}!
             </h2>
             <p className="text-gray-500 mt-1 flex items-center gap-2">
               Here's what's happening with your projects today.
@@ -1293,21 +1292,19 @@ export default function Dashboard() {
         <div className="flex border-b border-gray-200 my-4">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-              activeTab === 'overview'
-                ? 'border-[#502486] text-[#502486]'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
+            className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === 'overview'
+              ? 'border-[#502486] text-[#502486]'
+              : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
           >
             Overview
           </button>
           <button
             onClick={() => setActiveTab('stock')}
-            className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${
-              activeTab === 'stock'
-                ? 'border-[#502486] text-[#502486]'
-                : 'border-transparent text-gray-500 hover:text-gray-800'
-            }`}
+            className={`pb-4 px-6 text-sm font-semibold border-b-2 transition-all cursor-pointer ${activeTab === 'stock'
+              ? 'border-[#502486] text-[#502486]'
+              : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}
           >
             Live Stock Sheet
           </button>
@@ -1316,967 +1313,966 @@ export default function Dashboard() {
         {activeTab === 'overview' ? (
           <>
 
-        {/* Stats Grid */}
-        <div className={`grid grid-cols-2 md:grid-cols-3 ${isTelecaller ? 'xl:grid-cols-5' : 'xl:grid-cols-6'} gap-4`}>
-          {summaryCards.map((card) => (
-            <div
-              key={card.key}
-              className="bg-white p-4 rounded-3xl border border-gray-200/80 flex items-center gap-4 shadow-sm hover:shadow-md transition-all duration-300"
-            >
-              <div className={`p-3 rounded-2xl ${card.iconBg} ${card.iconColor} flex-shrink-0 flex items-center justify-center w-12 h-12`}>
-                <card.Icon className="h-6 w-6" />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="text-[14px] text-gray-500 tracking-wider truncate">
-                  {card.label}
-                </span>
-                <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-bold text-gray-900">
-                    {card.value}
-                  </span>
-                  {card.subValue && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-[#502486]/10 text-[#502486] whitespace-nowrap">
-                      {card.subValue}
+            {/* Stats Grid */}
+            <div className={`grid grid-cols-2 md:grid-cols-3 ${isTelecaller ? 'xl:grid-cols-5' : 'xl:grid-cols-6'} gap-4`}>
+              {summaryCards.map((card) => (
+                <div
+                  key={card.key}
+                  className="bg-white p-4 rounded-3xl border border-gray-200/80 flex items-center gap-4 shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  <div className={`p-3 rounded-2xl ${card.iconBg} ${card.iconColor} flex-shrink-0 flex items-center justify-center w-12 h-12`}>
+                    <card.Icon className="h-6 w-6" />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[14px] text-gray-500 tracking-wider truncate">
+                      {card.label}
                     </span>
-                  )}
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="text-2xl font-bold text-gray-900">
+                        {card.value}
+                      </span>
+                      {card.subValue && (
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-[#502486]/10 text-[#502486] whitespace-nowrap">
+                          {card.subValue}
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
-        {permissions.readAll && !isTelecaller ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Sales Executive Stacked Bar Chart */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-3">
-                  <h3 className="text-xl font-semibold text-gray-900">Sales Executive</h3>
-                  <span className="bg-[#502486]/10 hover:bg-[#502486]/20 text-[#502486] border border-[#502486]/20 px-3 py-1 rounded-lg text-xs font-semibold">
-                    {salesWinRateData.reduce((acc, curr) => acc + curr.total, 0)} Total Leads
-                  </span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-500 mb-8">Lead status performance by assigned executive</p>
+            {permissions.readAll && !isTelecaller ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Sales Executive Stacked Bar Chart */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-xl font-semibold text-gray-900">Sales Executive</h3>
+                      <span className="bg-[#502486]/10 hover:bg-[#502486]/20 text-[#502486] border border-[#502486]/20 px-3 py-1 rounded-lg text-xs font-semibold">
+                        {salesWinRateData.reduce((acc, curr) => acc + curr.total, 0)} Total Leads
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-500 mb-8">Lead status performance by assigned executive</p>
 
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={salesWinRateData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }} barSize={35}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} interval={0} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
-                    <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
-                    <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
-                    <Bar dataKey="won" name="Won" fill="#c1628dff" stackId="a" radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="lost" name="Lost" fill="#e698bfff" stackId="a" radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="inProgress" name="In Progress" fill="#64163dff" stackId="a" radius={[0, 0, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Total Revenue - Composed Chart */}
-            <div className="min-h-[450px] rounded-3xl border border-gray-200 p-6 flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow justify-between h-[456px]">
-              <div className="flex flex-col mb-2 shrink-0">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-semibold text-gray-900">Total Revenue</h3>
-                  <YearSelect
-                    value={revenueFilter}
-                    onChange={(val) => {
-                      setRevenueFilter(val);
-                      setIsRevenueYearClicked(true);
-                    }}
-                    options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                  />
-                </div>
-                <h3 className="text-lg text-gray-500 mt-1">
-                  â‚¹{(totalRevenueChart || 0).toLocaleString()}
-                </h3>
-              </div>
-
-              {revenueLoading ? (
-                <div className="h-[280px] flex items-center justify-center flex-grow">
-                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
-                </div>
-              ) : (
-                <div className="flex-grow mt-4 h-[280px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart
-                      data={revenueGrowthData}
-                      margin={{ top: 10, right: 0, left: 0, bottom: 5 }}
-                      barCategoryGap="30%"
-                    >
-                      <defs>
-                        <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
-                          <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
-                        </linearGradient>
-                        <marker
-                          id="arrow"
-                          viewBox="0 0 10 10"
-                          refX="6"
-                          refY="5"
-                          markerWidth="6"
-                          markerHeight="6"
-                          orient="auto-start-reverse"
-                        >
-                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
-                        </marker>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }}
-                        dy={10}
-                      />
-                      <YAxis
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fill: '#6B7280', fontSize: 11 }}
-                        dx={-10}
-                      />
-                      <Tooltip
-                        content={({ active, payload }) => {
-                          if (active && payload?.length) {
-                            return (
-                              <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
-                                <p className="font-bold text-gray-900">
-                                  {payload[0].payload.name}
-                                </p>
-                                <p className="font-semibold text-[#502486]">
-                                  â‚¹{Number(payload[0].payload.amt).toLocaleString()}
-                                </p>
-                              </div>
-                            );
-                          }
-                          return null;
-                        }}
-                      />
-                      <Bar
-                        dataKey="amt"
-                        fill="url(#colorAmtGrad)"
-                        radius={[4, 4, 0, 0]}
-                        barSize={35}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="lineAmt"
-                        stroke="#3e1b69"
-                        strokeWidth={3}
-                        dot={false}
-                        activeDot={false}
-                        markerEnd="url(#arrow)"
-                      />
-                    </ComposedChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </div>
-
-            {/* Lead Statistics - Pie Chart / Graph */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
-                  <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
-                </div>
-                <div className="flex bg-gray-100 rounded-full p-1 border border-gray-200/50 shadow-inner">
-                  <button
-                    onClick={() => setChartType("pie")}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "pie"
-                      ? "bg-[#502486] text-white shadow-sm"
-                      : "text-gray-500 hover:text-gray-800"
-                      }`}
-                  >
-                    Pie
-                  </button>
-                  <button
-                    onClick={() => setChartType("graph")}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "graph"
-                      ? "bg-[#502486] text-white shadow-sm"
-                      : "text-gray-500 hover:text-gray-800"
-                      }`}
-                  >
-                    Graph
-                  </button>
-                </div>
-              </div>
-
-              {chartType === "pie" ? (
-                <div className="flex flex-col md:flex-row gap-8 items-center">
-                  <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
+                  <div className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={statusChartData}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={90}
-                          outerRadius={125}
-                          paddingAngle={4}
-                          dataKey="value"
-                          nameKey="name"
-                        >
-                          {statusChartData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
-                          ))}
-                        </Pie>
-                        <Tooltip content={<CustomLightTooltip />} />
-                      </PieChart>
+                      <BarChart data={salesWinRateData} margin={{ top: 10, right: 10, left: -20, bottom: 5 }} barSize={35}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} interval={0} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
+                        <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
+                        <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
+                        <Bar dataKey="won" name="Won" fill="#c1628dff" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="lost" name="Lost" fill="#e698bfff" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="inProgress" name="In Progress" fill="#64163dff" stackId="a" radius={[0, 0, 0, 0]} />
+                      </BarChart>
                     </ResponsiveContainer>
                   </div>
-
-                  <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
-                    {statusChartData.map((s, i) => (
-                      <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
-                        <div className="flex items-center gap-3">
-                          <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
-                          <span className="text-sm font-semibold text-gray-700">{s.name}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {s.totalKw !== undefined && (
-                            <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-                              {s.totalKw} kW
-                            </span>
-                          )}
-                          <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                            {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="h-[280px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={statusChartData} margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 12 }} dy={10} />
-                      <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 12 }} dx={-10} allowDecimals={false} />
-                      <Tooltip content={<CustomLightTooltip />} cursor={{ fill: '#F9FAFB' }} />
-                      <Bar dataKey="value" name="Leads" radius={[6, 6, 0, 0]} maxBarSize={45}>
-                        {statusChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} />
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </div>
-
-            {/* Total KW Growth Chart */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Total KW Growth</h3>
-                  <p className="text-lg text-gray-500 mt-1">
-                    {kwGrowthData.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KW
-                  </p>
-                </div>
-                <YearSelect
-                  value={kwFilter}
-                  onChange={(val) => {
-                    setKwFilter(val);
-                    setIsKwYearClicked(true);
-                  }}
-                  options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                />
-              </div>
-              <div className="mb-8" />
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                    <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "600" }} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={true} />
-                    <Tooltip
-                      content={({ active, payload }) => {
-                        if (active && payload?.length) {
-                          return (
-                            <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
-                              <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
-                              <p className="font-semibold text-[#502486] m-0 mt-0.5">
-                                {Number(payload[0].payload.kw).toFixed(2)} KW
-                              </p>
-                            </div>
-                          );
-                        }
-                        return null;
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="kw"
-                      stroke="#502486"
-                      strokeWidth={3}
-                      fillOpacity={1}
-                      fill="url(#colorKwGrad)"
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Upcoming Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Upcoming Follow-ups",
-                upcomingFollowups,
-                upcomingLoading,
-                upcomingPage,
-                upcomingTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
-                },
-                "Follow up Date",
-              )}
-            </div>
-
-            {/* Visit Leads Table */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Scheduled Visits",
-                visitLeads,
-                visitLeadsLoading,
-                visitPage,
-                visitTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
-                },
-                "Visit Date",
-                "visitDate",
-                true
-              )}
-            </div>
-
-            {/* Overdue Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Overdue Follow-ups",
-                dueFollowups,
-                dueLoading,
-                duePage,
-                dueTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
-                },
-                "Due Date",
-              )}
-            </div>
-
-            {/* Lead Quotations */}
-            <div className="h-full min-h-[450px]">
-              {renderQuotationTable()}
-            </div>
-          </div>
-        ) : isTelecaller ? (
-          /* ================= TELECALLING VIEW GRID ================= */
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Lead Assignment Overview - Stacked Bar Chart */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-3">
-                  <h3 className="text-xl font-semibold text-gray-900">Lead Assignment Overview</h3>
-                </div>
-              </div>
-              <p className="text-sm text-gray-500 mb-8">Lead status performance by assigned executive</p>
-
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={salesWinRateData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }} barSize={35}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
-                    <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
-                    <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
-                    <Bar dataKey="inProgress" name="In Progress" fill="#f395c7" stackId="a" radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="won" name="Won" fill="#502486" stackId="a" radius={[0, 0, 0, 0]} />
-                    <Bar dataKey="lost" name="Lost" fill="#bd5087" stackId="a" radius={[6, 6, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            {/* Lead Status Overview - Pie Chart Only (no toggles) */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
-                  <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
-                </div>
-              </div>
-
-              <div className="flex flex-col md:flex-row gap-8 items-center">
-                <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusChartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={90}
-                        outerRadius={125}
-                        paddingAngle={4}
-                        dataKey="value"
-                        nameKey="name"
-                      >
-                        {statusChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
-                        ))}
-                      </Pie>
-                      <Tooltip content={<CustomLightTooltip />} />
-                    </PieChart>
-                  </ResponsiveContainer>
                 </div>
 
-                <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
-                  {statusChartData.map((s, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
-                      <div className="flex items-center gap-3">
-                        <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
-                        <span className="text-sm font-semibold text-gray-700">{s.name}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {s.totalKw !== undefined && (
-                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-                            {s.totalKw} kW
-                          </span>
-                        )}
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                          {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Follow-up Analysis</h3>
-                  <p className="text-sm text-gray-500 mt-1">Upcoming and completed follow-ups</p>
-                </div>
-                <YearSelect
-                  value={followupFilter}
-                  onChange={setFollowupFilter}
-                  options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                />
-              </div>
-              <div className="mb-8" />
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={followupChartData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
-                    <Tooltip content={<CustomSalesTooltip />} cursor={{ stroke: '#F3F4F6', strokeWidth: 2 }} />
-                    <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
-                    <Line
-                      type="monotone"
-                      dataKey="completed"
-                      name="Completed Follow-ups"
-                      stroke="#502486"
-                      strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="upcoming"
-                      name="Upcoming Follow-ups"
-                      stroke="#d1669c"
-                      strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-
-            {/* Upcoming Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Upcoming Follow-ups",
-                upcomingFollowups,
-                upcomingLoading,
-                upcomingPage,
-                upcomingTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
-                },
-                "Follow up Date",
-              )}
-            </div>
-
-            {/* Visit Leads Table */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Scheduled Visits",
-                visitLeads,
-                visitLeadsLoading,
-                visitPage,
-                visitTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
-                },
-                "Visit Date",
-                "visitDate",
-                true
-              )}
-            </div>
-
-            {/* Overdue Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Overdue Follow-ups",
-                dueFollowups,
-                dueLoading,
-                duePage,
-                dueTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
-                },
-                "Due Date",
-              )}
-            </div>
-
-            {/* Lead Quotations */}
-            <div className="h-full min-h-[450px]">
-              {renderQuotationTable()}
-            </div>
-          </div>
-        ) : (
-          /* ================= SALES VIEW GRID ================= */
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Total Revenue - Composed Chart */}
-            <div className="min-h-[450px] rounded-3xl border border-gray-200 p-6 flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow justify-between h-[456px]">
-              <div className="flex flex-col mb-2 shrink-0">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-semibold text-gray-900">Total Revenue</h3>
-                  <YearSelect
-                    value={revenueFilter}
-                    onChange={(val) => {
-                      setRevenueFilter(val);
-                      setIsRevenueYearClicked(true);
-                    }}
-                    options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                  />
-                </div>
-                <h3 className="text-lg text-gray-500 mt-1">
-                  â‚¹{(totalRevenueChart || 0).toLocaleString()}
-                </h3>
-              </div>
-
-              {revenueLoading ? (
-                <div className="h-[280px] flex items-center justify-center flex-grow">
-                  <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
-                </div>
-              ) : (
-                <div className="flex-grow mt-4 h-[280px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <ComposedChart
-                      data={revenueGrowthData}
-                      margin={{ top: 10, right: 0, left: 0, bottom: 5 }}
-                      barCategoryGap="30%"
-                    >
-                      <defs>
-                        <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
-                          <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
-                        </linearGradient>
-                        <marker
-                          id="arrow"
-                          viewBox="0 0 10 10"
-                          refX="6"
-                          refY="5"
-                          markerWidth="6"
-                          markerHeight="6"
-                          orient="auto-start-reverse"
-                        >
-                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
-                        </marker>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }}
-                        dy={10}
-                      />
-                      <YAxis
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fill: '#6B7280', fontSize: 11 }}
-                        dx={-10}
-                      />
-                      <Tooltip
-                        content={({ active, payload }) => {
-                          if (active && payload?.length) {
-                            return (
-                              <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
-                                <p className="font-bold text-gray-900">
-                                  {payload[0].payload.name}
-                                </p>
-                                <p className="font-semibold text-[#502486]">
-                                  â‚¹{Number(payload[0].payload.amt).toLocaleString()}
-                                </p>
-                              </div>
-                            );
-                          }
-                          return null;
+                {/* Total Revenue - Composed Chart */}
+                <div className="min-h-[450px] rounded-3xl border border-gray-200 p-6 flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow justify-between h-[456px]">
+                  <div className="flex flex-col mb-2 shrink-0">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-semibold text-gray-900">Total Revenue</h3>
+                      <YearSelect
+                        value={revenueFilter}
+                        onChange={(val) => {
+                          setRevenueFilter(val);
+                          setIsRevenueYearClicked(true);
                         }}
+                        options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
                       />
-                      <Bar
-                        dataKey="amt"
-                        fill="url(#colorAmtGrad)"
-                        radius={[4, 4, 0, 0]}
-                        barSize={35}
-                      />
-                      <Line
-                        type="monotone"
-                        dataKey="lineAmt"
-                        stroke="#3e1b69"
-                        strokeWidth={3}
-                        dot={false}
-                        activeDot={false}
-                        markerEnd="url(#arrow)"
-                      />
-                    </ComposedChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </div>
-
-            {/* Total KW Growth Chart */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Total KW Growth</h3>
-                  <p className="text-lg text-gray-500 mt-1">
-                    {kwGrowthData.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KW
-                  </p>
-                </div>
-                <YearSelect
-                  value={kwFilter}
-                  onChange={(val) => {
-                    setKwFilter(val);
-                    setIsKwYearClicked(true);
-                  }}
-                  options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                />
-              </div>
-              <div className="mb-8" />
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
-                    <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "600" }} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={true} />
-                    <Tooltip
-                      content={({ active, payload }) => {
-                        if (active && payload?.length) {
-                          return (
-                            <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
-                              <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
-                              <p className="font-semibold text-[#502486]">
-                                {Number(payload[0].payload.kw).toFixed(2)} KW
-                              </p>
-                            </div>
-                          );
-                        }
-                        return null;
-                      }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="kw"
-                      stroke="#502486"
-                      strokeWidth={3}
-                      fillOpacity={1}
-                      fill="url(#colorKwGrad)"
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
-                  <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row gap-8 items-center">
-                <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={statusChartData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={90}
-                        outerRadius={125}
-                        paddingAngle={4}
-                        dataKey="value"
-                        nameKey="name"
-                      >
-                        {statusChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
-                        ))}
-                      </Pie>
-                      <Tooltip content={<CustomLightTooltip />} />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
-                  {statusChartData.map((s, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
-                      <div className="flex items-center gap-3">
-                        <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
-                        <span className="text-sm font-semibold text-gray-700">{s.name}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {s.totalKw !== undefined && (
-                          <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-                            {s.totalKw} kW
-                          </span>
-                        )}
-                        <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
-                          {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
-                        </span>
-                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                    <h3 className="text-lg text-gray-500 mt-1">
+                      {(totalRevenueChart || 0).toLocaleString()}
+                    </h3>
+                  </div>
 
-            {/* Follow-up Analysis Chart */}
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900">Follow-up Analysis</h3>
-                  <p className="text-sm text-gray-500 mt-1">Upcoming and completed follow-ups</p>
-                </div>
-                <YearSelect
-                  value={followupFilter}
-                  onChange={setFollowupFilter}
-                  options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
-                />
-              </div>
-              <div className="mb-8" />
-              <div className="h-[300px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={followupChartData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
-                    <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
-                    <Tooltip content={<CustomSalesTooltip />} cursor={{ stroke: '#F3F4F6', strokeWidth: 2 }} />
-                    <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px' }} />
-                    <Line
-                      type="monotone"
-                      dataKey="completed"
-                      name="Completed Follow-ups"
-                      stroke="#502486"
-                      strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
-                    />
-                    <Line
-                      type="monotone"
-                      dataKey="upcoming"
-                      name="Upcoming Follow-ups"
-                      stroke="#d1669c"
-                      strokeWidth={3}
-                      dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
-                      activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-
-            {/* Upcoming Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Upcoming Follow-ups",
-                upcomingFollowups,
-                upcomingLoading,
-                upcomingPage,
-                upcomingTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
-                },
-                "Follow up Date",
-              )}
-            </div>
-
-            {/* Visit Leads Table */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Scheduled Visits",
-                visitLeads,
-                visitLeadsLoading,
-                visitPage,
-                visitTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
-                },
-                "Visit Date",
-                "visitDate",
-                true
-              )}
-            </div>
-
-            {/* Overdue Follow-ups */}
-            <div className="h-full min-h-[450px]">
-              {renderFollowupTable(
-                "Overdue Follow-ups",
-                dueFollowups,
-                dueLoading,
-                duePage,
-                dueTotalPages,
-                (p) => {
-                  if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
-                },
-                "Due Date",
-              )}
-            </div>
-
-            {/* Lead Quotations */}
-            <div className="h-full min-h-[450px]">
-              {renderQuotationTable()}
-            </div>
-          </div>
-        )}
-        </>
-      ) : (
-        <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-900 tracking-tight">Live Stock Sheet</h3>
-              {/* <p className="text-sm text-gray-500 mt-1">Real-time inventory levels grouped by category</p> */}
-            </div>
-            
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search product..."
-                  value={stockSearch}
-                  onChange={(e) => setStockSearch(e.target.value)}
-                  className="w-[240px] rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
-                />
-                {stockSearch && (
-                  <button 
-                    onClick={() => setStockSearch("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-semibold"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-              <button
-                onClick={fetchStockData}
-                disabled={isStockLoading}
-                className="flex items-center gap-2 rounded-xl bg-[#502486] hover:bg-[#3e1b69] text-white font-semibold text-sm px-4 py-2 shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-50"
-              >
-                <RefreshCw className={`h-4 w-4 ${isStockLoading ? "animate-spin" : ""}`} />
-                Refresh
-              </button>
-              <button
-                onClick={exportLiveStock}
-                disabled={isStockLoading}
-                className="flex items-center gap-2 rounded-xl border border-[#502486] text-[#502486] hover:bg-[#502486]/10 font-semibold text-sm px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-50"
-              >
-                <Download className="h-4 w-4" />
-                Export
-              </button>
-            </div>
-          </div>
-
-          {isStockLoading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="relative flex h-14 w-14 items-center justify-center">
-                <div className="absolute inset-0 rounded-full border-[3px] border-[#502486]/10"></div>
-                <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#502486] animate-spin" style={{ animationDuration: '0.8s' }}></div>
-                <div className="h-2 w-2 rounded-full bg-[#502486] animate-pulse"></div>
-              </div>
-            </div>
-          ) : (
-            <>
-              {Object.keys(groupedStock).length === 0 ? (
-                <div className="text-center py-16 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
-                  <p className="text-gray-500 font-medium">No stock products found</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {Object.entries(groupedStock).map(([catKey, products]: [string, any]) => (
-                    <div 
-                      key={catKey}
-                      className="bg-white rounded-2xl border border-[#502486]/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col min-h-[180px]"
-                    >
-                      {/* Category Header */}
-                      <div className="bg-[#502486] py-2 px-4 text-center">
-                        <span className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wider block truncate" title={catKey}>
-                          {catKey}
-                        </span>
-                      </div>
-                      
-                      {/* Products List */}
-                      <div className="flex-1 overflow-y-auto">
-                        {products.map((prod: any) => (
-                          <div 
-                            key={prod._id}
-                            className="flex hover:bg-[#502486]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white"
-                          >
-                            <div className="flex-1 p-3 text-xs font-bold text-gray-700 uppercase flex items-center">
-                              {prod.name}
-                            </div>
-                            <div 
-                              className={`w-16 p-3 text-sm font-bold text-center flex items-center justify-center ${
-                                (prod.currentStock || 0) > 0 ? "text-gray-900" : "text-red-500 font-extrabold"
-                              }`}
+                  {revenueLoading ? (
+                    <div className="h-[280px] flex items-center justify-center flex-grow">
+                      <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
+                    </div>
+                  ) : (
+                    <div className="flex-grow mt-4 h-[280px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <ComposedChart
+                          data={revenueGrowthData}
+                          margin={{ top: 10, right: 0, left: 0, bottom: 5 }}
+                          barCategoryGap="30%"
+                        >
+                          <defs>
+                            <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
+                              <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
+                            </linearGradient>
+                            <marker
+                              id="arrow"
+                              viewBox="0 0 10 10"
+                              refX="6"
+                              refY="5"
+                              markerWidth="6"
+                              markerHeight="6"
+                              orient="auto-start-reverse"
                             >
-                              {prod.currentStock || 0}
+                              <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
+                            </marker>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                          <XAxis
+                            dataKey="name"
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }}
+                            dy={10}
+                          />
+                          <YAxis
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#6B7280', fontSize: 11 }}
+                            dx={-10}
+                          />
+                          <Tooltip
+                            content={({ active, payload }) => {
+                              if (active && payload?.length) {
+                                return (
+                                  <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
+                                    <p className="font-bold text-gray-900">
+                                      {payload[0].payload.name}
+                                    </p>
+                                    <p className="font-semibold text-[#502486]">
+                                      â‚¹{Number(payload[0].payload.amt).toLocaleString()}
+                                    </p>
+                                  </div>
+                                );
+                              }
+                              return null;
+                            }}
+                          />
+                          <Bar
+                            dataKey="amt"
+                            fill="url(#colorAmtGrad)"
+                            radius={[4, 4, 0, 0]}
+                            barSize={35}
+                          />
+                          <Line
+                            type="monotone"
+                            dataKey="lineAmt"
+                            stroke="#3e1b69"
+                            strokeWidth={3}
+                            dot={false}
+                            activeDot={false}
+                            markerEnd="url(#arrow)"
+                          />
+                        </ComposedChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
+                </div>
+
+                {/* Lead Statistics - Pie Chart / Graph */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-8">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
+                      <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
+                    </div>
+                    <div className="flex bg-gray-100 rounded-full p-1 border border-gray-200/50 shadow-inner">
+                      <button
+                        onClick={() => setChartType("pie")}
+                        className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "pie"
+                          ? "bg-[#502486] text-white shadow-sm"
+                          : "text-gray-500 hover:text-gray-800"
+                          }`}
+                      >
+                        Pie
+                      </button>
+                      <button
+                        onClick={() => setChartType("graph")}
+                        className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer ${chartType === "graph"
+                          ? "bg-[#502486] text-white shadow-sm"
+                          : "text-gray-500 hover:text-gray-800"
+                          }`}
+                      >
+                        Graph
+                      </button>
+                    </div>
+                  </div>
+
+                  {chartType === "pie" ? (
+                    <div className="flex flex-col md:flex-row gap-8 items-center">
+                      <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <PieChart>
+                            <Pie
+                              data={statusChartData}
+                              cx="50%"
+                              cy="50%"
+                              innerRadius={90}
+                              outerRadius={125}
+                              paddingAngle={4}
+                              dataKey="value"
+                              nameKey="name"
+                            >
+                              {statusChartData.map((entry, index) => (
+                                <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
+                              ))}
+                            </Pie>
+                            <Tooltip content={<CustomLightTooltip />} />
+                          </PieChart>
+                        </ResponsiveContainer>
+                      </div>
+
+                      <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+                        {statusChartData.map((s, i) => (
+                          <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
+                            <div className="flex items-center gap-3">
+                              <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
+                              <span className="text-sm font-semibold text-gray-700">{s.name}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {s.totalKw !== undefined && (
+                                <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                                  {s.totalKw} kW
+                                </span>
+                              )}
+                              <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                                {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                              </span>
                             </div>
                           </div>
                         ))}
                       </div>
                     </div>
-                  ))}
+                  ) : (
+                    <div className="h-[280px] w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={statusChartData} margin={{ top: 20, right: 10, left: 10, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
+                          <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 12 }} dy={10} />
+                          <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 12 }} dx={-10} allowDecimals={false} />
+                          <Tooltip content={<CustomLightTooltip />} cursor={{ fill: '#F9FAFB' }} />
+                          <Bar dataKey="value" name="Leads" radius={[6, 6, 0, 0]} maxBarSize={45}>
+                            {statusChartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} />
+                            ))}
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
                 </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
+
+                {/* Total KW Growth Chart */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Total KW Growth</h3>
+                      <p className="text-lg text-gray-500 mt-1">
+                        {kwGrowthData.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KW
+                      </p>
+                    </div>
+                    <YearSelect
+                      value={kwFilter}
+                      onChange={(val) => {
+                        setKwFilter(val);
+                        setIsKwYearClicked(true);
+                      }}
+                      options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
+                    />
+                  </div>
+                  <div className="mb-8" />
+                  <div className="h-[300px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                        <defs>
+                          <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "600" }} dy={10} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={true} />
+                        <Tooltip
+                          content={({ active, payload }) => {
+                            if (active && payload?.length) {
+                              return (
+                                <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
+                                  <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
+                                  <p className="font-semibold text-[#502486] m-0 mt-0.5">
+                                    {Number(payload[0].payload.kw).toFixed(2)} KW
+                                  </p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="kw"
+                          stroke="#502486"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#colorKwGrad)"
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                {/* Upcoming Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Upcoming Follow-ups",
+                    upcomingFollowups,
+                    upcomingLoading,
+                    upcomingPage,
+                    upcomingTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
+                    },
+                    "Follow up Date",
+                  )}
+                </div>
+
+                {/* Visit Leads Table */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Scheduled Visits",
+                    visitLeads,
+                    visitLeadsLoading,
+                    visitPage,
+                    visitTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
+                    },
+                    "Visit Date",
+                    "visitDate",
+                    true
+                  )}
+                </div>
+
+                {/* Overdue Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Overdue Follow-ups",
+                    dueFollowups,
+                    dueLoading,
+                    duePage,
+                    dueTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
+                    },
+                    "Due Date",
+                  )}
+                </div>
+
+                {/* Lead Quotations */}
+                <div className="h-full min-h-[450px]">
+                  {renderQuotationTable()}
+                </div>
+              </div>
+            ) : isTelecaller ? (
+              /* ================= TELECALLING VIEW GRID ================= */
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Lead Assignment Overview - Stacked Bar Chart */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-xl font-semibold text-gray-900">Lead Assignment Overview</h3>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-500 mb-8">Lead status performance by assigned executive</p>
+
+                  <div className="h-[300px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={salesWinRateData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }} barSize={35}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
+                        <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
+                        <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
+                        <Bar dataKey="inProgress" name="In Progress" fill="#f395c7" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="won" name="Won" fill="#502486" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="lost" name="Lost" fill="#bd5087" stackId="a" radius={[6, 6, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+                {/* Lead Status Overview - Pie Chart Only (no toggles) */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-8">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
+                      <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col md:flex-row gap-8 items-center">
+                    <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={statusChartData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={90}
+                            outerRadius={125}
+                            paddingAngle={4}
+                            dataKey="value"
+                            nameKey="name"
+                          >
+                            {statusChartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
+                            ))}
+                          </Pie>
+                          <Tooltip content={<CustomLightTooltip />} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+
+                    <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+                      {statusChartData.map((s, i) => (
+                        <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
+                          <div className="flex items-center gap-3">
+                            <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
+                            <span className="text-sm font-semibold text-gray-700">{s.name}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {s.totalKw !== undefined && (
+                              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                                {s.totalKw} kW
+                              </span>
+                            )}
+                            <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                              {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Follow-up Analysis</h3>
+                      <p className="text-sm text-gray-500 mt-1">Upcoming and completed follow-ups</p>
+                    </div>
+                    <YearSelect
+                      value={followupFilter}
+                      onChange={setFollowupFilter}
+                      options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
+                    />
+                  </div>
+                  <div className="mb-8" />
+                  <div className="h-[300px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={followupChartData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
+                        <Tooltip content={<CustomSalesTooltip />} cursor={{ stroke: '#F3F4F6', strokeWidth: 2 }} />
+                        <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
+                        <Line
+                          type="monotone"
+                          dataKey="completed"
+                          name="Completed Follow-ups"
+                          stroke="#502486"
+                          strokeWidth={3}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="upcoming"
+                          name="Upcoming Follow-ups"
+                          stroke="#d1669c"
+                          strokeWidth={3}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+
+                {/* Upcoming Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Upcoming Follow-ups",
+                    upcomingFollowups,
+                    upcomingLoading,
+                    upcomingPage,
+                    upcomingTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
+                    },
+                    "Follow up Date",
+                  )}
+                </div>
+
+                {/* Visit Leads Table */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Scheduled Visits",
+                    visitLeads,
+                    visitLeadsLoading,
+                    visitPage,
+                    visitTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
+                    },
+                    "Visit Date",
+                    "visitDate",
+                    true
+                  )}
+                </div>
+
+                {/* Overdue Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Overdue Follow-ups",
+                    dueFollowups,
+                    dueLoading,
+                    duePage,
+                    dueTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
+                    },
+                    "Due Date",
+                  )}
+                </div>
+
+                {/* Lead Quotations */}
+                <div className="h-full min-h-[450px]">
+                  {renderQuotationTable()}
+                </div>
+              </div>
+            ) : (
+              /* ================= SALES VIEW GRID ================= */
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Total Revenue - Composed Chart */}
+                <div className="min-h-[450px] rounded-3xl border border-gray-200 p-6 flex flex-col bg-white shadow-sm hover:shadow-md transition-shadow justify-between h-[456px]">
+                  <div className="flex flex-col mb-2 shrink-0">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-semibold text-gray-900">Total Revenue</h3>
+                      <YearSelect
+                        value={revenueFilter}
+                        onChange={(val) => {
+                          setRevenueFilter(val);
+                          setIsRevenueYearClicked(true);
+                        }}
+                        options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
+                      />
+                    </div>
+                    <h3 className="text-lg text-gray-500 mt-1">
+                      {(totalRevenueChart || 0).toLocaleString()}
+                    </h3>
+                  </div>
+
+                  {revenueLoading ? (
+                    <div className="h-[280px] flex items-center justify-center flex-grow">
+                      <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-[#502486] border-r-transparent"></div>
+                    </div>
+                  ) : (
+                    <div className="flex-grow mt-4 h-[280px]">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <ComposedChart
+                          data={revenueGrowthData}
+                          margin={{ top: 10, right: 0, left: 0, bottom: 5 }}
+                          barCategoryGap="30%"
+                        >
+                          <defs>
+                            <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
+                              <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
+                            </linearGradient>
+                            <marker
+                              id="arrow"
+                              viewBox="0 0 10 10"
+                              refX="6"
+                              refY="5"
+                              markerWidth="6"
+                              markerHeight="6"
+                              orient="auto-start-reverse"
+                            >
+                              <path d="M 0 0 L 10 5 L 0 10 z" fill="#3e1b69" />
+                            </marker>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                          <XAxis
+                            dataKey="name"
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }}
+                            dy={10}
+                          />
+                          <YAxis
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#6B7280', fontSize: 11 }}
+                            dx={-10}
+                          />
+                          <Tooltip
+                            content={({ active, payload }) => {
+                              if (active && payload?.length) {
+                                return (
+                                  <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
+                                    <p className="font-bold text-gray-900">
+                                      {payload[0].payload.name}
+                                    </p>
+                                    <p className="font-semibold text-[#502486]">
+                                      â‚¹{Number(payload[0].payload.amt).toLocaleString()}
+                                    </p>
+                                  </div>
+                                );
+                              }
+                              return null;
+                            }}
+                          />
+                          <Bar
+                            dataKey="amt"
+                            fill="url(#colorAmtGrad)"
+                            radius={[4, 4, 0, 0]}
+                            barSize={35}
+                          />
+                          <Line
+                            type="monotone"
+                            dataKey="lineAmt"
+                            stroke="#3e1b69"
+                            strokeWidth={3}
+                            dot={false}
+                            activeDot={false}
+                            markerEnd="url(#arrow)"
+                          />
+                        </ComposedChart>
+                      </ResponsiveContainer>
+                    </div>
+                  )}
+                </div>
+
+                {/* Total KW Growth Chart */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Total KW Growth</h3>
+                      <p className="text-lg text-gray-500 mt-1">
+                        {kwGrowthData.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} KW
+                      </p>
+                    </div>
+                    <YearSelect
+                      value={kwFilter}
+                      onChange={(val) => {
+                        setKwFilter(val);
+                        setIsKwYearClicked(true);
+                      }}
+                      options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
+                    />
+                  </div>
+                  <div className="mb-8" />
+                  <div className="h-[300px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={kwGrowthData.chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                        <defs>
+                          <linearGradient id="colorKwGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#502486" stopOpacity={0.3} />
+                            <stop offset="95%" stopColor="#502486" stopOpacity={0.0} />
+                          </linearGradient>
+                        </defs>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "600" }} dy={10} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={true} />
+                        <Tooltip
+                          content={({ active, payload }) => {
+                            if (active && payload?.length) {
+                              return (
+                                <div className="bg-white border border-gray-100 p-3 rounded-xl shadow-xl text-xs">
+                                  <p className="font-bold text-gray-900">{payload[0].payload.date}</p>
+                                  <p className="font-semibold text-[#502486]">
+                                    {Number(payload[0].payload.kw).toFixed(2)} KW
+                                  </p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                        <Area
+                          type="monotone"
+                          dataKey="kw"
+                          stroke="#502486"
+                          strokeWidth={3}
+                          fillOpacity={1}
+                          fill="url(#colorKwGrad)"
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
+                        />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-8">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Lead Status Overview</h3>
+                      <p className="text-sm text-gray-500 mt-1">Performance by status categories</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col md:flex-row gap-8 items-center">
+                    <div className="h-[320px] w-[350px] flex-shrink-0 flex items-center justify-center">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={statusChartData}
+                            cx="50%"
+                            cy="50%"
+                            innerRadius={90}
+                            outerRadius={125}
+                            paddingAngle={4}
+                            dataKey="value"
+                            nameKey="name"
+                          >
+                            {statusChartData.map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.fill} stroke="white" strokeWidth={3} />
+                            ))}
+                          </Pie>
+                          <Tooltip content={<CustomLightTooltip />} />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                    <div className="flex-1 w-full space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
+                      {statusChartData.map((s, i) => (
+                        <div key={i} className="flex items-center justify-between p-3 rounded-xl border border-gray-100 bg-gray-50/30 hover:bg-gray-50/80 transition-all duration-200 cursor-default">
+                          <div className="flex items-center gap-3">
+                            <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.fill }}></div>
+                            <span className="text-sm font-semibold text-gray-700">{s.name}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {s.totalKw !== undefined && (
+                              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                                {s.totalKw} kW
+                              </span>
+                            )}
+                            <span className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-gray-200/60 bg-white" style={{ color: s.fill }}>
+                              {s.value} {s.value === 1 ? 'Lead' : 'Leads'}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Follow-up Analysis Chart */}
+                <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <h3 className="text-xl font-semibold text-gray-900">Follow-up Analysis</h3>
+                      <p className="text-sm text-gray-500 mt-1">Upcoming and completed follow-ups</p>
+                    </div>
+                    <YearSelect
+                      value={followupFilter}
+                      onChange={setFollowupFilter}
+                      options={[new Date().getFullYear(), new Date().getFullYear() - 1, new Date().getFullYear() - 2]}
+                    />
+                  </div>
+                  <div className="mb-8" />
+                  <div className="h-[300px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={followupChartData} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                        <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: "500" }} dy={10} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
+                        <Tooltip content={<CustomSalesTooltip />} cursor={{ stroke: '#F3F4F6', strokeWidth: 2 }} />
+                        <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px' }} />
+                        <Line
+                          type="monotone"
+                          dataKey="completed"
+                          name="Completed Follow-ups"
+                          stroke="#502486"
+                          strokeWidth={3}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#502486" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#502486" }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="upcoming"
+                          name="Upcoming Follow-ups"
+                          stroke="#d1669c"
+                          strokeWidth={3}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+
+
+                {/* Upcoming Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Upcoming Follow-ups",
+                    upcomingFollowups,
+                    upcomingLoading,
+                    upcomingPage,
+                    upcomingTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= upcomingTotalPages) fetchUpcomingFollowups(p);
+                    },
+                    "Follow up Date",
+                  )}
+                </div>
+
+                {/* Visit Leads Table */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Scheduled Visits",
+                    visitLeads,
+                    visitLeadsLoading,
+                    visitPage,
+                    visitTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= visitTotalPages) setVisitPage(p);
+                    },
+                    "Visit Date",
+                    "visitDate",
+                    true
+                  )}
+                </div>
+
+                {/* Overdue Follow-ups */}
+                <div className="h-full min-h-[450px]">
+                  {renderFollowupTable(
+                    "Overdue Follow-ups",
+                    dueFollowups,
+                    dueLoading,
+                    duePage,
+                    dueTotalPages,
+                    (p) => {
+                      if (p >= 1 && p <= dueTotalPages) fetchDueFollowups(p);
+                    },
+                    "Due Date",
+                  )}
+                </div>
+
+                {/* Lead Quotations */}
+                <div className="h-full min-h-[450px]">
+                  {renderQuotationTable()}
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 tracking-tight">Live Stock Sheet</h3>
+                {/* <p className="text-sm text-gray-500 mt-1">Real-time inventory levels grouped by category</p> */}
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Search product..."
+                    value={stockSearch}
+                    onChange={(e) => setStockSearch(e.target.value)}
+                    className="w-[240px] rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-700 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#502486] focus:border-[#502486]"
+                  />
+                  {stockSearch && (
+                    <button
+                      onClick={() => setStockSearch("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-semibold"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <button
+                  onClick={fetchStockData}
+                  disabled={isStockLoading}
+                  className="flex items-center gap-2 rounded-xl bg-[#502486] hover:bg-[#3e1b69] text-white font-semibold text-sm px-4 py-2 shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw className={`h-4 w-4 ${isStockLoading ? "animate-spin" : ""}`} />
+                  Refresh
+                </button>
+                <button
+                  onClick={exportLiveStock}
+                  disabled={isStockLoading}
+                  className="flex items-center gap-2 rounded-xl border border-[#502486] text-[#502486] hover:bg-[#502486]/10 font-semibold text-sm px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" />
+                  Export
+                </button>
+              </div>
+            </div>
+
+            {isStockLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <div className="relative flex h-14 w-14 items-center justify-center">
+                  <div className="absolute inset-0 rounded-full border-[3px] border-[#502486]/10"></div>
+                  <div className="absolute inset-0 rounded-full border-[3px] border-transparent border-t-[#502486] animate-spin" style={{ animationDuration: '0.8s' }}></div>
+                  <div className="h-2 w-2 rounded-full bg-[#502486] animate-pulse"></div>
+                </div>
+              </div>
+            ) : (
+              <>
+                {Object.keys(groupedStock).length === 0 ? (
+                  <div className="text-center py-16 bg-gray-50/50 rounded-2xl border border-dashed border-gray-200">
+                    <p className="text-gray-500 font-medium">No stock products found</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {Object.entries(groupedStock).map(([catKey, products]: [string, any]) => (
+                      <div
+                        key={catKey}
+                        className="bg-white rounded-2xl border border-[#502486]/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col min-h-[180px]"
+                      >
+                        {/* Category Header */}
+                        <div className="bg-[#502486] py-2 px-4 text-center">
+                          <span className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-wider block truncate" title={catKey}>
+                            {catKey}
+                          </span>
+                        </div>
+
+                        {/* Products List */}
+                        <div className="flex-1 overflow-y-auto">
+                          {products.map((prod: any) => (
+                            <div
+                              key={prod._id}
+                              className="flex hover:bg-[#502486]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white"
+                            >
+                              <div className="flex-1 p-3 text-xs font-bold text-gray-700 uppercase flex items-center">
+                                {prod.name}
+                              </div>
+                              <div
+                                className={`w-16 p-3 text-sm font-bold text-center flex items-center justify-center ${(prod.currentStock || 0) > 0 ? "text-gray-900" : "text-red-500 font-extrabold"
+                                  }`}
+                              >
+                                {prod.currentStock || 0}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
       </div>
 
       {isUpdateLeadDialogOpen && (
