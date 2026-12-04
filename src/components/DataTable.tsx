@@ -294,8 +294,8 @@ export default function DataTable<T extends Record<string, any>>({
       </div>
 
       {/* Table - Modern Design */}
-      <div className={`border-t border-gray-200 overflow-auto ${fullHeight ? 'flex-1 min-h-0' : 'max-h-[calc(100vh-280px)]'}`}>
-        <table className="w-full relative border-collapse">
+      <div className={`border-t border-gray-200 overflow-auto flex flex-col ${fullHeight ? 'flex-1 min-h-0' : 'max-h-[calc(100vh-280px)]'}`}>
+        <table className="w-full relative border-collapse shrink-0">
           <thead className="bg-slate-50 sticky top-0 z-20 shadow-xs border-b border-gray-200">
             <tr>
               {columns.map((column) => (
@@ -314,76 +314,9 @@ export default function DataTable<T extends Record<string, any>>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {loading ? (
-              <tr>
-                <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center">
-                  <div className="flex min-h-[300px] flex-col items-center justify-center">
-                    <div className="relative flex items-center justify-center">
-                      {/* Outer Glow */}
-                      <div className="absolute h-32 w-32 rounded-full bg-[#502486]/10 blur-2xl"></div>
-
-                      {/* Static Circle */}
-                      <div className="absolute h-24 w-24 rounded-full border-2 border-[#502486]/20"></div>
-
-                      {/* Spinning Ring */}
-                      <div
-                        className="absolute h-24 w-24 rounded-full border-[3px] border-transparent border-t-[#502486] border-r-[#502486] animate-spin"
-                        style={{ animationDuration: "1s" }}
-                      ></div>
-
-                      {/* Inner Circle */}
-                      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-xl ring-4 ring-[#502486]/10">
-                        <img
-                          src={smsLogo.src}
-                          alt="Loading"
-                          className="h-10 w-auto object-contain animate-pulse"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Loading Text */}
-                    <div className="mt-8 flex flex-col items-center">
-                      <h3 className="text-base font-semibold tracking-wide text-[#502486]">
-                        Loading Your Data
-                      </h3>
-
-                      <p className="mt-1 text-sm text-gray-500">
-                        Please wait while we fetch the latest information...
-                      </p>
-
-                      {/* Animated Dots */}
-                      <div className="mt-5 flex gap-2">
-                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.3s]"></span>
-                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.15s]"></span>
-                        <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486]"></span>
-                      </div>
-                    </div>
-                  </div>
-                </td>
-              </tr>
-            ) : displayedData.length === 0 ? (
-              <tr>
-                <td colSpan={columns.length + (actions ? 1 : 0)} className="px-3 py-16 text-center">
-                  <div className="flex flex-col items-center justify-center gap-3">
-                    <div className="rounded-full bg-gray-50 p-4">
-                      <FiSearch className="h-8 w-8 text-gray-400" />
-                    </div>
-                    <p className="text-sm font-medium text-gray-600">No records found</p>
-                    <p className="text-xs text-gray-400">Try adjusting your search or filters</p>
-                    {addButton && (
-                      <button
-                        onClick={addButton.onClick}
-                        className="mt-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
-                      >
-                        + Add your first record
-                      </button>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ) : (
-              displayedData.map((row, index) => (
+          {!loading && displayedData.length > 0 && (
+            <tbody className="divide-y divide-gray-200 bg-white">
+              {displayedData.map((row, index) => (
                 <tr
                   key={index}
                   onMouseEnter={() => setHoveredRow(index)}
@@ -476,7 +409,7 @@ export default function DataTable<T extends Record<string, any>>({
                                     className={`group h-8 min-w-[32px] flex items-center justify-center gap-1 rounded-lg bg-gray-100 border border-transparent ${c.base} ${c.hover} ${c.ring} hover:text-white hover:border-transparent px-2.5 transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 active:scale-95`}
                                     title={act.label}
                                   >
-                                    {/* {act.icon && <span className="transition-colors group-hover:text-white">{act.icon}</span>} */}
+                                    {!act.label && act.icon && <span className="transition-colors group-hover:text-white">{act.icon}</span>}
                                     {act.label && <span className="text-xs font-semibold group-hover:text-white">{act.label}</span>}
                                   </button>
                                 );
@@ -488,10 +421,71 @@ export default function DataTable<T extends Record<string, any>>({
                     </td>
                   )}
                 </tr>
-              ))
-            )}
-          </tbody>
+              ))}
+            </tbody>
+          )}
         </table>
+
+        {loading ? (
+          <div className="sticky left-0 flex w-full flex-1 min-h-[300px] flex-col items-center justify-center bg-white px-6 py-12 text-center">
+            <div className="relative flex items-center justify-center">
+              {/* Outer Glow */}
+              <div className="absolute h-32 w-32 rounded-full bg-[#502486]/10 blur-2xl"></div>
+
+              {/* Static Circle */}
+              <div className="absolute h-24 w-24 rounded-full border-2 border-[#502486]/20"></div>
+
+              {/* Spinning Ring */}
+              <div
+                className="absolute h-24 w-24 rounded-full border-[3px] border-transparent border-t-[#502486] border-r-[#502486] animate-spin"
+                style={{ animationDuration: "1s" }}
+              ></div>
+
+              {/* Inner Circle */}
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-xl ring-4 ring-[#502486]/10">
+                <img
+                  src={smsLogo.src}
+                  alt="Loading"
+                  className="h-10 w-auto object-contain animate-pulse"
+                />
+              </div>
+            </div>
+
+            {/* Loading Text */}
+            <div className="mt-8 flex flex-col items-center">
+              <h3 className="text-base font-semibold tracking-wide text-[#502486]">
+                Loading Your Data
+              </h3>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Please wait while we fetch the latest information...
+              </p>
+
+              {/* Animated Dots */}
+              <div className="mt-5 flex gap-2">
+                <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.3s]"></span>
+                <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486] [animation-delay:-0.15s]"></span>
+                <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-[#502486]"></span>
+              </div>
+            </div>
+          </div>
+        ) : displayedData.length === 0 ? (
+          <div className="sticky left-0 flex w-full flex-1 min-h-[280px] flex-col items-center justify-center gap-3 bg-white px-3 py-12 text-center">
+            <div className="rounded-full bg-gray-50 p-4">
+              <FiSearch className="h-8 w-8 text-gray-400" />
+            </div>
+            <p className="text-sm font-medium text-gray-600">No records found</p>
+            <p className="text-xs text-gray-400">Try adjusting your search or filters</p>
+            {addButton && (
+              <button
+                onClick={addButton.onClick}
+                className="mt-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                + Add your first record
+              </button>
+            )}
+          </div>
+        ) : null}
       </div>
 
       {/* Pagination - Modern Design */}

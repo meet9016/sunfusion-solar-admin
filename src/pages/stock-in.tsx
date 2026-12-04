@@ -10,7 +10,7 @@ import { baseUrl, getAuthToken } from '@/config';
 import DeleteDialog from '@/components/DeleteDialog';
 import FormInput from '@/components/ui/Input';
 import FormSelect from '@/components/ui/FormSelect';
-import { PackageOpen, Download } from 'lucide-react';
+import { PackageOpen, Download, Calendar } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchCategories } from '@/redux/slices/categorySlice';
 import { fetchProducts } from '@/redux/slices/productSlice';
@@ -261,35 +261,35 @@ export function StockInContent({ fullHeight = true }: { fullHeight?: boolean } =
   ];
 
   const stockInActions = (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-      <div className="flex items-center gap-2">
-        <label className="text-xs sm:text-sm font-medium text-gray-600 whitespace-nowrap">Filter by Month:</label>
-        <div className="relative">
-          <DatePicker
-            selected={selectedMonth ? new Date(selectedMonth) : null}
-            onChange={(date: Date | null) => {
-              if (date) {
-                const year = date.getFullYear();
-                const month = String(date.getMonth() + 1).padStart(2, '0');
-                setSelectedMonth(`${year}-${month}`);
-              } else {
-                setSelectedMonth('');
-              }
-            }}
-            dateFormat="MMMM yyyy"
-            showMonthYearPicker
-            placeholderText="Select Month"
-            className="pl-3 pr-8 h-10 rounded-md border border-gray-200 bg-white text-sm font-medium text-gray-800 !outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 hover:border-gray-300 transition-all cursor-pointer w-[140px] sm:w-[150px]"
-            isClearable
-          />
-        </div>
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+      <div className="relative w-full sm:w-auto">
+        <Calendar className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-gray-400" />
+        <DatePicker
+          selected={selectedMonth ? new Date(selectedMonth) : null}
+          onChange={(date: Date | null) => {
+            if (date) {
+              const year = date.getFullYear();
+              const month = String(date.getMonth() + 1).padStart(2, '0');
+              setSelectedMonth(`${year}-${month}`);
+            } else {
+              setSelectedMonth('');
+            }
+          }}
+          dateFormat="MMMM yyyy"
+          showMonthYearPicker
+          placeholderText="Filter by Month"
+          wrapperClassName="w-full sm:w-auto"
+          popperClassName="z-50"
+          className="h-10 w-full sm:w-[175px] cursor-pointer rounded-md border border-gray-200 bg-white pl-9 pr-8 text-sm font-medium text-gray-700 placeholder:text-gray-400 !outline-none transition-all hover:border-gray-300 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+          isClearable
+        />
       </div>
       <button
         type="button"
         onClick={exportToExcel}
-        className="flex items-center justify-center gap-2 h-10 px-3.5 rounded-md bg-[#502486] text-white hover:bg-[#3e1b69] transition-colors font-medium text-sm shadow-sm cursor-pointer whitespace-nowrap"
+        className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3.5 text-sm font-medium text-emerald-700 transition-all hover:border-emerald-300 hover:bg-emerald-100 active:scale-95 cursor-pointer whitespace-nowrap"
       >
-        <Download size={16} />
+        <Download className="h-4 w-4" />
         <span className="hidden sm:inline">Export to Excel</span>
         <span className="sm:hidden">Export</span>
       </button>
@@ -300,7 +300,7 @@ export function StockInContent({ fullHeight = true }: { fullHeight?: boolean } =
     <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
         fullHeight={fullHeight}
-        headerActionsLeft={stockInActions}
+        headerActions={stockInActions}
         data={allData}
         columns={columns}
         searchable

@@ -193,7 +193,7 @@ export default function LoginPage() {
                     value={formik.values.email}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="name@sunfusionsolar.com"
+                    placeholder="Enter email"
                     className={`w-full rounded-lg pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 bg-white border transition-all duration-200 outline-none ${formik.touched.email && formik.errors.email
                       ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
                       : 'border-slate-300 focus:border-[#502486] focus:ring-2 focus:ring-[#502486]/15 hover:border-slate-400'
@@ -223,7 +223,7 @@ export default function LoginPage() {
                     value={formik.values.password}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                    placeholder="Enter password"
                     className={`w-full rounded-lg pl-10 pr-11 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 bg-white border transition-all duration-200 outline-none ${formik.touched.password && formik.errors.password
                       ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15'
                       : 'border-slate-300 focus:border-[#502486] focus:ring-2 focus:ring-[#502486]/15 hover:border-slate-400'
