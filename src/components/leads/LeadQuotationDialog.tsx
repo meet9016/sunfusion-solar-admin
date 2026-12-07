@@ -131,38 +131,33 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
         }
         if (qData.rows && qData.rows.length > 0) {
           const numOptions = qData.options?.length || 1;
+          const stripCurrency = (title?: string) =>
+            (title || '')
+              .replace(/\u00E2\u201A\u00B9|\u20B9/g, '')
+              .replace(/\s+/g, ' ')
+              .trim();
+          const normalizeRowTitle = (title?: string) => stripCurrency(title).toLowerCase();
+
           const titleMap: Record<string, string> = {
             'system capacity': 'size kw',
             'no. of panel': 'number of panel',
             'no of panel': 'number of panel',
             'no. of panels': 'number of panel',
             'number of panels': 'number of panel',
-            'subsidy': 'central gov subsidy â‚¹',
-            'subsidy â‚¹': 'central gov subsidy â‚¹',
-            'central subsidy': 'central gov subsidy â‚¹',
-            'central subsidy â‚¹': 'central gov subsidy â‚¹',
-            'central gov subsidy': 'central gov subsidy â‚¹',
-            'central gov subsidy â‚¹': 'central gov subsidy â‚¹',
-            'central govt subsidy': 'central gov subsidy â‚¹',
-            'central govt subsidy â‚¹': 'central gov subsidy â‚¹',
-            'cen.govt subsidy': 'central gov subsidy â‚¹',
-            'cen.govt subsidy â‚¹': 'central gov subsidy â‚¹',
-            'cen govt subsidy': 'central gov subsidy â‚¹',
-            'cen govt subsidy â‚¹': 'central gov subsidy â‚¹',
-            'guj.govt subsidy': 'gujarat gov subsidy â‚¹',
-            'guj.govt subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'guj govt subsidy': 'gujarat gov subsidy â‚¹',
-            'guj govt subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'gujrat gov subsidy': 'gujarat gov subsidy â‚¹',
-            'gujrat gov subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'gujarat gov subsidy': 'gujarat gov subsidy â‚¹',
-            'gujarat gov subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'gujrat subsidy': 'gujarat gov subsidy â‚¹',
-            'gujrat subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'gujarat subsidy': 'gujarat gov subsidy â‚¹',
-            'gujarat subsidy â‚¹': 'gujarat gov subsidy â‚¹',
-            'effective price': 'net payable â‚¹',
-            'customer payable amount': 'gross â‚¹',
+            'subsidy': 'central gov subsidy',
+            'central subsidy': 'central gov subsidy',
+            'central gov subsidy': 'central gov subsidy',
+            'central govt subsidy': 'central gov subsidy',
+            'cen.govt subsidy': 'central gov subsidy',
+            'cen govt subsidy': 'central gov subsidy',
+            'guj.govt subsidy': 'gujarat gov subsidy',
+            'guj govt subsidy': 'gujarat gov subsidy',
+            'gujrat gov subsidy': 'gujarat gov subsidy',
+            'gujarat gov subsidy': 'gujarat gov subsidy',
+            'gujrat subsidy': 'gujarat gov subsidy',
+            'gujarat subsidy': 'gujarat gov subsidy',
+            'effective price': 'net payable',
+            'customer payable amount': 'gross',
           };
 
           const legacyRows = [
@@ -172,38 +167,32 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
             'meter charges registration',
             'customer payable amount',
             'subsidy',
-            'subsidy â‚¹',
             'effective price',
             'central subsidy',
-            'central subsidy â‚¹',
             'central gov subsidy',
-            'central gov subsidy â‚¹',
             'central govt subsidy',
-            'central govt subsidy â‚¹',
             'cen.govt subsidy',
-            'cen.govt subsidy â‚¹',
             'cen govt subsidy',
-            'cen govt subsidy â‚¹',
             'guj.govt subsidy',
-            'guj.govt subsidy â‚¹',
             'guj govt subsidy',
-            'guj govt subsidy â‚¹',
             'gujrat gov subsidy',
-            'gujrat gov subsidy â‚¹',
             'gujarat gov subsidy',
-            'gujarat gov subsidy â‚¹',
             'gujrat subsidy',
-            'gujrat subsidy â‚¹',
-            'gujarat subsidy',
-            'gujarat subsidy â‚¹'
+            'gujarat subsidy'
           ];
 
           const newRows = DEFAULT_ROWS.map(defRow => {
-            const defTitleLower = defRow.title.toLowerCase().trim();
-            const oldRow = qData.rows.find((r: any) => {
-              const t = (r?.title || '').toLowerCase().trim();
+            const defTitleLower = normalizeRowTitle(defRow.title);
+            const matchingRows = qData.rows.filter((r: { title?: string; values?: string[] }) => {
+              const t = normalizeRowTitle(r?.title);
               return t === defTitleLower || titleMap[t] === defTitleLower;
             });
+            const oldRow =
+              matchingRows.find(
+                (r: { title?: string; values?: string[] }) =>
+                  Array.isArray(r?.values) &&
+                  r.values.some((v) => String(v ?? '').trim() !== '')
+              ) || matchingRows[0];
 
             const values = Array(numOptions).fill('');
             if (oldRow && Array.isArray(oldRow.values)) {
@@ -216,8 +205,8 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
           });
 
           qData.rows.forEach((r: any) => {
-            const rTitle = r.title.toLowerCase().trim();
-            const inDefault = DEFAULT_ROWS.some(dr => dr.title.toLowerCase().trim() === rTitle);
+            const rTitle = normalizeRowTitle(r?.title);
+            const inDefault = DEFAULT_ROWS.some(dr => normalizeRowTitle(dr.title) === rTitle);
             const inLegacy = legacyRows.includes(rTitle);
 
             if (!inDefault && !inLegacy) {
@@ -227,7 +216,7 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
                   values[i] = r.values[i];
                 }
               }
-              newRows.push({ title: r.title, values });
+              newRows.push({ title: stripCurrency(r.title), values });
             }
           });
 
@@ -388,7 +377,7 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
 
     const grossIdx = newRows.findIndex(r => {
       const t = r.title.trim().toUpperCase();
-      return t === 'GROSS' || t === 'GROSS \u20B9' || t === 'GROSS â‚¹';
+      return t === 'GROSS' || t === 'GROSS \u20B9';
     });
     const subsidyIdx = newRows.findIndex(r => {
       const t = r.title.trim().toUpperCase();
@@ -400,7 +389,7 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
     });
     const netIdx = newRows.findIndex(r => {
       const t = r.title.trim().toUpperCase();
-      return t === 'NET PAYABLE' || t === 'NET PAYABLE \u20B9' || t === 'NET PAYABLE â‚¹';
+      return t === 'NET PAYABLE' || t === 'NET PAYABLE \u20B9';
     });
 
     const isPricingRowChanged =
