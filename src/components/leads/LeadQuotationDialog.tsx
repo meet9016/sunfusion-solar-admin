@@ -20,8 +20,9 @@ interface Props {
 }
 
 const DEFAULT_ROWS = [
-  { title: 'Size kW', values: [''] },
   { title: 'Module W', values: [''] },
+  { title: 'Number Of Panel', values: [''] },
+  { title: 'Size kW', values: [''] },
   { title: 'Solar module product', values: [''] },
   { title: 'Inverter product', values: [''] },
   { title: 'Structure product', values: [''] },
@@ -31,13 +32,13 @@ const DEFAULT_ROWS = [
   { title: 'DC Cable', values: [''] },
   { title: 'Earthing Cable', values: [''] },
   { title: 'LA Cable', values: [''] },
-  { title: 'Gross â‚¹', values: [''] },
-  { title: 'Central Gov Subsidy â‚¹', values: [''] },
-  { title: 'Gujarat Gov Subsidy â‚¹', values: [''] },
-  { title: 'Net Payable â‚¹', values: [''] },
-  { title: 'Electricity â‚¹/unit', values: [''] },
-  { title: 'GEDA Registration â‚¹', values: [''] },
-  { title: 'Meter Charge â‚¹', values: [''] },
+  { title: 'Gross ', values: [''] },
+  { title: 'Central Gov Subsidy', values: [''] },
+  { title: 'Gujarat Gov Subsidy ', values: [''] },
+  { title: 'Net Payable', values: [''] },
+  { title: 'Electricity /unit', values: [''] },
+  { title: 'GEDA Registration ', values: [''] },
+  { title: 'Meter Charge ', values: [''] },
 ];
 
 const DROPDOWN_FIELDS = [
@@ -132,6 +133,10 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
           const numOptions = qData.options?.length || 1;
           const titleMap: Record<string, string> = {
             'system capacity': 'size kw',
+            'no. of panel': 'number of panel',
+            'no of panel': 'number of panel',
+            'no. of panels': 'number of panel',
+            'number of panels': 'number of panel',
             'subsidy': 'central gov subsidy â‚¹',
             'subsidy â‚¹': 'central gov subsidy â‚¹',
             'central subsidy': 'central gov subsidy â‚¹',
@@ -330,12 +335,61 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
     setRows(newRows);
   };
 
+  const parseAmount = (value?: string) => {
+    if (!value) return 0;
+    const cleaned = value.replace(/,/g, '').trim();
+    const parsed = parseFloat(cleaned);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
   const handleRowValueChange = (rowIndex: number, colIndex: number, val: string) => {
     const newRows = [...rows];
     newRows[rowIndex] = { ...newRows[rowIndex], values: [...newRows[rowIndex].values] };
     newRows[rowIndex].values[colIndex] = val;
 
-    const grossIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'GROSS â‚¹');
+    const sizeKwIdx = newRows.findIndex(r => {
+      const t = r.title.trim().toUpperCase();
+      return t === 'SIZE KW' || t === 'SYSTEM CAPACITY';
+    });
+    const panelCountIdx = newRows.findIndex(r => {
+      const t = r.title.trim().toUpperCase();
+      return (
+        t === 'NUMBER OF PANEL' ||
+        t === 'NUMBER OF PANELS' ||
+        t === 'NO. OF PANEL' ||
+        t === 'NO OF PANEL' ||
+        t === 'NO. OF PANELS'
+      );
+    });
+    const moduleWIdx = newRows.findIndex(r => {
+      const t = r.title.trim().toUpperCase();
+      return t === 'MODULE W' || t === 'WP';
+    });
+
+    const isSizeCalculationRowChanged =
+      (panelCountIdx !== -1 && rowIndex === panelCountIdx) ||
+      (moduleWIdx !== -1 && rowIndex === moduleWIdx);
+
+    if (sizeKwIdx !== -1 && panelCountIdx !== -1 && moduleWIdx !== -1 && isSizeCalculationRowChanged) {
+      const rawPanels = String(newRows[panelCountIdx].values[colIndex] ?? '').trim();
+      const rawModuleW = String(newRows[moduleWIdx].values[colIndex] ?? '').trim();
+
+      newRows[sizeKwIdx] = { ...newRows[sizeKwIdx], values: [...newRows[sizeKwIdx].values] };
+
+      if (!rawPanels || !rawModuleW) {
+        newRows[sizeKwIdx].values[colIndex] = '';
+      } else {
+        const panelsVal = parseAmount(rawPanels);
+        const moduleWVal = parseAmount(rawModuleW);
+        const sizeKwVal = Math.round(((panelsVal * moduleWVal) / 1000) * 1000) / 1000;
+        newRows[sizeKwIdx].values[colIndex] = sizeKwVal.toString();
+      }
+    }
+
+    const grossIdx = newRows.findIndex(r => {
+      const t = r.title.trim().toUpperCase();
+      return t === 'GROSS' || t === 'GROSS \u20B9' || t === 'GROSS â‚¹';
+    });
     const subsidyIdx = newRows.findIndex(r => {
       const t = r.title.trim().toUpperCase();
       return (t.includes('SUBSIDY') || t.includes('CENTRAL') || t.includes('CEN.')) && !t.includes('GUJ') && !t.includes('NET') && !t.includes('LESS');
@@ -344,27 +398,45 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
       const t = r.title.trim().toUpperCase();
       return t.includes('GUJ') && t.includes('SUBSIDY');
     });
-    const netIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'NET PAYABLE â‚¹');
+    const netIdx = newRows.findIndex(r => {
+      const t = r.title.trim().toUpperCase();
+      return t === 'NET PAYABLE' || t === 'NET PAYABLE \u20B9' || t === 'NET PAYABLE â‚¹';
+    });
 
-    if (grossIdx !== -1 && netIdx !== -1) {
-      const grossVal = parseFloat(newRows[grossIdx].values[colIndex]) || 0;
-      let subsidyVal = subsidyIdx !== -1 ? (parseFloat(newRows[subsidyIdx].values[colIndex]) || 0) : 0;
-      let gujaratSubsidyVal = gujaratSubsidyIdx !== -1 ? (parseFloat(newRows[gujaratSubsidyIdx].values[colIndex]) || 0) : 0;
+    const isPricingRowChanged =
+      rowIndex === grossIdx ||
+      (subsidyIdx !== -1 && rowIndex === subsidyIdx) ||
+      (gujaratSubsidyIdx !== -1 && rowIndex === gujaratSubsidyIdx);
 
-      if (grossVal > 0 && (subsidyVal + gujaratSubsidyVal) > grossVal) {
-        if (rowIndex === subsidyIdx) {
-          subsidyVal = Math.max(0, grossVal - gujaratSubsidyVal);
-          toast.warning('Total Subsidy cannot be greater than Gross');
-          newRows[subsidyIdx].values[colIndex] = subsidyVal.toString();
-        } else if (gujaratSubsidyIdx !== -1 && rowIndex === gujaratSubsidyIdx) {
-          gujaratSubsidyVal = Math.max(0, grossVal - subsidyVal);
-          toast.warning('Total Subsidy cannot be greater than Gross');
-          newRows[gujaratSubsidyIdx].values[colIndex] = gujaratSubsidyVal.toString();
+    if (grossIdx !== -1 && netIdx !== -1 && isPricingRowChanged) {
+      const rawGross = String(newRows[grossIdx].values[colIndex] ?? '').trim();
+      const rawSubsidy = subsidyIdx !== -1 ? String(newRows[subsidyIdx].values[colIndex] ?? '').trim() : '';
+      const rawGujaratSubsidy = gujaratSubsidyIdx !== -1 ? String(newRows[gujaratSubsidyIdx].values[colIndex] ?? '').trim() : '';
+
+      newRows[netIdx] = { ...newRows[netIdx], values: [...newRows[netIdx].values] };
+
+      if (!rawGross && !rawSubsidy && !rawGujaratSubsidy) {
+        newRows[netIdx].values[colIndex] = '';
+      } else {
+        const grossVal = parseAmount(rawGross);
+        let subsidyVal = parseAmount(rawSubsidy);
+        let gujaratSubsidyVal = parseAmount(rawGujaratSubsidy);
+
+        if (grossVal > 0 && (subsidyVal + gujaratSubsidyVal) > grossVal) {
+          if (rowIndex === subsidyIdx) {
+            subsidyVal = Math.max(0, grossVal - gujaratSubsidyVal);
+            toast.warning('Total Subsidy cannot be greater than Gross');
+            newRows[subsidyIdx].values[colIndex] = subsidyVal.toString();
+          } else if (gujaratSubsidyIdx !== -1 && rowIndex === gujaratSubsidyIdx) {
+            gujaratSubsidyVal = Math.max(0, grossVal - subsidyVal);
+            toast.warning('Total Subsidy cannot be greater than Gross');
+            newRows[gujaratSubsidyIdx].values[colIndex] = gujaratSubsidyVal.toString();
+          }
         }
-      }
 
-      const netVal = Math.max(0, grossVal - subsidyVal - gujaratSubsidyVal);
-      newRows[netIdx].values[colIndex] = netVal.toString();
+        const netVal = Math.round(Math.max(0, grossVal - subsidyVal - gujaratSubsidyVal) * 100) / 100;
+        newRows[netIdx].values[colIndex] = netVal.toString();
+      }
     }
 
     // Keep old behavior just in case they revert row titles
@@ -373,10 +445,11 @@ export default function LeadQuotationDialog({ isOpen, onClose, lead, onRefresh, 
     const effectivePriceIdx = newRows.findIndex(r => r.title.trim().toUpperCase() === 'EFFECTIVE PRICE');
 
     if (effectivePriceIdx !== -1 && customerPayableIdx !== -1 && oldSubsidyIdx !== -1) {
-      const payableVal = parseFloat(newRows[customerPayableIdx].values[colIndex]) || 0;
-      const subVal = parseFloat(newRows[oldSubsidyIdx].values[colIndex]) || 0;
-      const gujSubVal = gujaratSubsidyIdx !== -1 ? (parseFloat(newRows[gujaratSubsidyIdx].values[colIndex]) || 0) : 0;
-      newRows[effectivePriceIdx].values[colIndex] = Math.max(0, payableVal - subVal - gujSubVal).toString();
+      const payableVal = parseAmount(newRows[customerPayableIdx].values[colIndex]);
+      const subVal = parseAmount(newRows[oldSubsidyIdx].values[colIndex]);
+      const gujSubVal = gujaratSubsidyIdx !== -1 ? parseAmount(newRows[gujaratSubsidyIdx].values[colIndex]) : 0;
+      newRows[effectivePriceIdx] = { ...newRows[effectivePriceIdx], values: [...newRows[effectivePriceIdx].values] };
+      newRows[effectivePriceIdx].values[colIndex] = (Math.round(Math.max(0, payableVal - subVal - gujSubVal) * 100) / 100).toString();
     }
 
     setRows(newRows);
