@@ -4,7 +4,7 @@
 
 import { useRouter } from 'next/router';
 import { useEffect, useState, useMemo } from 'react';
-import { ListCollapse, Plus, Filter, Kanban, Search, Download, Upload } from 'lucide-react';
+import { ListCollapse, Plus, Filter, Kanban, Search, Download, Upload, X } from 'lucide-react';
 import axios from 'axios';
 import { baseUrl, getAuthToken } from '@/config';
 
@@ -449,12 +449,34 @@ export default function LeadsPage() {
       {/* ── Page Header & Unified Toolbar (Kanban View) ────────────────── */}
       {viewMode === 'kanban' && (
         <div className="rounded-md border border-gray-200 bg-white px-4 md:px-6 py-4 transition-all duration-300">
-          <div className="flex flex-col md:flex-row md:items-center gap-4">
-            <div className="flex items-center justify-between">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+            <div className="flex items-center justify-between gap-4">
               <h1 className="text-xl md:text-2xl font-bold text-gray-900">Leads</h1>
             </div>
 
-            <div className="md:ml-auto">
+            {/* Search by Name or Mobile Number */}
+            <div className="relative w-full sm:w-80 lg:w-96 lg:ml-4">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name or mobile number..."
+                className="w-full h-10 rounded-lg border border-gray-200 bg-gray-50/70 pl-9 pr-9 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:border-[#502486] focus:ring-2 focus:ring-[#502486]/15 outline-none transition-all"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch('')}
+                  title="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700 transition-colors cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="lg:ml-auto">
               {renderToolbarButtons(false)}
             </div>
           </div>

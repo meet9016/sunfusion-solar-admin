@@ -811,7 +811,7 @@ export default function LeadsKanbanView({
                     ) : group.leads.length === 0 ? (
                       <div className="flex h-36 flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 p-4 text-center">
                         <p className="text-xs font-medium text-slate-400">
-                          No leads in this stage
+                          {filters.search ? 'No matching leads in this stage' : 'No leads in this stage'}
                         </p>
                       </div>
                     ) : (
