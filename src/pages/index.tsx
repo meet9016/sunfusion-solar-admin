@@ -295,6 +295,7 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<'overview' | 'stock'>('overview');
   const [stockProducts, setStockProducts] = useState<any[]>([]);
   const [stockSearch, setStockSearch] = useState("");
+  const [stockCity, setStockCity] = useState<'all' | 'Surat' | 'Vyara'>('all');
   const [isStockLoading, setIsStockLoading] = useState(false);
   const [user, setUser] = useState<any>(null);
   const isTelecaller =
@@ -613,7 +614,11 @@ export default function Dashboard() {
       const headers = { Authorization: `Bearer ${token}` };
       const res = await axios.get(baseUrl.product, {
         headers,
-        params: { limit: 1000 }
+        params: {
+          limit: 1000,
+          includeStats: 'true',
+          ...(stockCity !== 'all' ? { city: stockCity } : {}),
+        }
       });
       if (res.data?.data) {
         setStockProducts(res.data.data);
@@ -635,13 +640,16 @@ export default function Dashboard() {
     try {
       const response = await axios.get(`${baseUrl.product}/export`, {
         headers: { Authorization: `Bearer ${token}` },
-        params: { search: stockSearch || undefined },
+        params: {
+          search: stockSearch || undefined,
+          city: stockCity !== 'all' ? stockCity : undefined,
+        },
         responseType: "blob",
       });
       const url = window.URL.createObjectURL(response.data);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `live_stock_sheet_${Date.now()}.xlsx`;
+      link.download = `live_stock_sheet_${stockCity === 'all' ? 'All' : stockCity}_${Date.now()}.xlsx`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -656,7 +664,7 @@ export default function Dashboard() {
     if (activeTab === 'stock' && token) {
       fetchStockData();
     }
-  }, [activeTab, token]);
+  }, [activeTab, token, stockCity]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -2244,7 +2252,23 @@ export default function Dashboard() {
                 {/* <p className="text-sm text-gray-500 mt-1">Real-time inventory levels grouped by category</p> */}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center bg-gray-100 p-1 rounded-xl">
+                  {(['all', 'Surat', 'Vyara'] as const).map((cityOpt) => (
+                    <button
+                      key={cityOpt}
+                      type="button"
+                      onClick={() => setStockCity(cityOpt)}
+                      className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                        stockCity === cityOpt
+                          ? 'bg-[#502486] text-white shadow-sm'
+                          : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      {cityOpt === 'all' ? 'All' : cityOpt}
+                    </button>
+                  ))}
+                </div>
                 <div className="relative">
                   <input
                     type="text"
@@ -2309,24 +2333,42 @@ export default function Dashboard() {
                           </span>
                         </div>
 
+                        {/* Column Sub-header */}
+                        <div className="flex items-center bg-[#502486]/5 border-b border-[#502486]/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                          <div className="flex-1 min-w-0">Product</div>
+                          <div className="w-11 text-center text-emerald-700">In</div>
+                          <div className="w-11 text-center text-orange-600">Out</div>
+                          <div className="w-12 text-center text-[#502486]">Stock</div>
+                        </div>
+
                         {/* Products List */}
                         <div className="flex-1 overflow-y-auto">
-                          {products.map((prod: any) => (
-                            <div
-                              key={prod._id}
-                              className="flex hover:bg-[#502486]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white"
-                            >
-                              <div className="flex-1 p-3 text-xs font-bold text-gray-700 uppercase flex items-center">
-                                {prod.name}
-                              </div>
+                          {products.map((prod: any) => {
+                            const inQty = prod.stockInQty ?? 0;
+                            const outQty = prod.stockOutQty ?? 0;
+                            const displayStock = stockCity === 'all' ? (prod.currentStock || 0) : (prod.cityStock ?? 0);
+                            return (
                               <div
-                                className={`w-16 p-3 text-sm font-bold text-center flex items-center justify-center ${(prod.currentStock || 0) > 0 ? "text-gray-900" : "text-red-500 font-extrabold"
-                                  }`}
+                                key={prod._id}
+                                className="flex items-center hover:bg-[#502486]/10 transition-colors border-b border-gray-100 odd:bg-gray-50/50 even:bg-white px-3 py-2.5 gap-1"
                               >
-                                {prod.currentStock || 0}
+                                <div className="flex-1 min-w-0 text-xs font-bold text-gray-700 uppercase pr-1 break-words">
+                                  {prod.name}
+                                </div>
+                                <div className="w-11 text-xs font-bold text-center text-emerald-700 shrink-0">
+                                  {inQty}
+                                </div>
+                                <div className="w-11 text-xs font-bold text-center text-orange-600 shrink-0">
+                                  {outQty}
+                                </div>
+                                <div
+                                  className={`w-12 text-sm font-bold text-center shrink-0 ${displayStock > 0 ? "text-gray-900" : "text-red-500 font-extrabold"}`}
+                                >
+                                  {displayStock}
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     ))}

@@ -40,6 +40,7 @@ type TransactionType = {
   quantity: number;
   clientName?: string;
   note: string;
+  city?: string;
   createdAt: string;
 };
 
@@ -51,6 +52,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
   const [totalRecords, setTotalRecords] = useState(0);
   const [search, setSearch] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
+  const [selectedCity, setSelectedCity] = useState<'all' | 'Surat' | 'Vyara'>('all');
   const [isLoading, setIsLoading] = useState(true);
   const debouncedSearch = useDebounce(search, 600);
   const [currentPage, setCurrentPage] = useState(1);
@@ -81,7 +83,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
   }, [products]);
 
   const formik = useFormik({
-    initialValues: { _id: '', categoryId: '', productId: '', quantity: '' as any, note: '' },
+    initialValues: { _id: '', categoryId: '', productId: '', quantity: '' as any, note: '', city: '' },
     validationSchema: Yup.object({
       categoryId: Yup.string().required('Category is required'),
       productId: Yup.string().required('Product is required'),
@@ -134,6 +136,9 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
         const to = new Date(Number(year), Number(month), 0, 23, 59, 59, 999).toISOString();
         url += `&from=${from}&to=${to}`;
       }
+      if (selectedCity !== 'all') {
+        url += `&city=${encodeURIComponent(selectedCity)}`;
+      }
       const res = await axios.get(url, { headers });
       const data = (res.data?.data as any[]) ?? [];
       
@@ -146,6 +151,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
         type: i.type,
         quantity: i.quantity || 0,
         note: i.note || '-',
+        city: i.city || '-',
         createdAt: i.createdAt ? new Date(i.createdAt).toLocaleString('en-IN', {
           day: '2-digit', month: '2-digit', year: 'numeric',
           hour: '2-digit', minute: '2-digit', hour12: true
@@ -156,7 +162,8 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
       if (debouncedSearch) {
         filteredItems = items.filter(item => 
           item.productName.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-          item.categoryName.toLowerCase().includes(debouncedSearch.toLowerCase())
+          item.categoryName.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
+          (item.city || '').toLowerCase().includes(debouncedSearch.toLowerCase())
         );
       }
       setAllData(filteredItems);
@@ -173,7 +180,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
 
   useEffect(() => {
     fetchData();
-  }, [debouncedSearch, currentPage, pageSize, selectedMonth]);
+  }, [debouncedSearch, currentPage, pageSize, selectedMonth, selectedCity]);
 
   const saveTransaction = async (values: any) => {
     setIsSubmitting(true);
@@ -189,7 +196,8 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
       productId: values.productId, 
       type: 'OUT', 
       quantity: Number(values.quantity), 
-      note: values.note 
+      note: values.note,
+      city: values.city || ''
     };
 
     try {
@@ -241,6 +249,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
         params.to = new Date(Number(year), Number(month), 0, 23, 59, 59, 999).toISOString();
       }
       if (debouncedSearch) params.search = debouncedSearch;
+      if (selectedCity !== 'all') params.city = selectedCity;
 
       const response = await axios.get(`${baseUrl.stock}/export`, {
         headers,
@@ -250,7 +259,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
       const url = window.URL.createObjectURL(response.data);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Stock_Out_${selectedMonth || 'All'}.xlsx`;
+      link.download = `Stock_Out_${selectedCity === 'all' ? 'All' : selectedCity}_${selectedMonth || 'All'}.xlsx`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -264,6 +273,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
   const columns: Column<TransactionType>[] = [
     { key: 'categoryName', label: 'CATEGORY' },
     { key: 'productName', label: 'PRODUCT NAME' },
+    { key: 'city', label: 'CITY', render: (val: any) => val || '-' },
     { key: 'quantity', label: 'QUANTITY' },
     { 
       key: 'note', 
@@ -276,6 +286,28 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
     },
     { key: 'createdAt', label: 'DATE & TIME' },
   ];
+
+  const cityFilterTabs = (
+    <div className="flex items-center bg-gray-100 p-1 rounded-md h-10">
+      {(['all', 'Surat', 'Vyara'] as const).map((cityOpt) => (
+        <button
+          key={cityOpt}
+          type="button"
+          onClick={() => {
+            setSelectedCity(cityOpt);
+            setCurrentPage(1);
+          }}
+          className={`px-3 py-1.5 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${
+            selectedCity === cityOpt
+              ? 'bg-secondary text-white shadow-sm'
+              : 'text-gray-600 hover:text-gray-900'
+          }`}
+        >
+          {cityOpt === 'all' ? 'All' : cityOpt}
+        </button>
+      ))}
+    </div>
+  );
 
   const stockOutActions = (
     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
@@ -317,6 +349,7 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
     <div className={`${fullHeight ? 'h-[calc(100vh-112px)] md:h-[calc(100vh-128px)] flex flex-col' : 'space-y-6'} animate-in fade-in slide-in-from-bottom-4 duration-500`}>
       <DataTable
         fullHeight={fullHeight}
+        headerActionsLeft={cityFilterTabs}
         headerActions={stockOutActions}
         data={allData}
         columns={columns}
@@ -337,13 +370,20 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
             productId: row.productId,
             quantity: row.quantity,
             note: row.note === '-' ? '' : row.note,
+            city: row.city && row.city !== '-' ? row.city : '',
           });
           setIsDialogOpen(true);
         } : undefined}
         onDelete={canDeleteStock ? handleDeleteClick : undefined}
         addButton={canCreate ? {
           label: 'Add Stock Out',
-          onClick: () => { formik.resetForm(); setIsDialogOpen(true); },
+          onClick: () => {
+            formik.resetForm();
+            if (selectedCity !== 'all') {
+              formik.setFieldValue('city', selectedCity);
+            }
+            setIsDialogOpen(true);
+          },
         } : undefined}
       />
 
@@ -448,6 +488,19 @@ export function StockOutContent({ fullHeight = true }: { fullHeight?: boolean } 
             onBlur={formik.handleBlur}
             error={formik.touched.quantity && formik.errors.quantity ? String(formik.errors.quantity) : undefined}
             placeholder="Enter quantity to remove"
+          />
+
+          <FormSelect
+            label="City"
+            name="city"
+            value={formik.values.city}
+            onChange={(e) => { formik.setFieldValue('city', e); }}
+            onBlur={() => formik.setFieldTouched('city', true)}
+            options={[
+              { value: 'Surat', label: 'Surat' },
+              { value: 'Vyara', label: 'Vyara' }
+            ]}
+            placeholder="Select City"
           />
 
           <FormInput

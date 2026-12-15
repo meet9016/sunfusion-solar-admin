@@ -370,7 +370,7 @@ export default function SalesExecutiveForm({
             onChange={(e) => { formik.setFieldValue('department', e); formik.setFieldTouched('department', true, false); }}
             onBlur={formik.handleBlur}
             options={department?.map((d: any) => ({ value: d._id, label: d.roleName || d.name })) || []}
-            placeholder="â€” Select Department â€”"
+            placeholder="Select Department"
             error={formik.touched.department && formik.errors.department ? formik.errors.department : undefined}
           />
           <FormMultiSelect
@@ -380,7 +380,7 @@ export default function SalesExecutiveForm({
             onChange={(val) => { formik.setFieldValue('city', val); formik.setFieldTouched('city', true, false); }}
             onBlur={formik.handleBlur}
             options={cities.map((c: any) => ({ value: c._id, label: c.cityName }))}
-            placeholder="â€” Select Cities â€”"
+            placeholder="Select Cities"
             error={formik.touched.city && formik.errors.city ? formik.errors.city as string : undefined}
             required
           />
@@ -394,7 +394,7 @@ export default function SalesExecutiveForm({
               { value: 'active', label: 'Active' },
               { value: 'inactive', label: 'Inactive' },
             ]}
-            placeholder="â€” Select Status â€”"
+            placeholder="Select Status"
             error={formik.touched.status && formik.errors.status ? formik.errors.status : undefined}
           />
         </div>
