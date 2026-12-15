@@ -676,15 +676,15 @@ export default function Dashboard() {
   // Color palette for statuses (shades of #502486)
   const statusColorPalette = [
     "#502486", // base
-    "#bd5087", // lighter
-    "#d1669c", // even lighter
-    "#e37db1", // very light
-    "#f395c7", // soft pink
+    "#7e3af2", // vibrant purple
+    "#a855f7", // medium-light purple
     "#3e1b69", // darker
-    "#751846", // even darker
-    "#5d0632", // very dark
-    "#ffacdc", // extremely light pink
-    "#460020", // extremely dark burgundy
+    "#9333ea", // vivid mid-purple
+    "#c084fc", // soft light purple
+    "#2d124d", // very dark
+    "#6b3fa0", // muted royal purple
+    "#8b5cf6", // violet
+    "#170a38", // extremely dark purple
   ];
 
   const summaryCards: SummaryCard[] = summary?.counts
@@ -990,21 +990,82 @@ export default function Dashboard() {
     if (!quotations.length) return null;
     const lastQ = quotations[quotations.length - 1];
 
-    let payableAmount = "-";
+    const normalizeRowTitle = (title?: string) =>
+      (title || "")
+        .replace(/\u00E2\u201A\u00B9|\u20B9/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
+    const parseNumericAmount = (raw: unknown): number | null => {
+      if (raw === null || raw === undefined) return null;
+      const cleaned = String(raw)
+        .replace(/\u00E2\u201A\u00B9|\u20B9|\u00E2|,/g, "")
+        .trim();
+      if (!cleaned) return null;
+      const num = Number(cleaned);
+      return Number.isFinite(num) && num > 0 ? num : null;
+    };
+
+    const getRowAmount = (row: any): number | null => {
+      if (!row || !Array.isArray(row.values)) return null;
+      for (const val of row.values) {
+        const parsed = parseNumericAmount(val);
+        if (parsed !== null) return parsed;
+      }
+      return null;
+    };
+
+    let amountNum: number | null = null;
+
     if (Array.isArray(lastQ?.rows)) {
-      const row = lastQ.rows.find((r: any) => {
-        const t = (r?.title || "").toLowerCase();
-        return t.includes("payable") || t.includes("effective") || t.includes("gross") || t.includes("total");
+      const netPayableRow = lastQ.rows.find((r: any) => {
+        const t = normalizeRowTitle(r?.title);
+        return (
+          t === "net payable" ||
+          t === "effective price" ||
+          t.includes("net payable") ||
+          t.includes("effective price") ||
+          t.includes("effective")
+        );
       });
-      if (row && Array.isArray(row.values) && row.values[0]) {
-        payableAmount = `â‚¹${Number(row.values[0]).toLocaleString("en-IN") || row.values[0]}`;
+      amountNum = getRowAmount(netPayableRow);
+
+      if (amountNum === null) {
+        amountNum = parseNumericAmount(lastQ?.effectivePrice);
+      }
+
+      if (amountNum === null) {
+        const grossRow = lastQ.rows.find((r: any) => {
+          const t = normalizeRowTitle(r?.title);
+          return (
+            t === "gross" ||
+            t === "customer payable amount" ||
+            t.includes("customer payable") ||
+            t.includes("gross") ||
+            t.includes("payable")
+          );
+        });
+        const grossVal = getRowAmount(grossRow);
+        if (grossVal !== null) {
+          const subsidyTotal = lastQ.rows.reduce((sum: number, r: any) => {
+            const t = normalizeRowTitle(r?.title);
+            if (t.includes("subsidy")) {
+              return sum + (getRowAmount(r) || 0);
+            }
+            return sum;
+          }, 0);
+          const computedNet = Math.round(Math.max(0, grossVal - subsidyTotal) * 100) / 100;
+          amountNum = computedNet > 0 ? computedNet : null;
+        }
       }
     }
-    if (payableAmount === "-" && lastQ?.customerPayableAmount) {
-      payableAmount = `â‚¹${Number(lastQ.customerPayableAmount).toLocaleString("en-IN")}`;
-    } else if (payableAmount === "-" && lastQ?.effectivePrice) {
-      payableAmount = `â‚¹${Number(lastQ.effectivePrice).toLocaleString("en-IN")}`;
+
+    if (amountNum === null) {
+      amountNum = parseNumericAmount(lastQ?.effectivePrice) ?? parseNumericAmount(lastQ?.customerPayableAmount);
     }
+
+    const payableAmount = amountNum !== null ? amountNum.toLocaleString("en-IN") : "-";
 
     const dateStr = lastQ?.createdAt || lastQ?.date;
     const formattedDate = dateStr ? moment(dateStr).format("DD-MM-YYYY") : "-";
@@ -1066,6 +1127,8 @@ export default function Dashboard() {
               <tbody className="divide-y divide-gray-50 bg-white">
                 {quotationLeads.map((lead, index) => {
                   const qDetails = getQuotationDetails(lead);
+                  console.log(qDetails, 'qDetails');
+
                   return (
                     <tr
                       key={lead._id || lead.id || index}
@@ -1363,9 +1426,9 @@ export default function Dashboard() {
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
                         <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
                         <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
-                        <Bar dataKey="won" name="Won" fill="#c1628dff" stackId="a" radius={[0, 0, 0, 0]} />
-                        <Bar dataKey="lost" name="Lost" fill="#e698bfff" stackId="a" radius={[0, 0, 0, 0]} />
-                        <Bar dataKey="inProgress" name="In Progress" fill="#64163dff" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="won" name="Won" fill="#502486" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="lost" name="Lost" fill="#ab8cd4" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="inProgress" name="In Progress" fill="#7e52b5" stackId="a" radius={[0, 0, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -1404,7 +1467,7 @@ export default function Dashboard() {
                         >
                           <defs>
                             <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
+                              <stop offset="5%" stopColor="#c084fc" stopOpacity={0.8} />
                               <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
                             </linearGradient>
                             <marker
@@ -1697,9 +1760,9 @@ export default function Dashboard() {
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11 }} dx={-10} allowDecimals={false} />
                         <Tooltip content={<CustomSalesTooltip />} cursor={{ fill: '#F3F4F6' }} />
                         <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '13px' }} />
-                        <Bar dataKey="inProgress" name="In Progress" fill="#f395c7" stackId="a" radius={[0, 0, 0, 0]} />
+                        <Bar dataKey="inProgress" name="In Progress" fill="#7e3af2" stackId="a" radius={[0, 0, 0, 0]} />
                         <Bar dataKey="won" name="Won" fill="#502486" stackId="a" radius={[0, 0, 0, 0]} />
-                        <Bar dataKey="lost" name="Lost" fill="#bd5087" stackId="a" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="lost" name="Lost" fill="#c084fc" stackId="a" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -1795,10 +1858,10 @@ export default function Dashboard() {
                           type="monotone"
                           dataKey="upcoming"
                           name="Upcoming Follow-ups"
-                          stroke="#d1669c"
+                          stroke="#a855f7"
                           strokeWidth={3}
-                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
-                          activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a855f7" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#a855f7" }}
                         />
                       </LineChart>
                     </ResponsiveContainer>
@@ -1894,7 +1957,7 @@ export default function Dashboard() {
                         >
                           <defs>
                             <linearGradient id="colorAmtGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#f395c7" stopOpacity={0.8} />
+                              <stop offset="5%" stopColor="#c084fc" stopOpacity={0.8} />
                               <stop offset="95%" stopColor="#502486" stopOpacity={0.9} />
                             </linearGradient>
                             <marker
@@ -2108,10 +2171,10 @@ export default function Dashboard() {
                           type="monotone"
                           dataKey="upcoming"
                           name="Upcoming Follow-ups"
-                          stroke="#d1669c"
+                          stroke="#a855f7"
                           strokeWidth={3}
-                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#d1669c" }}
-                          activeDot={{ r: 6, strokeWidth: 0, fill: "#d1669c" }}
+                          dot={{ r: 4, strokeWidth: 2, fill: "white", stroke: "#a855f7" }}
+                          activeDot={{ r: 6, strokeWidth: 0, fill: "#a855f7" }}
                         />
                       </LineChart>
                     </ResponsiveContainer>

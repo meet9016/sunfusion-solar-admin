@@ -365,11 +365,10 @@ export default function LeadsPage() {
 
   const renderFilterDrawer = () => (
     <div
-      className={`grid transition-all duration-300 ease-in-out ${
-        showFilterDrawer
-          ? 'grid-rows-[1fr] opacity-100 mt-4 pt-4 border-t border-gray-100'
-          : 'grid-rows-[0fr] opacity-0 overflow-hidden'
-      }`}
+      className={`grid transition-all duration-300 ease-in-out ${showFilterDrawer
+        ? 'grid-rows-[1fr] opacity-100 mt-4 pt-4 border-t border-gray-100'
+        : 'grid-rows-[0fr] opacity-0 overflow-hidden'
+        }`}
     >
       <div className="overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
@@ -513,40 +512,40 @@ export default function LeadsPage() {
               currentUser={currentUser}
             />
           ) : (
-          <LeadsKanbanView
-            loading={loading}
-            leads={leads}
-            lostLeads={lostLeads}
-            wonLeads={wonLeads}
-            statuses={statuses}
-            staffMembers={staffMembers}
-            counts={counts?.statusCounts}
-            onEdit={canUpdate ? handleEdit : undefined}
-            onView={handleView}
-            onRefresh={refetchAll}
-            scope={activeTab}
-            filters={filters}
-            // Pass separate paginations for lost/won
-            lostPagination={lostPagination}
-            wonPagination={wonPagination}
-            // Notify parent when sub-view changes so hook fetches correct data
-            onSubViewChange={setKanbanSubView}
-            refreshKey={boardRefreshKey}
-            currentUser={currentUser}
-            isAdmin={isAdmin}
-            onSearch={(val) => setSearch(val)}
-            permissions={{
-              create: canCreate,
-              readAll: canReadAll,
-              readOwn: canReadOwn,
-              update: canUpdate,
-              delete: canDelete,
-              assign: canAssign,
-              transfer: canTransfer,
-              convert: canConvert,
-            }}
-          />
-        )}
+            <LeadsKanbanView
+              loading={loading}
+              leads={leads}
+              lostLeads={lostLeads}
+              wonLeads={wonLeads}
+              statuses={statuses}
+              staffMembers={staffMembers}
+              counts={counts?.statusCounts}
+              onEdit={canUpdate ? handleEdit : undefined}
+              onView={handleView}
+              onRefresh={refetchAll}
+              scope={activeTab}
+              filters={filters}
+              // Pass separate paginations for lost/won
+              lostPagination={lostPagination}
+              wonPagination={wonPagination}
+              // Notify parent when sub-view changes so hook fetches correct data
+              onSubViewChange={setKanbanSubView}
+              refreshKey={boardRefreshKey}
+              currentUser={currentUser}
+              isAdmin={isAdmin}
+              onSearch={(val) => setSearch(val)}
+              permissions={{
+                create: canCreate,
+                readAll: canReadAll,
+                readOwn: canReadOwn,
+                update: canUpdate,
+                delete: canDelete,
+                assign: canAssign,
+                transfer: canTransfer,
+                convert: canConvert,
+              }}
+            />
+          )}
         </div>
       </div>
 
