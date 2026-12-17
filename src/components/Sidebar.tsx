@@ -30,7 +30,7 @@ import { useAppSelector } from '@/redux/hooks';
 import axios from "axios";
 import { baseUrl, getAuthToken } from "@/config";
 import { confirmAndLogout } from '@/utills/logout';
-import smsLogo from '../../public/logo/main-logo.png';
+import smsLogo from '../../public/logo/sunfusion1.png';
 interface SidebarProps {
   isOpen: boolean;
   toggleSidebar: () => void;
@@ -216,18 +216,18 @@ export default function Sidebar({ isOpen, toggleSidebar }: SidebarProps) {
               }`}
           >
             {isOpen && (
-              <div className="flex-1 flex items-center justify-center ml-8">
+              <div className="flex-1 min-w-0 flex items-center justify-center">
                 <img
                   src={smsLogo.src}
                   alt="Sun Fusion Solar"
-                  className="h-16 w-auto max-w-[240px] object-contain shrink-0 scale-[1.1]"
+                  className="h-12 w-full max-w-[175px] object-contain"
                 />
               </div>
             )}
 
             <button
               onClick={toggleSidebar}
-              className={`p-2 rounded-lg hover:bg-black/10 transition-all duration-200 group ${isOpen ? "ml-3" : ""}`}
+              className={`p-2 rounded-lg hover:bg-black/10 transition-all duration-200 group shrink-0 ${isOpen ? "ml-2" : ""}`}
               aria-label="Toggle sidebar"
             >
               {isOpen ? (
