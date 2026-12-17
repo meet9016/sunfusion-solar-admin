@@ -86,7 +86,7 @@ const CustomLightTooltip = ({ active, payload }: any) => {
       <div className="bg-white p-2.5 rounded-xl shadow-md border border-gray-100 min-w-[90px] text-left">
         <p className="font-bold text-xs text-gray-800">{name}</p>
         <p className="font-bold text-xs mt-0.5" style={{ color: color }}>
-          {value} {value === 1 ? "Lead" : "Leads"}{totalKw !== undefined ? ` â€¢ ${totalKw} kW` : ""}
+          {value} {value === 1 ? "Lead" : "Leads"}{totalKw !== undefined ? ` \u2022 ${totalKw} kW` : ""}
         </p>
       </div>
     );
@@ -1513,7 +1513,7 @@ export default function Dashboard() {
                                       {payload[0].payload.name}
                                     </p>
                                     <p className="font-semibold text-[#502486]">
-                                      â‚¹{Number(payload[0].payload.amt).toLocaleString()}
+                                      {Number(payload[0].payload.amt).toLocaleString()}
                                     </p>
                                   </div>
                                 );
@@ -2003,7 +2003,7 @@ export default function Dashboard() {
                                       {payload[0].payload.name}
                                     </p>
                                     <p className="font-semibold text-[#502486]">
-                                      â‚¹{Number(payload[0].payload.amt).toLocaleString()}
+                                      {Number(payload[0].payload.amt).toLocaleString()}
                                     </p>
                                   </div>
                                 );

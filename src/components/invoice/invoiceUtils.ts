@@ -1,10 +1,11 @@
 export interface InvoiceItemInput {
   itemName: string;
-  itemCode: string;
+  itemCode?: string;
   hsnSac: string;
-  qty: string | number;
+  qty?: string | number;
   unit: string;
-  rate: string | number;
+  rate?: string | number;
+  amount?: string | number;
   cgstPercent: string | number;
   sgstPercent: string | number;
 }
@@ -117,33 +118,47 @@ export const numberToIndianWords = (amount: number): string => {
 };
 
 export const calculateItemValues = (item: InvoiceItemInput) => {
-  const qty = Number(item.qty) || 0;
-  const rate = Number(item.rate) || 0;
+  const qty = Number(item.qty) > 0 ? Number(item.qty) : 1;
   const cgstPercent = Number(item.cgstPercent) || 0;
   const sgstPercent = Number(item.sgstPercent) || 0;
+  const hasInputAmount =
+    item.amount !== undefined && item.amount !== null && String(item.amount).trim() !== '';
 
+  if (hasInputAmount) {
+    const amount = round2(Number(item.amount) || 0);
+    const cgstAmount = round2((amount * cgstPercent) / 100);
+    const sgstAmount = round2((amount * sgstPercent) / 100);
+    const taxable = round2(cgstAmount + sgstAmount);
+    const rate = round2(Math.max(0, amount - taxable));
+    return { qty, rate, taxable, cgstAmount, sgstAmount, amount };
+  }
+
+  const rate = Number(item.rate) || 0;
   const taxable = round2(qty * rate);
   const cgstAmount = round2((taxable * cgstPercent) / 100);
   const sgstAmount = round2((taxable * sgstPercent) / 100);
   const amount = round2(taxable + cgstAmount + sgstAmount);
 
-  return { taxable, cgstAmount, sgstAmount, amount };
+  return { qty, rate, taxable, cgstAmount, sgstAmount, amount };
 };
 
 export const calculateInvoiceSummary = (items: InvoiceItemInput[]) => {
   const computed = items.map((item) => {
     const calc = calculateItemValues(item);
+    const hasInputAmount =
+      item.amount !== undefined && item.amount !== null && String(item.amount).trim() !== '';
     return {
       ...item,
-      qty: Number(item.qty) || 0,
-      rate: Number(item.rate) || 0,
       cgstPercent: Number(item.cgstPercent) || 0,
       sgstPercent: Number(item.sgstPercent) || 0,
       ...calc,
+      _isAmountMode: hasInputAmount,
     };
   });
 
-  const totalBeforeTax = round2(computed.reduce((sum, i) => sum + i.taxable, 0));
+  const totalBeforeTax = round2(
+    computed.reduce((sum, i) => sum + (i._isAmountMode ? i.rate : i.taxable), 0)
+  );
   const totalCgst = round2(computed.reduce((sum, i) => sum + i.cgstAmount, 0));
   const totalSgst = round2(computed.reduce((sum, i) => sum + i.sgstAmount, 0));
   const rawGrandTotal = round2(totalBeforeTax + totalCgst + totalSgst);

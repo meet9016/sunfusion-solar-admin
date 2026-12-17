@@ -25,15 +25,19 @@ interface InvoiceDialogProps {
   onSaved: () => void;
 }
 
-const emptyItem = (): InvoiceItemInput => ({
+const ITEM_FIELD_LABELS = ['Solar Rooftop System', 'Commissioning and Installation'] as const;
+
+const getItemFieldLabel = (index: number): string => ITEM_FIELD_LABELS[index] ?? 'Item';
+
+const createItemByIndex = (index: number): InvoiceItemInput => ({
   itemName: '',
-  itemCode: '',
-  hsnSac: '',
-  qty: '',
-  unit: 'KW',
+  hsnSac: index === 0 ? '854143' : '853710',
+  qty: '1',
+  unit: '',
   rate: '',
-  cgstPercent: '2.5',
-  sgstPercent: '2.5',
+  amount: '',
+  cgstPercent: index === 0 ? '2.5' : '9',
+  sgstPercent: index === 0 ? '2.5' : '9',
 });
 
 const validationSchema = Yup.object({
@@ -58,20 +62,15 @@ const validationSchema = Yup.object({
           .trim()
           .min(2, 'Item name must be at least 2 characters')
           .required('Item is required'),
-        itemCode: Yup.string().trim().required('Item code is required'),
         hsnSac: Yup.string()
           .trim()
           .matches(/^\d{4,8}$/, 'HSN / SAC must be 4-8 digits')
           .required('HSN / SAC is required'),
-        qty: Yup.number()
+        unit: Yup.string().trim().required('KW is required'),
+        amount: Yup.number()
           .typeError('Must be a valid number')
-          .moreThan(0, 'Qty must be > 0')
-          .required('Qty is required'),
-        unit: Yup.string().trim().required('Unit is required'),
-        rate: Yup.number()
-          .typeError('Must be a valid number')
-          .min(0, 'Rate cannot be negative')
-          .required('Rate is required'),
+          .min(0, 'Amount cannot be negative')
+          .required('Amount is required'),
         cgstPercent: Yup.number()
           .typeError('Must be a valid number')
           .min(0, 'Min 0%')
@@ -100,7 +99,7 @@ export default function InvoiceDialog({
       billingAddress: '',
       sameAsBilling: true,
       shippingAddress: '',
-      items: [emptyItem()],
+      items: [createItemByIndex(0)],
     },
     validationSchema,
     validateOnChange: true,
@@ -116,16 +115,19 @@ export default function InvoiceDialog({
           shippingAddress: values.sameAsBilling
             ? values.billingAddress.trim()
             : values.shippingAddress.trim(),
-          items: values.items.map((item) => ({
-            itemName: item.itemName.trim(),
-            itemCode: item.itemCode.trim(),
-            hsnSac: item.hsnSac.trim(),
-            qty: Number(item.qty),
-            unit: item.unit.trim(),
-            rate: Number(item.rate),
-            cgstPercent: Number(item.cgstPercent),
-            sgstPercent: Number(item.sgstPercent),
-          })),
+          items: values.items.map((item) => {
+            const calc = calculateItemValues(item);
+            return {
+              itemName: item.itemName.trim(),
+              hsnSac: item.hsnSac.trim(),
+              qty: 1,
+              unit: item.unit.trim(),
+              rate: calc.rate,
+              amount: calc.amount,
+              cgstPercent: Number(item.cgstPercent),
+              sgstPercent: Number(item.sgstPercent),
+            };
+          }),
         };
 
         if (initialData?._id) {
@@ -157,17 +159,17 @@ export default function InvoiceDialog({
           shippingAddress: initialData.shippingAddress || '',
           items:
             initialData.items && initialData.items.length > 0
-              ? initialData.items.map((item) => ({
+              ? initialData.items.map((item, idx) => ({
                   itemName: item.itemName || '',
-                  itemCode: item.itemCode || '',
-                  hsnSac: item.hsnSac || '',
-                  qty: String(item.qty ?? ''),
-                  unit: item.unit || 'KW',
+                  hsnSac: item.hsnSac || (idx === 0 ? '854143' : '853710'),
+                  qty: '1',
+                  unit: item.unit || '',
                   rate: String(item.rate ?? ''),
-                  cgstPercent: String(item.cgstPercent ?? '0'),
-                  sgstPercent: String(item.sgstPercent ?? '0'),
+                  amount: String(item.amount ?? ''),
+                  cgstPercent: String(item.cgstPercent ?? (idx === 0 ? '2.5' : '9')),
+                  sgstPercent: String(item.sgstPercent ?? (idx === 0 ? '2.5' : '9')),
                 }))
-              : [emptyItem()],
+              : [createItemByIndex(0)],
         },
       });
     } else {
@@ -176,7 +178,7 @@ export default function InvoiceDialog({
           billingAddress: '',
           sameAsBilling: true,
           shippingAddress: '',
-          items: [emptyItem()],
+          items: [createItemByIndex(0)],
         },
       });
     }
@@ -201,7 +203,10 @@ export default function InvoiceDialog({
   );
 
   const handleAddItem = () => {
-    formik.setFieldValue('items', [...formik.values.items, emptyItem()]);
+    formik.setFieldValue('items', [
+      ...formik.values.items,
+      createItemByIndex(formik.values.items.length),
+    ]);
   };
 
   const handleRemoveItem = (index: number) => {
@@ -332,7 +337,7 @@ export default function InvoiceDialog({
                 Items
               </h3>
               <p className="text-xs text-gray-500">
-                Taxable and Amount calculate automatically from Qty, Rate, CGST %, and SGST %.
+                Rate and Taxable calculate automatically from Amount, CGST %, and SGST %.
               </p>
             </div>
             <button
@@ -345,25 +350,14 @@ export default function InvoiceDialog({
             </button>
           </div>
 
-          <datalist id="invoice-unit-options">
-            <option value="KW" />
-            <option value="Nos" />
-            <option value="Set" />
-            <option value="Pcs" />
-            <option value="Mtr" />
-            <option value="Kg" />
-            <option value="Box" />
-          </datalist>
-
           <div className="space-y-4">
             {formik.values.items.map((item, idx) => {
               const calc = calculateItemValues(item);
+              const itemLabel = getItemFieldLabel(idx);
               const itemNameErr = getItemError(idx, 'itemName');
-              const itemCodeErr = getItemError(idx, 'itemCode');
               const hsnErr = getItemError(idx, 'hsnSac');
-              const qtyErr = getItemError(idx, 'qty');
               const unitErr = getItemError(idx, 'unit');
-              const rateErr = getItemError(idx, 'rate');
+              const amountErr = getItemError(idx, 'amount');
               const cgstErr = getItemError(idx, 'cgstPercent');
               const sgstErr = getItemError(idx, 'sgstPercent');
 
@@ -388,11 +382,11 @@ export default function InvoiceDialog({
                     )}
                   </div>
 
-                  {/* Row 1: Item, Item Code, HSN */}
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {/* Row 1: Item Title, HSN */}
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Item <span className="text-red-600">*</span>
+                        {itemLabel} <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
@@ -400,30 +394,12 @@ export default function InvoiceDialog({
                         value={item.itemName}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        placeholder="e.g. Solar Power Generating system-on grid"
+                        placeholder={`Enter ${itemLabel.toLowerCase()} details`}
                         className={`w-full rounded-lg border px-3 py-2 text-sm ${
                           itemNameErr ? 'border-red-600' : 'border-gray-300'
                         }`}
                       />
                       {itemNameErr && <p className="mt-1 text-xs text-red-600">{itemNameErr}</p>}
-                    </div>
-
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Item Code <span className="text-red-600">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        name={`items[${idx}].itemCode`}
-                        value={item.itemCode}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        placeholder="e.g. SPGS-01"
-                        className={`w-full rounded-lg border px-3 py-2 text-sm ${
-                          itemCodeErr ? 'border-red-600' : 'border-gray-300'
-                        }`}
-                      />
-                      {itemCodeErr && <p className="mt-1 text-xs text-red-600">{itemCodeErr}</p>}
                     </div>
 
                     <div>
@@ -441,7 +417,7 @@ export default function InvoiceDialog({
                           )
                         }
                         onBlur={formik.handleBlur}
-                        placeholder="e.g. 85414011"
+                        placeholder={idx === 0 ? '854143' : '853710'}
                         className={`w-full rounded-lg border px-3 py-2 text-sm ${
                           hsnErr ? 'border-red-600' : 'border-gray-300'
                         }`}
@@ -450,40 +426,19 @@ export default function InvoiceDialog({
                     </div>
                   </div>
 
-                  {/* Row 2: Qty, Unit, Rate, Taxable, CGST, SGST, Amount */}
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+                  {/* Row 2: KW, Rate, Taxable, CGST, SGST, Amount */}
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Qty <span className="text-red-600">*</span>
-                      </label>
-                      <input
-                        type="number"
-                        step="any"
-                        min="0"
-                        name={`items[${idx}].qty`}
-                        value={item.qty}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        placeholder="0.00"
-                        className={`w-full rounded-lg border px-3 py-2 text-sm ${
-                          qtyErr ? 'border-red-600' : 'border-gray-300'
-                        }`}
-                      />
-                      {qtyErr && <p className="mt-1 text-xs text-red-600">{qtyErr}</p>}
-                    </div>
-
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Unit <span className="text-red-600">*</span>
+                        KW <span className="text-red-600">*</span>
                       </label>
                       <input
                         type="text"
-                        list="invoice-unit-options"
                         name={`items[${idx}].unit`}
                         value={item.unit}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        placeholder="KW / Nos"
+                        placeholder="Enter KW"
                         className={`w-full rounded-lg border px-3 py-2 text-sm ${
                           unitErr ? 'border-red-600' : 'border-gray-300'
                         }`}
@@ -493,22 +448,14 @@ export default function InvoiceDialog({
 
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Rate (₹) <span className="text-red-600">*</span>
+                        Rate (₹)
                       </label>
                       <input
-                        type="number"
-                        step="any"
-                        min="0"
-                        name={`items[${idx}].rate`}
-                        value={item.rate}
-                        onChange={formik.handleChange}
-                        onBlur={formik.handleBlur}
-                        placeholder="0.00"
-                        className={`w-full rounded-lg border px-3 py-2 text-sm ${
-                          rateErr ? 'border-red-600' : 'border-gray-300'
-                        }`}
+                        type="text"
+                        readOnly
+                        value={formatIndianCurrency(calc.rate)}
+                        className="w-full cursor-not-allowed rounded-lg border border-gray-200 bg-gray-100 px-3 py-2 text-right text-sm font-semibold text-gray-800"
                       />
-                      {rateErr && <p className="mt-1 text-xs text-red-600">{rateErr}</p>}
                     </div>
 
                     <div>
@@ -567,14 +514,22 @@ export default function InvoiceDialog({
 
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-gray-700">
-                        Amount (₹)
+                        Amount (₹) <span className="text-red-600">*</span>
                       </label>
                       <input
-                        type="text"
-                        readOnly
-                        value={formatIndianCurrency(calc.amount)}
-                        className="w-full cursor-not-allowed rounded-lg border border-[#502486]/30 bg-[#502486]/5 px-3 py-2 text-right text-sm font-bold text-[#502486]"
+                        type="number"
+                        step="any"
+                        min="0"
+                        name={`items[${idx}].amount`}
+                        value={item.amount ?? ''}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        placeholder="0.00"
+                        className={`w-full rounded-lg border px-3 py-2 text-right text-sm font-bold text-[#502486] ${
+                          amountErr ? 'border-red-600' : 'border-[#502486]/40 bg-[#502486]/5'
+                        }`}
                       />
+                      {amountErr && <p className="mt-1 text-xs text-red-600">{amountErr}</p>}
                     </div>
                   </div>
                 </div>
