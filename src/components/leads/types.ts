@@ -36,6 +36,7 @@ export type ApiFollowUp = {
 
 export type ApiLead = {
   _id: string;
+  leadNumber?: number;
   fullName: string;
   contact: string;
   email: string;

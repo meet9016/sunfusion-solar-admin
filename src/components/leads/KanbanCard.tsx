@@ -21,6 +21,7 @@ import { ApiLead } from './types';
 
 export default function KanbanCard({
   lead,
+  serialNumber,
   onDragStart,
   onDragEnd,
   onView,
@@ -34,6 +35,7 @@ export default function KanbanCard({
   isJustDropped,
 }: {
   lead: ApiLead;
+  serialNumber?: number;
   onDragStart?: (e: React.DragEvent) => void;
   onDragEnd?: (e: React.DragEvent) => void;
   onView: () => void;
@@ -109,13 +111,20 @@ export default function KanbanCard({
       {/* Top Header: Lead Name & Solar kW Badge */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <h4
-            onClick={onView}
-            className="font-semibold text-slate-900 text-sm tracking-tight truncate leading-snug cursor-pointer hover:text-[#502486] transition-colors"
-            title={lead.fullName}
-          >
-            {lead.fullName}
-          </h4>
+          <div className="flex items-center gap-1.5 min-w-0">
+            {serialNumber !== undefined && (
+              <span className="inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-md bg-[#502486]/10 text-[#502486] text-[11px] font-bold shrink-0">
+                {serialNumber}
+              </span>
+            )}
+            <h4
+              onClick={onView}
+              className="font-semibold text-slate-900 text-sm tracking-tight truncate leading-snug cursor-pointer hover:text-[#502486] transition-colors"
+              title={lead.fullName}
+            >
+              {lead.fullName}
+            </h4>
+          </div>
           {lead.companyName && (
             <div className="flex items-center gap-1.5 text-xs text-slate-500 truncate mt-0.5">
               <Building2 className="h-3 w-3 shrink-0 text-slate-400" />

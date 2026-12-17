@@ -177,7 +177,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
 
     console.log('[Socket] Connecting to:', socketUrl);
 
-    socket = io(socketUrl || 'http://localhost:5000', {
+    socket = io(socketUrl || 'http://localhost:5001', {
       transports: ['websocket', 'polling'],
     });
 

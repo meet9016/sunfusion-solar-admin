@@ -552,8 +552,25 @@ export default function LeadsKanbanView({
     }
   };
 
+  const createSerialColumn = (paginationData?: PaginationData): Column<ApiLead> => ({
+    key: 'srNo',
+    label: 'NO.',
+    className: 'w-14 text-center',
+    render: (_, row, index = 0) => {
+      const page = paginationData?.currentPage ?? 1;
+      const size = paginationData?.rowsPerPage ?? 10;
+      const displayNum = row.leadNumber ?? (page - 1) * size + index + 1;
+      return (
+        <span className="inline-flex items-center justify-center font-semibold text-slate-700 text-xs">
+          {displayNum}
+        </span>
+      );
+    },
+  });
+
   // Lost leads columns
   const lostLeadsColumns: Column<ApiLead>[] = [
+    createSerialColumn(lostPagination),
     {
       key: 'fullName',
       label: 'NAME',
@@ -594,6 +611,7 @@ export default function LeadsKanbanView({
 
   // Won leads columns
   const wonLeadsColumns: Column<ApiLead>[] = [
+    createSerialColumn(wonPagination),
     {
       key: 'fullName',
       label: 'NAME',
@@ -815,10 +833,11 @@ export default function LeadsKanbanView({
                         </p>
                       </div>
                     ) : (
-                      group.leads.map((lead: ApiLead) => (
+                      group.leads.map((lead: ApiLead, leadIdx: number) => (
                         <KanbanCard
                           key={lead._id}
                           lead={lead}
+                          serialNumber={lead.leadNumber ?? leadIdx + 1}
                           isUpdating={updatingId === lead._id}
                           isDragging={draggingId === lead._id}
                           isJustDropped={justDroppedId === lead._id}

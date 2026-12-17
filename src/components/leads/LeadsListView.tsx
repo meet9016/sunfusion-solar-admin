@@ -25,6 +25,7 @@ function useDebounce<T>(value: T, delay = 500): T {
 
 type TableLead = {
   id: string;
+  leadNumber?: number;
   name: string;
   contact: string;
   email: string;
@@ -120,6 +121,7 @@ function mapLead(item: any, staffMembers?: any[]): TableLead {
 
   return {
     id: item._id,
+    leadNumber: item.leadNumber,
     name: item.fullName,
     contact: item.contact || item.phone,
     email: item.email,
@@ -184,6 +186,21 @@ export default function LeadsListView({
 
 
   const columns: Column<TableLead>[] = [
+    {
+      key: 'srNo',
+      label: 'NO.',
+      className: 'w-14 text-center',
+      render: (_, row, index = 0) => {
+        const currentPage = pagination?.currentPage ?? 1;
+        const pageSize = pagination?.rowsPerPage ?? 10;
+        const displayNum = row.leadNumber ?? (currentPage - 1) * pageSize + index + 1;
+        return (
+          <span className="inline-flex items-center justify-center font-semibold text-slate-700 text-xs">
+            {displayNum}
+          </span>
+        );
+      },
+    },
     {
       key: 'name',
       label: 'FULL NAME',

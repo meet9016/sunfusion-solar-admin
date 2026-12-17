@@ -19,7 +19,7 @@ export interface Column<T> {
   key: keyof T | string;
   label: string;
   sortable?: boolean;
-  render?: (value: any, row: T) => React.ReactNode;
+  render?: (value: any, row: T, index?: number) => React.ReactNode;
   className?: string;
 }
 
@@ -136,9 +136,9 @@ export default function DataTable<T extends Record<string, any>>({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const renderCell = (column: Column<T>, row: T) => {
+  const renderCell = (column: Column<T>, row: T, rowIndex: number) => {
     const value = row[column.key as string];
-    return column.render ? column.render(value, row) : value ?? '-';
+    return column.render ? column.render(value, row, rowIndex) : value ?? '-';
   };
 
   const handleSearch = (value: string) => {
@@ -333,7 +333,7 @@ export default function DataTable<T extends Record<string, any>>({
                       key={String(column.key)}
                       className={`px-4 py-2.5 text-sm text-gray-700 whitespace-nowrap ${column.className || ''}`}
                     >
-                      {renderCell(column, row)}
+                      {renderCell(column, row, index)}
                     </td>
                   ))}
 
