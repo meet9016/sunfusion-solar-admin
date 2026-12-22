@@ -28,17 +28,18 @@ function AppContent({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const pathName = usePathname();
   const isLoginPage = pathName === "/login";
+  const isPublicPage = isLoginPage || pathName === "/privacy-policy";
   const authStatus = useAppSelector((state) => state.auth.status);
   const leadStatusStatus = useAppSelector((state) => state.leadStatus.status);
   const hasDispatched = useRef(false);
 
   useEffect(() => {
-    if (!isLoginPage && !hasDispatched.current) {
+    if (!isPublicPage && !hasDispatched.current) {
       hasDispatched.current = true;
       if (authStatus === 'idle') dispatch(fetchCurrentStaff());
       if (leadStatusStatus === 'idle') dispatch(fetchLeadStatuses());
     }
-  }, [authStatus, leadStatusStatus, dispatch, isLoginPage]);
+  }, [authStatus, leadStatusStatus, dispatch, isPublicPage]);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -82,7 +83,7 @@ function AppContent({ Component, pageProps }: AppProps) {
   return (
     <div className={poppins.className}>
       <div className="flex min-h-screen bg-white">
-        {!isLoginPage && (
+        {!isPublicPage && (
           <Sidebar
             isOpen={isSidebarOpen}
             toggleSidebar={() => dispatch(toggleSidebar())}
@@ -90,15 +91,15 @@ function AppContent({ Component, pageProps }: AppProps) {
         )}
         <div
           className={`flex-1 min-w-0 ${mounted ? 'transition-all duration-300 ease-in-out' : ''} ${
-            !isLoginPage ? (isSidebarOpen ? 'md:ml-64' : 'md:ml-20') : ''
+            !isPublicPage ? (isSidebarOpen ? 'md:ml-64' : 'md:ml-20') : ''
           }`}
         >
           <main className="animate-in fade-in duration-300">
-            {/* Only show header for non-login pages */}
-            {!isLoginPage ? (
+            {/* Only show header for non-public pages */}
+            {!isPublicPage ? (
               <Header toggleSidebar={() => dispatch(toggleSidebar())} />
             ) : null}
-            <div className={isLoginPage ? "p-0" : "p-4 md:p-6 relative min-h-[calc(100vh-80px)]"}>
+            <div className={isPublicPage ? "p-0" : "p-4 md:p-6 relative min-h-[calc(100vh-80px)]"}>
               <Component {...pageProps} />
             </div>
           </main>
