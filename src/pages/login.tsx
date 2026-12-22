@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   Eye,
@@ -292,9 +293,17 @@ export default function LoginPage() {
             </form>
 
             {/* Bottom Security Footer */}
-            <div className="mt-8 pt-5 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400">
-              <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Protected by 256-bit SSL encryption & corporate IAM</span>
+            <div className="mt-8 pt-5 border-t border-slate-100 flex flex-col items-center gap-2 text-xs text-slate-400">
+              <div className="flex items-center justify-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>Protected by 256-bit SSL encryption & corporate IAM</span>
+              </div>
+              <Link
+                href="/privacy-policy"
+                className="text-xs font-medium text-[#502486] hover:text-[#3f1b6a] hover:underline transition-colors"
+              >
+                Privacy Policy
+              </Link>
             </div>
 
           </div>
