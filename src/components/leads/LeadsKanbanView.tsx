@@ -27,6 +27,7 @@ import ProjectDetailDrawer from './ProjectDetailDrawer';
 import PaymentModal from './PaymentModal';
 import LeadDocumentsModal from './LeadDocumentsModal';
 import LeadAssignStockDialog from './LeadAssignStockDialog';
+import FollowUpNoteCell, { getLatestFollowUpNote } from './FollowUpNoteCell';
 import FormInput from '@/components/ui/Input';
 
 type PaginationData = {
@@ -607,6 +608,12 @@ export default function LeadsKanbanView({
         </span>
       ),
     },
+    {
+      key: 'followUpNote',
+      label: 'NOTE',
+      className: 'max-w-[200px]',
+      render: (_v, row) => <FollowUpNoteCell note={getLatestFollowUpNote(row)} />,
+    },
   ];
 
   // Won leads columns
@@ -633,6 +640,12 @@ export default function LeadsKanbanView({
           {typeof v === 'object' ? v?.fullName : '-'}
         </span>
       ),
+    },
+    {
+      key: 'followUpNote',
+      label: 'NOTE',
+      className: 'max-w-[200px]',
+      render: (_v, row) => <FollowUpNoteCell note={getLatestFollowUpNote(row)} />,
     },
     {
       key: 'docs',

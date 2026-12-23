@@ -12,6 +12,7 @@ import ProjectDetailDrawer from './ProjectDetailDrawer';
 import LeadDocumentsModal from './LeadDocumentsModal';
 import PaymentModal from './PaymentModal';
 import LeadAssignStockDialog from './LeadAssignStockDialog';
+import FollowUpNoteCell, { getLatestFollowUpNote } from './FollowUpNoteCell';
 import { Package } from 'lucide-react';
 
 function useDebounce<T>(value: T, delay = 500): T {
@@ -37,6 +38,7 @@ type TableLead = {
   staff: string;
   assignedTo?: string;
   lastFollowUp: string;
+  followUpNote?: string;
   isActive?: boolean;
   paymentAmount?: number;
   sourceId?: any;
@@ -137,6 +139,7 @@ function mapLead(item: any, staffMembers?: any[]): TableLead {
     lastFollowUp: item.updatedAt
       ? new Date(item.updatedAt).toLocaleDateString()
       : '-',
+    followUpNote: getLatestFollowUpNote(item),
     isActive: item.isActive,
     paymentAmount: displayAmount,
     sourceId: item.leadrefrance,
@@ -247,6 +250,12 @@ export default function LeadsListView({
     { key: 'staff', label: 'CREATED BY' },
     { key: 'assignedTo', label: 'ASSIGNED TO' },
     { key: 'lastFollowUp', label: 'LAST FOLLOW-UP' },
+    {
+      key: 'followUpNote',
+      label: 'NOTE',
+      className: 'max-w-[200px]',
+      render: (v) => <FollowUpNoteCell note={v} />,
+    },
     /* { 
       key: 'paymentAmount', 
       label: 'AMOUNT',
